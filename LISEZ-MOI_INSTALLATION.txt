@@ -1,0 +1,28 @@
+===================================================================
+  SITE WEB WWW.NANXINGDZ.COM — VERSION V4 COMPLÈTE (6 FAMILLES)
+  SISC x Nanxing Machinery — Trilingue FR / AR (RTL) / EN — Sans prix
+===================================================================
+
+CONTENU DE CETTE VERSION V4 COMPLÈTE :
+  - 108 équipements et solutions couvrant les 6 familles officielles :
+      * Découpe (Sizing) : Scies CNC, Scies à format, Nesting CNC
+      * Plaquage de chants (Edge Bander) : Intelligent, Laser, V-belt, Étroits, Profils, Double face
+      * Perçage (Drilling) : 6 faces ND612/ND712, PTP, Traversant servo & multibroches
+      * Emballage (Packing) : NKP16D, NKP25H, NKP2812, stations JCP/JCO
+      * Automatisation (Automation Equipment) : NASLMJ3, NASLJ24Z, JS90, SMD8026PY, Auxiliaires
+      * Postes & Lignes (Workstation & Line Production) : NCL210, Lignes plaquage, NDL, Usine 4.0
+  - Plus de 200 photos officielles HD optimisées web + carrousels défilants + zoom plein écran
+  - 9 dossiers & fiches techniques PDF sans prix intégrés dans assets/pdf/ (Lots 1, 2, 3, 4 + individuelles)
+  - Parcours dédié Facture Proforma / Dossier PPI Algérie (zéro prix affiché)
+  - Logos Nanxing et SISC dans assets/images/brand/ et à la racine
+
+OUVRIR SUR VOTRE PC :
+  1. Clic droit sur nanxingdz_site_v4_complet.zip -> Extraire tout
+  2. Ouvrir le dossier nanxingdz_site et double-cliquer sur index.html
+
+METTRE EN LIGNE SUR WWW.NANXINGDZ.COM :
+  Transférer tout le contenu du dossier nanxingdz_site/ dans public_html (cPanel / FTP).
+
+CONTACT OFFICIEL :
+  contact@nanxingdz.com  |  WhatsApp : +1 438 816 3232
+===================================================================

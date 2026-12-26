@@ -1,0 +1,943 @@
+/* ============================================================
+   www.nanxingdz.com — Application Interactive Trilingue (FR/AR/EN)
+   Carrousels défilants (Accueil, Catalogue, Fiches, Solutions, Usine)
+   + Lightbox Zoom + Menu Nanxing 3 niveaux + Comparateur + PPI
+   ============================================================ */
+
+const state = {
+  lang: 'fr',
+  page: 'home',          // 'home' | 'catalog' | 'machine' | 'solutions' | 'service' | 'company' | 'contact'
+  machineId: null,
+  catL1: null,
+  catL2: null,
+  catL3: null,
+  search: '',
+  genFilter: 'all',
+  viewMode: 'cards',     // 'cards' | 'list'
+  compare: [],           // up to 3 machine IDs
+  openL1: { sizing: true, 'edge-bander': false, drilling: false },
+  openL2: {},
+  timers: [],
+  mgIndex: 0,
+  mgAuto: true,
+  mgTimer: null
+};
+
+function t(key) {
+  return (I18N[state.lang] && I18N[state.lang][key]) || I18N.fr[key] || key;
+}
+function L(obj) {
+  if (!obj) return '';
+  if (typeof obj === 'string') return obj;
+  return obj[state.lang] || obj.fr || obj.en || '';
+}
+function clearAllTimers() {
+  state.timers.forEach(id => clearInterval(id));
+  state.timers = [];
+  if (state.mgTimer) { clearInterval(state.mgTimer); state.mgTimer = null; }
+}
+function esc(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* ---- Count helpers for sidebar ---- */
+function countFor(l1, l2, l3) {
+  return MACHINES.filter(m => {
+    if (l1 && m.catL1 !== l1) return false;
+    if (l2 && m.catL2 !== l2) return false;
+    if (l3 && m.catL3 !== l3) return false;
+    return true;
+  }).length;
+}
+
+/* ---- Language Switcher (including full RTL for Arabic) ---- */
+function setLang(lang) {
+  state.lang = lang;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+  renderAll();
+}
+
+/* ---- Navigation ---- */
+function goPage(page, opts = {}) {
+  state.page = page;
+  if (opts.machineId !== undefined) {
+    state.machineId = opts.machineId;
+    state.mgIndex = 0;
+    state.mgAuto = true;
+  }
+  if (opts.catL1 !== undefined) state.catL1 = opts.catL1;
+  if (opts.catL2 !== undefined) state.catL2 = opts.catL2;
+  if (opts.catL3 !== undefined) state.catL3 = opts.catL3;
+  if (opts.resetCat) { state.catL1 = null; state.catL2 = null; state.catL3 = null; }
+  closeMobileMenu();
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleMobileMenu() {
+  document.getElementById('sidebar').classList.toggle('mobile-open');
+}
+function closeMobileMenu() {
+  const sb = document.getElementById('sidebar');
+  if (sb) sb.classList.remove('mobile-open');
+}
+
+/* ---- Reusable Auto-Sliding Carousel Initializer ---- */
+function initCarousel(rootId, intervalMs = 5000) {
+  const root = document.getElementById(rootId);
+  if (!root) return;
+  const track = root.querySelector('.carousel-track');
+  const slides = root.querySelectorAll('.carousel-slide');
+  const dots = root.querySelectorAll('.car-dot');
+  const prevBtn = root.querySelector('.car-prev');
+  const nextBtn = root.querySelector('.car-next');
+  if (!track || slides.length <= 1) return;
+
+  let idx = 0;
+  let paused = false;
+
+  function go(n) {
+    idx = (n + slides.length) % slides.length;
+    const isRtl = document.documentElement.dir === 'rtl';
+    track.style.transform = `translateX(${isRtl ? idx * 100 : -idx * 100}%)`;
+    dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+  }
+
+  if (prevBtn) prevBtn.addEventListener('click', () => go(idx - 1));
+  if (nextBtn) nextBtn.addEventListener('click', () => go(idx + 1));
+  dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+
+  root.addEventListener('mouseenter', () => { paused = true; });
+  root.addEventListener('mouseleave', () => { paused = false; });
+
+  // Touch swipe support
+  let startX = 0;
+  root.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+  root.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40) {
+      const isRtl = document.documentElement.dir === 'rtl';
+      if ((dx < 0 && !isRtl) || (dx > 0 && isRtl)) go(idx + 1);
+      else go(idx - 1);
+    }
+  }, { passive: true });
+
+  go(0);
+  const tid = setInterval(() => { if (!paused) go(idx + 1); }, intervalMs);
+  state.timers.push(tid);
+}
+
+/* ---- Home Horizontal Auto-Scrolling Machines Strip ---- */
+function initFeaturedStrip() {
+  const vp = document.getElementById('featuredStripViewport');
+  if (!vp) return;
+  let paused = false;
+  vp.addEventListener('mouseenter', () => { paused = true; });
+  vp.addEventListener('mouseleave', () => { paused = false; });
+
+  const tid = setInterval(() => {
+    if (paused) return;
+    const isRtl = document.documentElement.dir === 'rtl';
+    const step = 260;
+    if (!isRtl) {
+      if (vp.scrollLeft + vp.clientWidth >= vp.scrollWidth - 8) {
+        vp.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        vp.scrollBy({ left: step, behavior: 'smooth' });
+      }
+    } else {
+      if (Math.abs(vp.scrollLeft) + vp.clientWidth >= vp.scrollWidth - 8) {
+        vp.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        vp.scrollBy({ left: -step, behavior: 'smooth' });
+      }
+    }
+  }, 3200);
+  state.timers.push(tid);
+}
+
+function scrollStrip(dir) {
+  const vp = document.getElementById('featuredStripViewport');
+  if (!vp) return;
+  const isRtl = document.documentElement.dir === 'rtl';
+  const delta = (isRtl ? -dir : dir) * 270;
+  vp.scrollBy({ left: delta, behavior: 'smooth' });
+}
+
+/* ---- Render Ticker & Header ---- */
+function renderHeader() {
+  const ticks = t('ticker');
+  const doubled = ticks.concat(ticks);
+  document.getElementById('tickerTrack').innerHTML = doubled
+    .map(txt => `<span class="ticker-item"><span class="ticker-dot"></span>${esc(txt)}</span>`)
+    .join('');
+
+  document.getElementById('brandSub').textContent = t('brandSub');
+  document.getElementById('btnPpiHeader').textContent = t('btnPpiShort');
+
+  const navItems = [
+    ['home', t('navHome')],
+    ['catalog', t('navCatalog')],
+    ['solutions', t('navSolutions')],
+    ['service', t('navService')],
+    ['company', t('navCompany')],
+    ['contact', t('navContact')]
+  ];
+  document.getElementById('topNav').innerHTML = navItems
+    .map(([id, lbl]) => `<button class="${state.page === id || (id === 'catalog' && state.page === 'machine') ? 'active' : ''}" onclick="goPage('${id}', {resetCat: ${id === 'catalog'}})">${esc(lbl)}</button>`)
+    .join('');
+
+  document.querySelectorAll('.lang-switch button').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lang === state.lang);
+  });
+}
+
+/* ---- Render Official 3-Level Sidebar ---- */
+function renderSidebar() {
+  const sb = document.getElementById('sidebar');
+  const treeHtml = TAXONOMY.map(l1 => {
+    const c1 = countFor(l1.id, null, null);
+    const isL1Active = state.page === 'catalog' && state.catL1 === l1.id && !state.catL2;
+    const isOpen = !!state.openL1[l1.id];
+    const hasKids = l1.children && l1.children.length > 0;
+
+    const l2Html = (l1.children || []).map(l2 => {
+      const c2 = countFor(l1.id, l2.id, null);
+      const isL2Active = state.page === 'catalog' && state.catL2 === l2.id && !state.catL3;
+      const isL2Open = !!state.openL2[l2.id];
+      const hasL3 = l2.children && l2.children.length > 0;
+
+      const l3Html = (l2.children || []).map(l3 => {
+        const c3 = countFor(l1.id, l2.id, l3.id);
+        const isL3Active = state.page === 'catalog' && state.catL3 === l3.id;
+        return `<button class="tree-l3-btn ${isL3Active ? 'active' : ''}" onclick="selectCategory('${l1.id}','${l2.id}','${l3.id}')">
+          <span>${esc(L(l3.label))}</span>
+          <span class="tree-count">${c3}</span>
+        </button>`;
+      }).join('');
+
+      return `<div>
+        <button class="tree-l2-btn ${isL2Active ? 'active' : ''}" onclick="toggleL2('${l1.id}','${l2.id}', ${hasL3})">
+          <span>${esc(L(l2.label))}</span>
+          <span>${hasL3 ? (isL2Open ? '−' : '+') : `<span class="tree-count">${c2}</span>`}</span>
+        </button>
+        ${hasL3 ? `<div class="tree-l3-wrap ${isL2Open ? 'open' : ''}">${l3Html}</div>` : ''}
+      </div>`;
+    }).join('');
+
+    return `<div class="tree-l1-item">
+      <button class="tree-l1-btn ${isL1Active ? 'active' : ''}" onclick="toggleL1('${l1.id}', ${hasKids})">
+        <span>${esc(L(l1.label))}</span>
+        <span style="display:inline-flex;align-items:center;gap:5px;">
+          <span class="tree-count">${c1}</span>
+          ${hasKids ? `<span>${isOpen ? '−' : '+'}</span>` : ''}
+        </span>
+      </button>
+      ${hasKids ? `<div class="tree-l2-wrap ${isOpen ? 'open' : ''}">${l2Html}</div>` : ''}
+    </div>`;
+  }).join('');
+
+  sb.innerHTML = `
+    <div class="sidebar-search">
+      <input type="text" id="globalSearchInput" value="${esc(state.search)}" placeholder="${esc(t('searchPlaceholder'))}" oninput="onSearchInput(this.value)">
+      <span class="s-ico">🔍</span>
+    </div>
+
+    <div class="side-section-hdr ${state.page === 'catalog' && !state.catL1 ? 'active' : ''}" onclick="goPage('catalog', {resetCat: true})">
+      <span>${esc(t('productsHdr'))}</span>
+      <span>${MACHINES.length}</span>
+    </div>
+
+    <div class="tree-root">${treeHtml}</div>
+
+    <div class="side-links">
+      <button class="side-link-btn ${state.page === 'solutions' ? 'active' : ''}" onclick="goPage('solutions')"><span>⚙️ ${esc(t('navSolutions'))}</span><span>›</span></button>
+      <button class="side-link-btn ${state.page === 'service' ? 'active' : ''}" onclick="goPage('service')"><span>🛠️ ${esc(t('navService'))}</span><span>›</span></button>
+      <button class="side-link-btn ${state.page === 'company' ? 'active' : ''}" onclick="goPage('company')"><span>🏭 ${esc(t('navCompany'))}</span><span>›</span></button>
+      <button class="side-link-btn ${state.page === 'contact' ? 'active' : ''}" onclick="goPage('contact')"><span>📩 ${esc(t('navContact'))}</span><span>›</span></button>
+    </div>
+
+    <div class="side-ppi-card">
+      <h4>${esc(t('sidePpiTitle'))}</h4>
+      <p>${esc(t('sidePpiDesc'))}</p>
+      <button class="btn btn-sm" onclick="openPpiModal('')">${esc(t('btnPpiShort'))}</button>
+    </div>
+  `;
+}
+
+function toggleL1(l1Id, hasKids) {
+  if (hasKids) state.openL1[l1Id] = !state.openL1[l1Id];
+  state.page = 'catalog';
+  state.catL1 = l1Id; state.catL2 = null; state.catL3 = null;
+  renderAll();
+}
+function toggleL2(l1Id, l2Id, hasL3) {
+  if (hasL3) state.openL2[l2Id] = !state.openL2[l2Id];
+  state.page = 'catalog';
+  state.catL1 = l1Id; state.catL2 = l2Id; state.catL3 = null;
+  renderAll();
+}
+function selectCategory(l1Id, l2Id, l3Id) {
+  state.page = 'catalog';
+  state.catL1 = l1Id; state.catL2 = l2Id; state.catL3 = l3Id;
+  closeMobileMenu();
+  renderAll();
+}
+function onSearchInput(val) {
+  state.search = val;
+  if (state.page !== 'catalog' && val.trim().length > 0) {
+    state.page = 'catalog';
+  }
+  renderMain();
+}
+
+/* ---- Build Reusable Banner Carousel HTML ---- */
+function buildBannerCarouselHtml(id, slides) {
+  const slidesHtml = slides.map(s => `
+    <div class="carousel-slide">
+      <div class="banner-slide ${s.contain ? 'contain-img' : ''}">
+        <img src="${s.img}" alt="${esc(L(s.title))}">
+        <div class="banner-overlay">
+          <h3>${esc(L(s.title))}</h3>
+          <p>${esc(L(s.desc))}</p>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  const dotsHtml = slides.map((_, i) => `<button class="car-dot ${i===0?'active':''}" aria-label="Slide ${i+1}"></button>`).join('');
+  return `
+    <div class="carousel banner-carousel" id="${id}">
+      <div class="carousel-viewport"><div class="carousel-track">${slidesHtml}</div></div>
+      ${slides.length > 1 ? `<button class="car-btn car-prev" aria-label="Prev">‹</button><button class="car-btn car-next" aria-label="Next">›</button><div class="car-dots">${dotsHtml}</div>` : ''}
+    </div>
+  `;
+}
+
+/* ---- Render HOME Page ---- */
+function renderHome() {
+  const heroSlidesHtml = HERO_SLIDES.map(s => `
+    <div class="carousel-slide">
+      <div class="hero-slide-inner">
+        <div class="hero-slide-text">
+          <span class="hero-eyebrow">${esc(L(s.badge))}</span>
+          <h2>${esc(L(s.title))}</h2>
+          <p>${esc(L(s.desc))}</p>
+          <div class="hero-actions">
+            <button class="btn btn-ppi" onclick="openPpiModal('${esc(s.modelRef)}')">📄 ${esc(t('btnPpiFull'))}</button>
+            ${s.machineId
+              ? `<button class="btn btn-outline" onclick="goPage('machine', {machineId:'${s.machineId}'})">${esc(t('btnViewDetails'))}</button>`
+              : `<button class="btn btn-outline" onclick="goPage('catalog', {resetCat:true})">${esc(t('btnExplore'))}</button>`
+            }
+          </div>
+        </div>
+        <div class="hero-slide-media ${s.cover ? 'cover-mode' : ''}">
+          <img src="${s.img}" alt="${esc(s.modelRef)}">
+          <span class="slide-model-badge">${esc(s.modelRef)}</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  const heroDots = HERO_SLIDES.map((_, i) => `<button class="car-dot ${i===0?'active':''}" aria-label="Slide ${i+1}"></button>`).join('');
+
+  const stripCards = MACHINES.map(m => `
+    <div class="strip-card" onclick="goPage('machine', {machineId:'${m.id}'})">
+      <div class="strip-card-img">
+        <img src="${m.images[0].src}" alt="${esc(m.code)}" loading="lazy">
+        <span class="photo-count-pill">📷 ${m.images.length} ${m.images.length > 1 ? t('photosLabel') : t('photoLabel')}</span>
+      </div>
+      <div class="strip-card-body">
+        <div class="strip-card-cat">${esc(L(m.catLabel))}</div>
+        <div class="strip-card-code">${esc(m.code)}</div>
+        <div class="strip-card-sub">${esc(L(m.subtitle))}</div>
+      </div>
+    </div>
+  `).join('');
+
+  const famTiles = TAXONOMY.map(f => {
+    const cnt = countFor(f.id, null, null);
+    const isCover = f.banner.includes('/banners/');
+    return `
+      <div class="fam-tile" onclick="toggleL1('${f.id}', true)">
+        <div class="fam-tile-img ${isCover ? 'cover' : ''}">
+          <img src="${f.banner}" alt="${esc(L(f.label))}" loading="lazy">
+        </div>
+        <div class="fam-tile-body">
+          <div>
+            <h3>${esc(L(f.label))}</h3>
+            <p>${esc(L(f.desc))}</p>
+          </div>
+          <div class="fam-tile-foot">
+            <span>${cnt > 0 ? cnt + ' ' + t('modelsFound') : t('btnPpiShort')}</span>
+            <span>→</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  return `
+    <!-- 1. GRAND CARROUSEL HERO DÉFILANT -->
+    <div class="carousel" id="homeHeroCarousel">
+      <div class="carousel-viewport"><div class="carousel-track">${heroSlidesHtml}</div></div>
+      <button class="car-btn car-prev" aria-label="Prev">‹</button>
+      <button class="car-btn car-next" aria-label="Next">›</button>
+      <div class="car-dots">${heroDots}</div>
+    </div>
+
+    <!-- 2. BANDEAU DÉFILANT AUTOMATIQUE DES 20 MACHINES -->
+    <section class="strip-section">
+      <div class="section-hdr">
+        <h2>${esc(t('featuredTitle'))}</h2>
+        <div class="strip-controls">
+          <button class="strip-arrow" onclick="scrollStrip(-1)" aria-label="Left">‹</button>
+          <button class="strip-arrow" onclick="scrollStrip(1)" aria-label="Right">›</button>
+          <button class="btn btn-blue btn-sm" onclick="goPage('catalog', {resetCat:true})">${esc(t('allModels'))} (${MACHINES.length})</button>
+        </div>
+      </div>
+      <div class="machine-strip-viewport" id="featuredStripViewport">
+        <div class="machine-strip-track">${stripCards}</div>
+      </div>
+    </section>
+
+    <!-- 3. SECTION MISSION PRINCIPALE : DOSSIER PPI & FACTURE PROFORMA -->
+    <section class="ppi-banner">
+      <div class="section-hdr" style="margin-bottom:6px;">
+        <h2>${esc(t('ppiTitle'))}</h2>
+        <button class="btn btn-ppi" onclick="openPpiModal('')">📄 ${esc(t('btnPpiFull'))}</button>
+      </div>
+      <p style="font-size:13.5px;color:#334155;">${esc(t('ppiSub'))}</p>
+      <div class="ppi-grid">
+        <div class="ppi-step">
+          <span class="ppi-num">1</span>
+          <h4>${esc(t('ppiStep1T'))}</h4>
+          <p>${esc(t('ppiStep1D'))}</p>
+        </div>
+        <div class="ppi-step">
+          <span class="ppi-num">2</span>
+          <h4>${esc(t('ppiStep2T'))}</h4>
+          <p>${esc(t('ppiStep2D'))}</p>
+        </div>
+        <div class="ppi-step">
+          <span class="ppi-num">3</span>
+          <h4>${esc(t('ppiStep3T'))}</h4>
+          <p>${esc(t('ppiStep3D'))}</p>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:12.5px;color:#0F172A;">
+        <strong>🔒 ${esc(t('noPriceNotice'))}</strong>
+        <a class="btn btn-wa btn-sm" target="_blank" href="https://wa.me/${SITE_CONFIG.whatsappDigits}?text=${encodeURIComponent('Bonjour, je souhaite demander une Facture Proforma (PPI) pour des machines Nanxing (via www.nanxingdz.com).')}">💬 ${esc(t('btnWhatsapp'))} : ${SITE_CONFIG.whatsappDisplay}</a>
+      </div>
+    </section>
+
+    <!-- 4. FAMILLES OFFICIELLES NANXING -->
+    <div class="section-hdr">
+      <h2>${esc(t('familiesTitle'))}</h2>
+    </div>
+    <div class="fam-grid">${famTiles}</div>
+  `;
+}
+
+/* ---- Render CATALOG Page (with Category Sliding Banner + Cards/List) ---- */
+function getFilteredMachines() {
+  const q = state.search.trim().toLowerCase();
+  return MACHINES.filter(m => {
+    if (state.catL1 && m.catL1 !== state.catL1) return false;
+    if (state.catL2 && m.catL2 !== state.catL2) return false;
+    if (state.catL3 && m.catL3 !== state.catL3) return false;
+    if (state.genFilter === '2026' && !m.in2026) return false;
+    if (q) {
+      const hay = [m.code, m.prevCode, L(m.catLabel), L(m.subtitle), L(m.summary)].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function renderCatalog() {
+  const list = getFilteredMachines();
+
+  // Build contextual sliding banner for the selected category (or all machines)
+  const bannerMachines = (list.length > 0 ? list : MACHINES).slice(0, 6);
+  const catBannerSlides = bannerMachines.map(m => ({
+    img: m.images[0].src,
+    contain: true,
+    title: { fr: `NANXING ${m.code}`, ar: `NANXING ${m.code}`, en: `NANXING ${m.code}` },
+    desc: m.subtitle
+  }));
+
+  const cardsHtml = list.length === 0
+    ? `<div class="info-page-card" style="text-align:center;padding:34px;">
+         <p style="margin-bottom:14px;color:#475569;">${esc(t('noResults'))}</p>
+         <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+           <button class="btn btn-blue" onclick="goPage('catalog', {resetCat:true})">${esc(t('resetFilters'))}</button>
+           <button class="btn btn-ppi" onclick="openPpiModal('')">📄 ${esc(t('btnPpiFull'))}</button>
+         </div>
+       </div>`
+    : `<div class="machines-grid ${state.viewMode === 'list' ? 'list-view' : ''}">
+        ${list.map(m => {
+          const isCmp = state.compare.includes(m.id);
+          return `
+            <article class="m-card">
+              <div class="m-card-media" onclick="goPage('machine', {machineId:'${m.id}'})">
+                ${m.in2026 ? `<span class="badge-2026">${esc(t('cat2026Badge'))}</span>` : ''}
+                <span class="photo-count-pill">📷 ${m.images.length}</span>
+                <img src="${m.images[0].src}" alt="Nanxing ${esc(m.code)}" loading="lazy">
+              </div>
+              <div class="m-card-body">
+                <div class="m-card-cat">${esc(L(m.catLabel))}</div>
+                <h3 class="m-card-title" onclick="goPage('machine', {machineId:'${m.id}'})">NANXING ${esc(m.code)}</h3>
+                ${m.prevCode ? `<div class="m-prev">${esc(t('prevCodeLabel'))} <strong>${esc(m.prevCode)}</strong></div>` : ''}
+                <p class="m-sub">${esc(L(m.subtitle))}</p>
+                <div class="m-metrics">
+                  ${m.keyMetrics.map(km => `<div class="m-metric-row"><span>${esc(L(km.k))}</span><span>${esc(km.v)}</span></div>`).join('')}
+                </div>
+                <div class="m-card-actions">
+                  <button class="btn btn-blue" onclick="goPage('machine', {machineId:'${m.id}'})">${esc(t('btnViewDetails'))}</button>
+                  <button class="btn btn-ppi" onclick="openPpiModal('${esc(m.code)}')">PPI</button>
+                  <button class="btn btn-outline cmp-btn ${isCmp ? 'selected' : ''}" onclick="toggleCompare('${m.id}')">${isCmp ? esc(t('btnCompared')) : '+ ' + esc(t('btnCompare'))}</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('')}
+      </div>`;
+
+  return `
+    ${buildBannerCarouselHtml('catalogBannerCarousel', catBannerSlides)}
+
+    <div class="catalog-toolbar">
+      <div class="toolbar-left">
+        <strong>${list.length} ${esc(t('modelsFound'))}</strong>
+        <select class="filter-select" onchange="state.genFilter=this.value; renderMain();">
+          <option value="all" ${state.genFilter==='all'?'selected':''}>${esc(t('filterGenAll'))}</option>
+          <option value="2026" ${state.genFilter==='2026'?'selected':''}>${esc(t('filterGen2026'))}</option>
+        </select>
+        ${(state.catL1 || state.search) ? `<button class="btn btn-outline btn-sm" onclick="state.search=''; goPage('catalog', {resetCat:true})">${esc(t('resetFilters'))}</button>` : ''}
+      </div>
+      <div class="toolbar-right">
+        <div class="view-toggle">
+          <button class="${state.viewMode==='cards'?'active':''}" onclick="state.viewMode='cards'; renderMain();">▦ ${esc(t('viewCards'))}</button>
+          <button class="${state.viewMode==='list'?'active':''}" onclick="state.viewMode='list'; renderMain();">☰ ${esc(t('viewList'))}</button>
+        </div>
+      </div>
+    </div>
+
+    ${cardsHtml}
+  `;
+}
+
+/* ---- Render MACHINE DETAIL Page with Multi-Photo Sliding Gallery ---- */
+function renderMachineDetail() {
+  const m = MACHINES.find(x => x.id === state.machineId) || MACHINES[0];
+  const imgs = m.images || [];
+  if (state.mgIndex >= imgs.length) state.mgIndex = 0;
+  const cur = imgs[state.mgIndex];
+  const isCmp = state.compare.includes(m.id);
+
+  const thumbsHtml = imgs.map((im, i) => `
+    <button class="mg-thumb ${i === state.mgIndex ? 'active' : ''}" onclick="setMgSlide(${i})" title="${esc(L(im.cap))}">
+      <img src="${im.src}" alt="${esc(L(im.cap))}">
+    </button>
+  `).join('');
+
+  return `
+    <button class="detail-back" onclick="goPage('catalog')">${esc(t('btnBack'))}</button>
+
+    <div class="detail-card">
+      <!-- Print-Only Official SISC + Nanxing Header -->
+      <div class="print-only-hdr">
+        <img src="assets/images/brand/logo-nanxing.png" style="height:34px;" alt="Nanxing">
+        <div style="text-align:center;font-size:11px;font-weight:700;color:#475569;">www.nanxingdz.com · contact@nanxingdz.com · +1 438 816 3232</div>
+        <img src="assets/images/brand/logo-sisc.png" style="height:40px;" alt="SISC">
+      </div>
+
+      <div class="detail-top">
+        <!-- Interactive Multi-Photo Sliding Gallery -->
+        <div class="machine-gallery" id="machineGallery">
+          <div class="mg-stage" onclick="openLightbox()">
+            <span class="mg-counter" id="mgCounter">${state.mgIndex + 1} / ${imgs.length}</span>
+            ${imgs.length > 1 ? `<button class="mg-auto-btn ${state.mgAuto ? 'playing' : ''}" id="mgAutoBtn" onclick="event.stopPropagation(); toggleMgAuto();">${state.mgAuto ? esc(t('autoPlayOn')) : esc(t('autoPlayOff'))}</button>` : ''}
+            ${imgs.length > 1 ? `<button class="car-btn car-prev" onclick="event.stopPropagation(); stepMgSlide(-1);" aria-label="Prev">‹</button>` : ''}
+            <img id="mgMainImg" src="${cur.src}" alt="${esc(L(cur.cap))}">
+            ${imgs.length > 1 ? `<button class="car-btn car-next" onclick="event.stopPropagation(); stepMgSlide(1);" aria-label="Next">›</button>` : ''}
+          </div>
+          <div class="mg-caption">
+            <span id="mgCaptionText">${esc(L(cur.cap))}</span>
+            <span style="font-size:11px;color:#64748B;white-space:nowrap;">🔍 ${esc(t('zoomHint'))}</span>
+          </div>
+          ${imgs.length > 1 ? `<div class="mg-thumbs" id="mgThumbs">${thumbsHtml}</div>` : ''}
+        </div>
+
+        <!-- Right Info & PPI Action Box -->
+        <div class="detail-info">
+          <div class="m-card-cat">${esc(L(m.catLabel))} · ${esc(t('cat2026Badge'))}</div>
+          <h1>NANXING ${esc(m.code)}</h1>
+          ${m.prevCode ? `<div class="m-prev">${esc(t('prevCodeLabel'))} <strong>${esc(m.prevCode)}</strong></div>` : ''}
+          <div style="font-weight:700;color:#0B5AA2;font-size:14px;">${esc(L(m.subtitle))}</div>
+          <p class="detail-summary">${esc(L(m.summary))}</p>
+
+          <div class="detail-ppi-box">
+            <h4>📄 ${esc(t('btnPpiFull'))}</h4>
+            <p>${esc(t('noPriceNotice'))}</p>
+            <div class="detail-cta-row">
+              <button class="btn btn-ppi" onclick="openPpiModal('${esc(m.code)}')">📄 ${esc(t('btnPpiFull'))}</button>
+              <a class="btn btn-wa" target="_blank" href="https://wa.me/${SITE_CONFIG.whatsappDigits}?text=${encodeURIComponent('Bonjour, je souhaite recevoir une Facture Proforma (PPI) et la fiche technique complète pour la machine NANXING ' + m.code + ' (via www.nanxingdz.com).')}">💬 ${esc(t('btnWhatsapp'))}</a>
+              <a class="btn btn-blue" href="${m.pdf}" target="_blank" download>⬇ ${esc(t('btnDownloadPdf'))}</a>
+              <button class="btn btn-outline" onclick="window.print()">🖨 ${esc(t('btnPrintPdf'))}</button>
+              <button class="btn btn-outline cmp-btn ${isCmp ? 'selected' : ''}" onclick="toggleCompare('${m.id}')">${isCmp ? esc(t('btnCompared')) : '+ ' + esc(t('btnCompare'))}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-hdr" style="margin-bottom:6px;">
+        <h2>${esc(t('highlightsHdr'))}</h2>
+      </div>
+      <ul class="highlights-ul">
+        ${L(m.highlights).map(h => `<li>${esc(h)}</li>`).join('')}
+      </ul>
+
+      <div class="section-hdr" style="margin-bottom:6px;">
+        <h2>${esc(t('specsHdr'))}</h2>
+      </div>
+      <table class="spec-table">
+        <thead>
+          <tr><th>${esc(t('paramCol'))}</th><th>${esc(t('specCol'))}</th></tr>
+        </thead>
+        <tbody>
+          ${m.specs.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function updateMgDisplay() {
+  const m = MACHINES.find(x => x.id === state.machineId);
+  if (!m) return;
+  const imgs = m.images;
+  const cur = imgs[state.mgIndex];
+  const imgEl = document.getElementById('mgMainImg');
+  const capEl = document.getElementById('mgCaptionText');
+  const cntEl = document.getElementById('mgCounter');
+  const btnEl = document.getElementById('mgAutoBtn');
+  if (imgEl) imgEl.src = cur.src;
+  if (capEl) capEl.textContent = L(cur.cap);
+  if (cntEl) cntEl.textContent = `${state.mgIndex + 1} / ${imgs.length}`;
+  if (btnEl) {
+    btnEl.classList.toggle('playing', state.mgAuto);
+    btnEl.textContent = state.mgAuto ? t('autoPlayOn') : t('autoPlayOff');
+  }
+  document.querySelectorAll('#mgThumbs .mg-thumb').forEach((el, i) => {
+    el.classList.toggle('active', i === state.mgIndex);
+  });
+}
+
+function setMgSlide(i) {
+  const m = MACHINES.find(x => x.id === state.machineId);
+  if (!m) return;
+  state.mgIndex = (i + m.images.length) % m.images.length;
+  updateMgDisplay();
+}
+function stepMgSlide(delta) { setMgSlide(state.mgIndex + delta); }
+function toggleMgAuto() {
+  state.mgAuto = !state.mgAuto;
+  startMgTimer();
+  updateMgDisplay();
+}
+function startMgTimer() {
+  if (state.mgTimer) { clearInterval(state.mgTimer); state.mgTimer = null; }
+  const m = MACHINES.find(x => x.id === state.machineId);
+  if (!m || m.images.length <= 1 || !state.mgAuto) return;
+  state.mgTimer = setInterval(() => { stepMgSlide(1); }, 3800);
+}
+
+/* ---- Fullscreen Lightbox ---- */
+function openLightbox() {
+  const m = MACHINES.find(x => x.id === state.machineId);
+  if (!m) return;
+  const cur = m.images[state.mgIndex];
+  document.getElementById('lbImg').src = cur.src;
+  document.getElementById('lbCap').textContent = `NANXING ${m.code} — ${L(cur.cap)}`;
+  document.getElementById('lightboxModal').classList.add('open');
+}
+function closeLightbox() {
+  document.getElementById('lightboxModal').classList.remove('open');
+}
+
+/* ---- Render SOLUTIONS, SERVICE, COMPANY, CONTACT Pages ---- */
+function renderSolutions() {
+  return `
+    ${buildBannerCarouselHtml('solutionsCarousel', SOLUTIONS_SLIDES)}
+    <div class="info-page-card">
+      <div class="section-hdr">
+        <h2>${esc(t('solutionsTitle'))}</h2>
+        <button class="btn btn-ppi" onclick="openPpiModal('Ligne complète / Usine 4.0')">📄 ${esc(t('btnPpiFull'))}</button>
+      </div>
+      <div class="info-grid-2">
+        <div class="ppi-step">
+          <h4>1. Pack Atelier Industriel Sur-Mesure (4 machines)</h4>
+          <p>Scie CNC <strong>NPC380 / NPC380S</strong> + Plaqueuse V-belt PUR <strong>NB771DE / NB771M</strong> + Centre 6 faces <strong>ND612DT / ND612DCT</strong> + Cellule Nesting <strong>NC5714LP</strong>.</p>
+        </div>
+        <div class="ppi-step">
+          <h4>2. Cellules Nesting & Débit Robotisé</h4>
+          <p>Alimentation par robot 4 axes, étiquetage rotatif en temps masqué, double portique <strong>NC6714LP PLUS</strong> et interconnexion MES / ERP.</p>
+        </div>
+        <div class="ppi-step">
+          <h4>3. Lignes de Plaquage Flexibles & Retourneurs</h4>
+          <p>Lignes simple ou double face jusqu'à 45–50 m/min avec retourneurs automatiques, stations PUR bi-couleur et contrôle qualité en ligne.</p>
+        </div>
+        <div class="ppi-step">
+          <h4>4. Emballage Carton Intelligent (Série NKP / JCP)</h4>
+          <p>Mesure dimensionnelle automatique, découpe carton CNC sur mesure sans stock de formats multiples et fermeture automatique.</p>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderService() {
+  return `
+    ${buildBannerCarouselHtml('serviceCarousel', FACTORY_SLIDES)}
+    <div class="info-page-card">
+      <div class="section-hdr"><h2>${esc(t('serviceTitle'))}</h2></div>
+      <div class="info-grid-2">
+        <div>
+          <h3 style="color:#0B5AA2;margin-bottom:8px;">Installation, Mise en Service & Formation</h3>
+          <ul class="highlights-ul" style="grid-template-columns:1fr;">
+            <li>Étude d'implantation atelier (énergie, aspiration poussières, air comprimé 0,6–0,7 MPa).</li>
+            <li>Installation mécanique, mise à niveau, calibration et tests de coupe / perçage.</li>
+            <li>Formation des opérateurs sur SYNTEC, NXCutSaw, FCC et maintenance préventive.</li>
+            <li>Assistance technique à distance et suivi de garantie constructeur 12 mois pièces.</li>
+          </ul>
+        </div>
+        <div class="ppi-step" style="border-inline-start:4px solid #0DA945;">
+          <h4>Demande de Pièces de Rechange d'Origine</h4>
+          <p style="margin-bottom:10px;">Pour identifier rapidement toute pièce d'origine Nanxing, préparez la <strong>plaque signalétique</strong>, le <strong>numéro de série</strong> et une <strong>photo de la pièce</strong>.</p>
+          <button class="btn btn-ppi" style="width:100%;margin-bottom:8px;" onclick="openPpiModal('Pièces de rechange Nanxing')">🛠️ Commander / Identifier une pièce</button>
+          <a class="btn btn-wa" style="width:100%;" target="_blank" href="https://wa.me/${SITE_CONFIG.whatsappDigits}?text=${encodeURIComponent('Bonjour, j\'ai besoin d\'une pièce de rechange Nanxing (voici le modèle et la plaque signalétique) :')}">💬 Envoyer la photo par WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderCompany() {
+  return `
+    ${buildBannerCarouselHtml('factoryCarousel', FACTORY_SLIDES)}
+    <div class="info-page-card">
+      <div class="section-hdr"><h2>${esc(t('companyTitle'))}</h2></div>
+      <p style="font-size:14px;color:#334155;margin-bottom:12px;">
+        Fondée en 1996 à Dongguan et cotée à la Bourse de Shenzhen (code 002757), <strong>Nanxing Machinery Co., Ltd.</strong> est l'un des leaders mondiaux des équipements intelligents pour l'industrie du bois et de l'ameublement. En Algérie, <strong>SISC</strong> assure la représentation technique, l'accompagnement des dossiers d'importation (PPI), l'émission de factures proforma officielles et le suivi technique.
+      </p>
+      <div class="kpi-row">
+        <div class="kpi-box"><strong>1996</strong><span>Année de création</span></div>
+        <div class="kpi-box"><strong>4</strong><span>Bases de production</span></div>
+        <div class="kpi-box"><strong>200+</strong><span>Centres de service mondiaux</span></div>
+        <div class="kpi-box"><strong>ISO 9001</strong><span>Certification qualité</span></div>
+      </div>
+    </div>
+  `;
+}
+
+function renderContact() {
+  return `
+    <div class="info-page-card">
+      <div class="section-hdr"><h2>${esc(t('contactTitle'))}</h2></div>
+      <div class="info-grid-2">
+        <div>
+          <div class="ppi-step" style="margin-bottom:14px;border-inline-start:4px solid #0B5AA2;">
+            <h4>Coordonnées officielles — www.nanxingdz.com</h4>
+            <p style="margin-top:6px;">
+              <strong>Email :</strong> <a href="mailto:${SITE_CONFIG.email}" style="color:#0B5AA2;font-weight:700;">${SITE_CONFIG.email}</a><br>
+              <strong>WhatsApp Commercial & PPI :</strong> <a target="_blank" href="https://wa.me/${SITE_CONFIG.whatsappDigits}" style="color:#098034;font-weight:700;">${SITE_CONFIG.whatsappDisplay}</a><br>
+              <strong>Politique tarifaire :</strong> ${esc(t('noPriceNotice'))}
+            </p>
+          </div>
+          <div style="border-radius:10px;overflow:hidden;border:1px solid #E2E8F0;">
+            <img src="assets/images/banners/factory_hq.jpg" alt="Nanxing HQ" style="width:100%;height:210px;object-fit:cover;">
+          </div>
+        </div>
+        <div>
+          ${buildPpiFormHtml('contactForm', '')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* ---- PPI / Proforma Form (Modal + Contact Page) ---- */
+function buildPpiFormHtml(prefix, prefillMachines) {
+  const opts = t('fProjectOpts').map(o => `<option value="${esc(o)}">${esc(o)}</option>`).join('');
+  return `
+    <div class="form-group">
+      <label>${esc(t('fCompany'))}</label>
+      <input type="text" id="${prefix}_company" placeholder="Ex: SARL Mobilier Industriel">
+    </div>
+    <div class="form-group">
+      <label>${esc(t('fWilaya'))}</label>
+      <input type="text" id="${prefix}_wilaya" placeholder="Ex: Alger, Oran, Sétif, Béjaïa, Blida...">
+    </div>
+    <div class="form-group">
+      <label>${esc(t('fProjectType'))}</label>
+      <select id="${prefix}_type">${opts}</select>
+    </div>
+    <div class="form-group">
+      <label>${esc(t('fMachines'))}</label>
+      <input type="text" id="${prefix}_machines" value="${esc(prefillMachines)}" placeholder="Ex: NPC380, NB771DE, ND612DT, NC5714LP">
+    </div>
+    <div class="form-group">
+      <label>${esc(t('fNotes'))}</label>
+      <textarea id="${prefix}_notes" rows="3"></textarea>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <button class="btn btn-wa" style="flex:1;" onclick="submitPpi('${prefix}','wa')">💬 ${esc(t('sendWa'))}</button>
+      <button class="btn btn-blue" style="flex:1;" onclick="submitPpi('${prefix}','mail')">✉ ${esc(t('sendMail'))}</button>
+    </div>
+  `;
+}
+
+function openPpiModal(machineCode) {
+  document.getElementById('ppiModalTitle').textContent = t('modalPpiTitle');
+  document.getElementById('ppiModalBody').innerHTML = `
+    <p style="font-size:13px;color:#475569;margin-bottom:14px;">${esc(t('modalPpiHint'))}</p>
+    ${buildPpiFormHtml('modalPpi', machineCode || '')}
+  `;
+  document.getElementById('ppiModal').classList.add('open');
+}
+function closePpiModal() {
+  document.getElementById('ppiModal').classList.remove('open');
+}
+function submitPpi(prefix, channel) {
+  const company = (document.getElementById(prefix + '_company')?.value || '').trim();
+  const wilaya = (document.getElementById(prefix + '_wilaya')?.value || '').trim();
+  const type = (document.getElementById(prefix + '_type')?.value || '').trim();
+  const machines = (document.getElementById(prefix + '_machines')?.value || '').trim();
+  const notes = (document.getElementById(prefix + '_notes')?.value || '').trim();
+
+  const body = [
+    `[www.nanxingdz.com — ${type}]`,
+    company ? `Entreprise : ${company}` : null,
+    wilaya ? `Wilaya : ${wilaya}` : null,
+    machines ? `Machine(s) : ${machines}` : null,
+    notes ? `Précisions : ${notes}` : null
+  ].filter(Boolean).join('\n');
+
+  if (channel === 'wa') {
+    window.open(`https://wa.me/${SITE_CONFIG.whatsappDigits}?text=${encodeURIComponent(body)}`, '_blank');
+  } else {
+    const subj = `Demande ${type}${machines ? ' — ' + machines : ''} (nanxingdz.com)`;
+    window.location.href = `mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+  }
+}
+
+/* ---- 3-Machine Comparator ---- */
+function toggleCompare(id) {
+  const idx = state.compare.indexOf(id);
+  if (idx >= 0) state.compare.splice(idx, 1);
+  else {
+    if (state.compare.length >= 3) state.compare.shift();
+    state.compare.push(id);
+  }
+  renderCompareBar();
+  renderMain();
+}
+function clearCompare() {
+  state.compare = [];
+  renderCompareBar();
+  renderMain();
+}
+function renderCompareBar() {
+  const bar = document.getElementById('compareBar');
+  if (state.compare.length === 0) { bar.classList.remove('show'); return; }
+  const selected = state.compare.map(id => MACHINES.find(m => m.id === id)).filter(Boolean);
+  const codes = selected.map(m => m.code).join(', ');
+  bar.classList.add('show');
+  bar.innerHTML = `
+    <span style="font-size:12.5px;font-weight:700;">${esc(t('compareBarTitle'))}</span>
+    ${selected.map(m => `<span class="cmp-pill">${esc(m.code)} <button onclick="toggleCompare('${m.id}')">×</button></span>`).join('')}
+    <button class="btn btn-blue btn-sm" onclick="openCompareModal()">${esc(t('compareOpen'))}</button>
+    <button class="btn btn-ppi btn-sm" onclick="openPpiModal('${esc(codes)}')">📄 ${esc(t('comparePpi'))}</button>
+    <button class="btn btn-outline btn-sm" onclick="clearCompare()">${esc(t('compareClear'))}</button>
+  `;
+}
+function openCompareModal() {
+  const selected = state.compare.map(id => MACHINES.find(m => m.id === id)).filter(Boolean);
+  if (!selected.length) return;
+  const codes = selected.map(m => m.code).join(', ');
+  const rows = [
+    ['Photo', ...selected.map(m => `<img src="${m.images[0].src}" style="height:85px;margin:0 auto;object-fit:contain;">`)],
+    ['Famille', ...selected.map(m => esc(L(m.catLabel)))],
+    ['Désignation', ...selected.map(m => esc(L(m.subtitle)))],
+    ['Points clés 1', ...selected.map(m => m.keyMetrics[0] ? `<strong>${esc(L(m.keyMetrics[0].k))}</strong> : ${esc(m.keyMetrics[0].v)}` : '—')],
+    ['Points clés 2', ...selected.map(m => m.keyMetrics[1] ? `<strong>${esc(L(m.keyMetrics[1].k))}</strong> : ${esc(m.keyMetrics[1].v)}` : '—')],
+    ['Points clés 3', ...selected.map(m => m.keyMetrics[2] ? `<strong>${esc(L(m.keyMetrics[2].k))}</strong> : ${esc(m.keyMetrics[2].v)}` : '—')],
+    ['Tarification', ...selected.map(() => `<span style="color:#098034;font-weight:700;">Sur devis / Proforma PPI</span>`)]
+  ];
+  document.getElementById('compareModalTitle').textContent = `${t('btnCompare')} (${selected.length}/3)`;
+  document.getElementById('compareModalBody').innerHTML = `
+    <div style="overflow-x:auto;">
+      <table class="spec-table">
+        <thead><tr><th>${esc(t('paramCol'))}</th>${selected.map(m => `<th>NANXING ${esc(m.code)}</th>`).join('')}</tr></thead>
+        <tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table>
+    </div>
+    <div style="margin-top:14px;display:flex;justify-content:flex-end;gap:8px;">
+      <button class="btn btn-ppi" onclick="closeCompareModal(); openPpiModal('${esc(codes)}')">📄 ${esc(t('comparePpi'))}</button>
+    </div>
+  `;
+  document.getElementById('compareModal').classList.add('open');
+}
+function closeCompareModal() {
+  document.getElementById('compareModal').classList.remove('open');
+}
+
+/* ---- Render Footer ---- */
+function renderFooter() {
+  document.getElementById('footerDesc').textContent = t('footerDesc');
+  document.getElementById('footerQuickTitle').textContent = t('footerQuick');
+  document.getElementById('footerContactTitle').textContent = t('footerContact');
+  document.getElementById('footerRight').textContent = t('footerRight');
+}
+
+/* ---- Main Dispatcher ---- */
+function renderMain() {
+  clearAllTimers();
+  const main = document.getElementById('mainContent');
+  if (state.page === 'home') {
+    main.innerHTML = renderHome();
+    initCarousel('homeHeroCarousel', 5200);
+    initFeaturedStrip();
+  } else if (state.page === 'catalog') {
+    main.innerHTML = renderCatalog();
+    initCarousel('catalogBannerCarousel', 4200);
+  } else if (state.page === 'machine') {
+    main.innerHTML = renderMachineDetail();
+    startMgTimer();
+  } else if (state.page === 'solutions') {
+    main.innerHTML = renderSolutions();
+    initCarousel('solutionsCarousel', 4500);
+  } else if (state.page === 'service') {
+    main.innerHTML = renderService();
+    initCarousel('serviceCarousel', 4500);
+  } else if (state.page === 'company') {
+    main.innerHTML = renderCompany();
+    initCarousel('factoryCarousel', 4500);
+  } else if (state.page === 'contact') {
+    main.innerHTML = renderContact();
+  }
+}
+
+function renderAll() {
+  renderHeader();
+  renderSidebar();
+  renderMain();
+  renderCompareBar();
+  renderFooter();
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  renderAll();
+});
