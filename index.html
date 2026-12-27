@@ -59,6 +59,17 @@
   <!-- Barre flottante du comparateur 3 machines -->
   <div class="compare-bar" id="compareBar"></div>
 
+  <!-- Modal Fiche de Renseignement Obligatoire (Téléchargement PDF Individuel) -->
+  <div class="modal-backdrop" id="pdfGateModal" onclick="if(event.target===this) closePdfGateModal();">
+    <div class="modal-box" style="max-width:640px;">
+      <div class="modal-hdr">
+        <h3 id="pdfGateModalTitle">Accès Fiche Technique PDF</h3>
+        <button class="modal-close" onclick="closePdfGateModal()">×</button>
+      </div>
+      <div class="modal-body" id="pdfGateModalBody"></div>
+    </div>
+  </div>
+
   <!-- Modal Facture Proforma / PPI -->
   <div class="modal-backdrop" id="ppiModal" onclick="if(event.target===this) closePpiModal();">
     <div class="modal-box">
@@ -104,10 +115,10 @@
       <div>
         <h4 id="footerQuickTitle">Navigation rapide</h4>
         <ul>
-          <li><a href="#" onclick="event.preventDefault(); goPage('catalog', {resetCat:true});">Catalogue Équipements (108 modèles)</a></li>
-          <li><a href="#" onclick="event.preventDefault(); goPage('solutions');">Solutions &amp; Lignes Automatisées</a></li>
-          <li><a href="#" onclick="event.preventDefault(); goPage('service');">Service Après-Vente &amp; Pièces</a></li>
-          <li><a href="#" onclick="event.preventDefault(); openPpiModal('');">Demander une Facture Proforma (PPI)</a></li>
+          <li><a id="flCat" href="#" onclick="event.preventDefault(); goPage('catalog', {resetCat:true});">Catalogue Équipements (108 modèles)</a></li>
+          <li><a id="flSol" href="#" onclick="event.preventDefault(); goPage('solutions');">Solutions &amp; Lignes Automatisées</a></li>
+          <li><a id="flSrv" href="#" onclick="event.preventDefault(); goPage('service');">Service Après-Vente &amp; Pièces</a></li>
+          <li><a id="flPpi" href="#" onclick="event.preventDefault(); openPpiModal('');">Demander une Facture Proforma (PPI)</a></li>
         </ul>
       </div>
       <div>

@@ -39,6 +39,14 @@ function clearAllTimers() {
 function esc(s) {
   return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
+function fmtVal(valObj) {
+  const s = L(valObj);
+  const safe = esc(s);
+  if (state.lang === 'ar' && !/[\u0600-\u06FF]/.test(s)) {
+    return `<span class="ltr-val" dir="ltr">${safe}</span>`;
+  }
+  return safe;
+}
 
 /* ---- Count helpers for sidebar ---- */
 function countFor(l1, l2, l3) {
@@ -491,7 +499,7 @@ function renderCatalog() {
                 ${m.prevCode ? `<div class="m-prev">${esc(t('prevCodeLabel'))} <strong>${esc(m.prevCode)}</strong></div>` : ''}
                 <p class="m-sub">${esc(L(m.subtitle))}</p>
                 <div class="m-metrics">
-                  ${m.keyMetrics.map(km => `<div class="m-metric-row"><span>${esc(L(km.k))}</span><span>${esc(km.v)}</span></div>`).join('')}
+                  ${m.keyMetrics.map(km => `<div class="m-metric-row"><span>${esc(L(km.k))}</span><span>${fmtVal(km.v)}</span></div>`).join('')}
                 </div>
                 <div class="m-card-actions">
                   <button class="btn btn-blue" onclick="goPage('machine', {machineId:'${m.id}'})">${esc(t('btnViewDetails'))}</button>
@@ -584,8 +592,7 @@ function renderMachineDetail() {
             <div class="detail-cta-row">
               <button class="btn btn-ppi" onclick="openPpiModal('${esc(m.code)}')">📄 ${esc(t('btnPpiFull'))}</button>
               <a class="btn btn-wa" target="_blank" href="https://wa.me/${SITE_CONFIG.whatsappDigits}?text=${encodeURIComponent('Bonjour, je souhaite recevoir une Facture Proforma (PPI) et la fiche technique complète pour la machine NANXING ' + m.code + ' (via www.nanxingdz.com).')}">💬 ${esc(t('btnWhatsapp'))}</a>
-              <a class="btn btn-blue" href="${m.pdf}" target="_blank" download>⬇ ${esc(t('btnDownloadPdf'))}</a>
-              <button class="btn btn-outline" onclick="window.print()">🖨 ${esc(t('btnPrintPdf'))}</button>
+              <button class="btn btn-blue" onclick="openPdfGateModal('${m.id}')">⬇ ${esc(t('btnDownloadPdf'))}</button>
               <button class="btn btn-outline cmp-btn ${isCmp ? 'selected' : ''}" onclick="toggleCompare('${m.id}')">${isCmp ? esc(t('btnCompared')) : '+ ' + esc(t('btnCompare'))}</button>
             </div>
           </div>
@@ -607,7 +614,7 @@ function renderMachineDetail() {
           <tr><th>${esc(t('paramCol'))}</th><th>${esc(t('specCol'))}</th></tr>
         </thead>
         <tbody>
-          ${m.specs.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}
+          ${m.specs.map(([k, v]) => `<tr><td>${esc(L(k))}</td><td>${fmtVal(v)}</td></tr>`).join('')}
         </tbody>
       </table>
     </div>
@@ -677,22 +684,10 @@ function renderSolutions() {
         <button class="btn btn-ppi" onclick="openPpiModal('Ligne complète / Usine 4.0')">📄 ${esc(t('btnPpiFull'))}</button>
       </div>
       <div class="info-grid-2">
-        <div class="ppi-step">
-          <h4>1. Pack Atelier Industriel Sur-Mesure (4 machines)</h4>
-          <p>Scie CNC <strong>NPC380 / NPC380S</strong> + Plaqueuse V-belt PUR <strong>NB771DE / NB771M</strong> + Centre 6 faces <strong>ND612DT / ND612DCT</strong> + Cellule Nesting <strong>NC5714LP</strong>.</p>
-        </div>
-        <div class="ppi-step">
-          <h4>2. Cellules Nesting & Débit Robotisé</h4>
-          <p>Alimentation par robot 4 axes, étiquetage rotatif en temps masqué, double portique <strong>NC6714LP PLUS</strong> et interconnexion MES / ERP.</p>
-        </div>
-        <div class="ppi-step">
-          <h4>3. Lignes de Plaquage Flexibles & Retourneurs</h4>
-          <p>Lignes simple ou double face jusqu'à 45–50 m/min avec retourneurs automatiques, stations PUR bi-couleur et contrôle qualité en ligne.</p>
-        </div>
-        <div class="ppi-step">
-          <h4>4. Emballage Carton Intelligent (Série NKP / JCP)</h4>
-          <p>Mesure dimensionnelle automatique, découpe carton CNC sur mesure sans stock de formats multiples et fermeture automatique.</p>
-        </div>
+        <div class="ppi-step"><h4>${esc(t('sol1T'))}</h4><p>${esc(t('sol1D'))}</p></div>
+        <div class="ppi-step"><h4>${esc(t('sol2T'))}</h4><p>${esc(t('sol2D'))}</p></div>
+        <div class="ppi-step"><h4>${esc(t('sol3T'))}</h4><p>${esc(t('sol3D'))}</p></div>
+        <div class="ppi-step"><h4>${esc(t('sol4T'))}</h4><p>${esc(t('sol4D'))}</p></div>
       </div>
     </div>
   `;
@@ -705,19 +700,19 @@ function renderService() {
       <div class="section-hdr"><h2>${esc(t('serviceTitle'))}</h2></div>
       <div class="info-grid-2">
         <div>
-          <h3 style="color:#0B5AA2;margin-bottom:8px;">Installation, Mise en Service & Formation</h3>
+          <h3 style="color:#0B5AA2;margin-bottom:8px;">${esc(t('srvSub'))}</h3>
           <ul class="highlights-ul" style="grid-template-columns:1fr;">
-            <li>Étude d'implantation atelier (énergie, aspiration poussières, air comprimé 0,6–0,7 MPa).</li>
-            <li>Installation mécanique, mise à niveau, calibration et tests de coupe / perçage.</li>
-            <li>Formation des opérateurs sur SYNTEC, NXCutSaw, FCC et maintenance préventive.</li>
-            <li>Assistance technique à distance et suivi de garantie constructeur 12 mois pièces.</li>
+            <li>${esc(t('srvLi1'))}</li>
+            <li>${esc(t('srvLi2'))}</li>
+            <li>${esc(t('srvLi3'))}</li>
+            <li>${esc(t('srvLi4'))}</li>
           </ul>
         </div>
         <div class="ppi-step" style="border-inline-start:4px solid #0DA945;">
-          <h4>Demande de Pièces de Rechange d'Origine</h4>
-          <p style="margin-bottom:10px;">Pour identifier rapidement toute pièce d'origine Nanxing, préparez la <strong>plaque signalétique</strong>, le <strong>numéro de série</strong> et une <strong>photo de la pièce</strong>.</p>
-          <button class="btn btn-ppi" style="width:100%;margin-bottom:8px;" onclick="openPpiModal('Pièces de rechange Nanxing')">🛠️ Commander / Identifier une pièce</button>
-          <a class="btn btn-wa" style="width:100%;" target="_blank" href="https://wa.me/${SITE_CONFIG.whatsappDigits}?text=${encodeURIComponent('Bonjour, j\'ai besoin d\'une pièce de rechange Nanxing (voici le modèle et la plaque signalétique) :')}">💬 Envoyer la photo par WhatsApp</a>
+          <h4>${esc(t('srvPartsT'))}</h4>
+          <p style="margin-bottom:10px;">${esc(t('srvPartsD'))}</p>
+          <button class="btn btn-ppi" style="width:100%;margin-bottom:8px;" onclick="openPpiModal('Pièces de rechange Nanxing')">${esc(t('srvPartsBtn'))}</button>
+          <a class="btn btn-wa" style="width:100%;" target="_blank" href="https://wa.me/${SITE_CONFIG.whatsappDigits}?text=${encodeURIComponent('Bonjour, j\'ai besoin d\'une pièce de rechange Nanxing (voici le modèle et la plaque signalétique) :')}">${esc(t('srvPartsWa'))}</a>
         </div>
       </div>
     </div>
@@ -729,14 +724,12 @@ function renderCompany() {
     ${buildBannerCarouselHtml('factoryCarousel', FACTORY_SLIDES)}
     <div class="info-page-card">
       <div class="section-hdr"><h2>${esc(t('companyTitle'))}</h2></div>
-      <p style="font-size:14px;color:#334155;margin-bottom:12px;">
-        Fondée en 1996 à Dongguan et cotée à la Bourse de Shenzhen (code 002757), <strong>Nanxing Machinery Co., Ltd.</strong> est l'un des leaders mondiaux des équipements intelligents pour l'industrie du bois et de l'ameublement. En Algérie, <strong>SISC</strong> assure la représentation technique, l'accompagnement des dossiers d'importation (PPI), l'émission de factures proforma officielles et le suivi technique.
-      </p>
+      <p style="font-size:14px;color:#334155;margin-bottom:12px;">${esc(t('cmpText'))}</p>
       <div class="kpi-row">
-        <div class="kpi-box"><strong>1996</strong><span>Année de création</span></div>
-        <div class="kpi-box"><strong>4</strong><span>Bases de production</span></div>
-        <div class="kpi-box"><strong>200+</strong><span>Centres de service mondiaux</span></div>
-        <div class="kpi-box"><strong>ISO 9001</strong><span>Certification qualité</span></div>
+        <div class="kpi-box"><strong>1996</strong><span>${esc(t('kpi1'))}</span></div>
+        <div class="kpi-box"><strong>4</strong><span>${esc(t('kpi2'))}</span></div>
+        <div class="kpi-box"><strong>200+</strong><span>${esc(t('kpi3'))}</span></div>
+        <div class="kpi-box"><strong>ISO 9001</strong><span>${esc(t('kpi4'))}</span></div>
       </div>
     </div>
   `;
@@ -749,11 +742,11 @@ function renderContact() {
       <div class="info-grid-2">
         <div>
           <div class="ppi-step" style="margin-bottom:14px;border-inline-start:4px solid #0B5AA2;">
-            <h4>Coordonnées officielles — www.nanxingdz.com</h4>
+            <h4>${esc(t('contactCardT'))}</h4>
             <p style="margin-top:6px;">
-              <strong>Email :</strong> <a href="mailto:${SITE_CONFIG.email}" style="color:#0B5AA2;font-weight:700;">${SITE_CONFIG.email}</a><br>
-              <strong>WhatsApp Commercial & PPI :</strong> <a target="_blank" href="https://wa.me/${SITE_CONFIG.whatsappDigits}" style="color:#098034;font-weight:700;">${SITE_CONFIG.whatsappDisplay}</a><br>
-              <strong>Politique tarifaire :</strong> ${esc(t('noPriceNotice'))}
+              <strong>${esc(t('lblEmail'))}</strong> <a href="mailto:${SITE_CONFIG.email}" style="color:#0B5AA2;font-weight:700;" dir="ltr">${SITE_CONFIG.email}</a><br>
+              <strong>${esc(t('lblWa'))}</strong> <a target="_blank" href="https://wa.me/${SITE_CONFIG.whatsappDigits}" style="color:#098034;font-weight:700;" dir="ltr">${SITE_CONFIG.whatsappDisplay}</a><br>
+              <strong>${esc(t('lblPolicy'))}</strong> ${esc(t('noPriceNotice'))}
             </p>
           </div>
           <div style="border-radius:10px;overflow:hidden;border:1px solid #E2E8F0;">
@@ -768,17 +761,225 @@ function renderContact() {
   `;
 }
 
+/* ---- Mandatory PDF Lead Capture Gate & Auto-Email (V4.2) ---- */
+function getSavedVisitor() {
+  try {
+    return JSON.parse(localStorage.getItem('nanxingdz_visitor') || '{}');
+  } catch (e) {
+    return {};
+  }
+}
+function saveVisitor(v) {
+  try {
+    localStorage.setItem('nanxingdz_visitor', JSON.stringify(v));
+  } catch (e) {}
+}
+
+function triggerFileDownload(url, filename) {
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename || '';
+  a.target = '_blank';
+  a.rel = 'noopener';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => document.body.removeChild(a), 200);
+}
+
+
+async function postLeadToEndpoint(payload) {
+  const url = SITE_CONFIG.formEndpoint;
+  const isAppsScript = url.indexOf('script.google.com') !== -1;
+  const headers = isAppsScript
+    ? { 'Content-Type': 'text/plain;charset=utf-8' }
+    : { 'Content-Type': 'application/json', 'Accept': 'application/json' };
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: headers,
+    body: JSON.stringify(payload)
+  });
+  const data = await res.json().catch(() => ({}));
+  return { res, data };
+}
+
+function openPdfGateModal(machineId) {
+  const m = MACHINES.find(x => x.id === machineId);
+  if (!m) return;
+  const saved = getSavedVisitor();
+  const opts = t('fNeedOpts').map(o => `<option value="${esc(o)}">${esc(o)}</option>`).join('');
+  document.getElementById('pdfGateModalTitle').textContent = `${t('pdfGateTitle')} — NANXING ${m.code}`;
+  document.getElementById('pdfGateModalBody').innerHTML = `
+    <div class="gate-notice">🔒 ${esc(t('pdfGateNotice'))}</div>
+    <form id="pdfGateForm" onsubmit="submitPdfGate(event, '${m.id}')" novalidate>
+      <div class="gate-grid-2">
+        <div class="form-group">
+          <label for="gate_name">${esc(t('fFullName'))}</label>
+          <input type="text" id="gate_name" required value="${esc(saved.name || '')}" placeholder="Ex: Karim Benali">
+        </div>
+        <div class="form-group">
+          <label for="gate_company">${esc(t('fCompanyReq'))}</label>
+          <input type="text" id="gate_company" required value="${esc(saved.company || '')}" placeholder="Ex: SARL Mobilier Moderne">
+        </div>
+      </div>
+      <div class="gate-grid-2">
+        <div class="form-group">
+          <label for="gate_wilaya">${esc(t('fWilayaReq'))}</label>
+          <input type="text" id="gate_wilaya" required value="${esc(saved.wilaya || '')}" placeholder="Ex: Alger, Oran, Sétif, Blida...">
+        </div>
+        <div class="form-group">
+          <label for="gate_phone">${esc(t('fPhoneReq'))}</label>
+          <input type="tel" id="gate_phone" dir="ltr" required value="${esc(saved.phone || '')}" placeholder="+213 5XX XX XX XX">
+        </div>
+      </div>
+      <div class="gate-grid-2">
+        <div class="form-group">
+          <label for="gate_email">${esc(t('fEmailReq'))}</label>
+          <input type="email" id="gate_email" dir="ltr" required value="${esc(saved.email || '')}" placeholder="contact@entreprise.dz">
+        </div>
+        <div class="form-group">
+          <label for="gate_need">${esc(t('fNeedReq'))}</label>
+          <select id="gate_need">${opts}</select>
+        </div>
+      </div>
+      <div id="gateFeedback" class="gate-feedback" style="display:none;"></div>
+      <button type="submit" id="gateSubmitBtn" class="btn btn-ppi" style="width:100%;padding:11px 16px;font-size:14px;">
+        ⬇ ${esc(t('pdfSubmitBtn'))}
+      </button>
+    </form>
+  `;
+  document.getElementById('pdfGateModal').classList.add('open');
+}
+
+function closePdfGateModal() {
+  document.getElementById('pdfGateModal').classList.remove('open');
+}
+
+async function submitPdfGate(e, machineId) {
+  e.preventDefault();
+  const m = MACHINES.find(x => x.id === machineId);
+  if (!m) return;
+
+  const name = (document.getElementById('gate_name')?.value || '').trim();
+  const company = (document.getElementById('gate_company')?.value || '').trim();
+  const wilaya = (document.getElementById('gate_wilaya')?.value || '').trim();
+  const phone = (document.getElementById('gate_phone')?.value || '').trim();
+  const email = (document.getElementById('gate_email')?.value || '').trim();
+  const need = (document.getElementById('gate_need')?.value || '').trim();
+  const fb = document.getElementById('gateFeedback');
+  const btn = document.getElementById('gateSubmitBtn');
+
+  function showErr(msg) {
+    fb.className = 'gate-feedback err';
+    fb.textContent = msg;
+    fb.style.display = 'block';
+  }
+
+  if (!name || !company || !wilaya || !phone || !email) {
+    showErr(t('pdfErrRequired'));
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    showErr(t('pdfErrEmail'));
+    return;
+  }
+  if (phone.replace(/\D/g, '').length < 8) {
+    showErr(t('pdfErrPhone'));
+    return;
+  }
+
+  saveVisitor({ name, company, wilaya, phone, email });
+  fb.style.display = 'none';
+  btn.disabled = true;
+  btn.textContent = '⏳ ' + t('pdfSending');
+
+  const pdfFilename = m.pdf.split('/').pop();
+  const isLocalFile = window.location.protocol === 'file:';
+
+  if (isLocalFile) {
+    renderPdfUnlocked(m, pdfFilename, name, t('pdfLocalNotice'));
+    triggerFileDownload(m.pdf, pdfFilename);
+    return;
+  }
+
+  const payload = {
+    name: name,
+    email: email,
+    Entreprise: company,
+    Wilaya: wilaya,
+    Telephone_WhatsApp: phone,
+    Besoin: need,
+    Machine_Demandee: 'NANXING ' + m.code,
+    Fiche_PDF: pdfFilename,
+    Langue: state.lang.toUpperCase(),
+    Source: SITE_CONFIG.domain + ' (Téléchargement Fiche PDF)',
+    _subject: `[nanxingdz.com] Prospect PDF — NANXING ${m.code} (${company} / ${wilaya})`,
+    _template: 'table',
+    _captcha: 'false',
+    _autoresponse: t('autoReplyBody')
+  };
+
+  try {
+    const { res, data } = await postLeadToEndpoint(payload);
+    const okFlag = (data && (data.success === true || data.success === 'true'));
+    const msgLower = String((data && data.message) || '').toLowerCase();
+
+    if (res.ok && okFlag) {
+      renderPdfUnlocked(m, pdfFilename, name, t('pdfSuccessMsg'));
+      triggerFileDownload(m.pdf, pdfFilename);
+    } else if (msgLower.includes('activat')) {
+      showErr(t('pdfActivationNotice'));
+      btn.disabled = false;
+      btn.textContent = '⬇ ' + t('pdfSubmitBtn');
+    } else {
+      showErr(t('pdfErrNetwork'));
+      btn.disabled = false;
+      btn.textContent = '⬇ ' + t('pdfSubmitBtn');
+    }
+  } catch (err) {
+    showErr(t('pdfErrNetwork'));
+    btn.disabled = false;
+    btn.textContent = '⬇ ' + t('pdfSubmitBtn');
+  }
+}
+
+function renderPdfUnlocked(m, pdfFilename, visitorName, msg) {
+  document.getElementById('pdfGateModalBody').innerHTML = `
+    <div class="gate-success-box">
+      <div style="font-size:32px;margin-bottom:6px;">✅</div>
+      <h4>${esc(t('pdfSuccessTitle'))}</h4>
+      <p>${esc(msg)}</p>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px;">
+        <a class="btn btn-blue" href="${m.pdf}" download="${esc(pdfFilename)}" target="_blank">${esc(t('pdfManualLink'))}</a>
+        <button class="btn btn-ppi" onclick="closePdfGateModal(); openPpiModal('${esc(m.code)}')">📄 ${esc(t('btnPpiFull'))}</button>
+      </div>
+    </div>
+  `;
+}
+
 /* ---- PPI / Proforma Form (Modal + Contact Page) ---- */
 function buildPpiFormHtml(prefix, prefillMachines) {
+  const saved = getSavedVisitor();
   const opts = t('fProjectOpts').map(o => `<option value="${esc(o)}">${esc(o)}</option>`).join('');
   return `
-    <div class="form-group">
-      <label>${esc(t('fCompany'))}</label>
-      <input type="text" id="${prefix}_company" placeholder="Ex: SARL Mobilier Industriel">
+    <div class="gate-grid-2">
+      <div class="form-group">
+        <label>${esc(t('fCompany'))}</label>
+        <input type="text" id="${prefix}_company" value="${esc(saved.company || '')}" placeholder="Ex: SARL Mobilier Industriel">
+      </div>
+      <div class="form-group">
+        <label>${esc(t('fWilaya'))}</label>
+        <input type="text" id="${prefix}_wilaya" value="${esc(saved.wilaya || '')}" placeholder="Ex: Alger, Oran, Sétif, Blida...">
+      </div>
     </div>
-    <div class="form-group">
-      <label>${esc(t('fWilaya'))}</label>
-      <input type="text" id="${prefix}_wilaya" placeholder="Ex: Alger, Oran, Sétif, Béjaïa, Blida...">
+    <div class="gate-grid-2">
+      <div class="form-group">
+        <label>${esc(t('fEmailOpt'))}</label>
+        <input type="email" id="${prefix}_email" dir="ltr" value="${esc(saved.email || '')}" placeholder="contact@entreprise.dz">
+      </div>
+      <div class="form-group">
+        <label>${esc(t('fPhoneOpt'))}</label>
+        <input type="tel" id="${prefix}_phone" dir="ltr" value="${esc(saved.phone || '')}" placeholder="+213 5XX XX XX XX">
+      </div>
     </div>
     <div class="form-group">
       <label>${esc(t('fProjectType'))}</label>
@@ -792,9 +993,10 @@ function buildPpiFormHtml(prefix, prefillMachines) {
       <label>${esc(t('fNotes'))}</label>
       <textarea id="${prefix}_notes" rows="3"></textarea>
     </div>
+    <div id="${prefix}_fb" class="gate-feedback" style="display:none;"></div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;">
-      <button class="btn btn-wa" style="flex:1;" onclick="submitPpi('${prefix}','wa')">💬 ${esc(t('sendWa'))}</button>
-      <button class="btn btn-blue" style="flex:1;" onclick="submitPpi('${prefix}','mail')">✉ ${esc(t('sendMail'))}</button>
+      <button type="button" id="${prefix}_mailBtn" class="btn btn-blue" style="flex:1;" onclick="submitPpi('${prefix}','direct')">✉ ${esc(t('sendDirectMail'))}</button>
+      <button type="button" class="btn btn-wa" style="flex:1;" onclick="submitPpi('${prefix}','wa')">💬 ${esc(t('sendWa'))}</button>
     </div>
   `;
 }
@@ -810,26 +1012,78 @@ function openPpiModal(machineCode) {
 function closePpiModal() {
   document.getElementById('ppiModal').classList.remove('open');
 }
-function submitPpi(prefix, channel) {
+async function submitPpi(prefix, channel) {
   const company = (document.getElementById(prefix + '_company')?.value || '').trim();
   const wilaya = (document.getElementById(prefix + '_wilaya')?.value || '').trim();
+  const email = (document.getElementById(prefix + '_email')?.value || '').trim();
+  const phone = (document.getElementById(prefix + '_phone')?.value || '').trim();
   const type = (document.getElementById(prefix + '_type')?.value || '').trim();
   const machines = (document.getElementById(prefix + '_machines')?.value || '').trim();
   const notes = (document.getElementById(prefix + '_notes')?.value || '').trim();
+  const fb = document.getElementById(prefix + '_fb');
 
   const body = [
     `[www.nanxingdz.com — ${type}]`,
     company ? `Entreprise : ${company}` : null,
     wilaya ? `Wilaya : ${wilaya}` : null,
+    email ? `Email : ${email}` : null,
+    phone ? `Téléphone : ${phone}` : null,
     machines ? `Machine(s) : ${machines}` : null,
     notes ? `Précisions : ${notes}` : null
   ].filter(Boolean).join('\n');
 
   if (channel === 'wa') {
     window.open(`https://wa.me/${SITE_CONFIG.whatsappDigits}?text=${encodeURIComponent(body)}`, '_blank');
-  } else {
+    return;
+  }
+
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    if (fb) {
+      fb.className = 'gate-feedback err';
+      fb.textContent = t('pdfErrEmail');
+      fb.style.display = 'block';
+    }
+    return;
+  }
+
+  const mailBtn = document.getElementById(prefix + '_mailBtn');
+  if (mailBtn) { mailBtn.disabled = true; mailBtn.textContent = '⏳ ' + t('pdfSending'); }
+
+  const payload = {
+    name: company || 'Client NanxingDZ',
+    email: email,
+    Entreprise: company,
+    Wilaya: wilaya,
+    Telephone_WhatsApp: phone,
+    Type_Demande: type,
+    Machines: machines,
+    Precisions: notes,
+    Langue: state.lang.toUpperCase(),
+    Source: SITE_CONFIG.domain + ' (Formulaire PPI / Contact)',
+    _subject: `[nanxingdz.com] ${type}${machines ? ' — ' + machines : ''}`,
+    _template: 'table',
+    _captcha: 'false',
+    _autoresponse: t('autoReplyBody')
+  };
+
+  try {
+    const { res, data } = await postLeadToEndpoint(payload);
+    if (res.ok && (data.success === true || data.success === 'true')) {
+      if (fb) {
+        fb.className = 'gate-feedback ok';
+        fb.textContent = '✅ ' + t('ppiDirectSent');
+        fb.style.display = 'block';
+      }
+      if (mailBtn) { mailBtn.textContent = '✅ ' + t('sendDirectMail'); }
+    } else {
+      const subj = `Demande ${type}${machines ? ' — ' + machines : ''} (nanxingdz.com)`;
+      window.location.href = `mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+      if (mailBtn) { mailBtn.disabled = false; mailBtn.textContent = '✉ ' + t('sendDirectMail'); }
+    }
+  } catch (err) {
     const subj = `Demande ${type}${machines ? ' — ' + machines : ''} (nanxingdz.com)`;
     window.location.href = `mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+    if (mailBtn) { mailBtn.disabled = false; mailBtn.textContent = '✉ ' + t('sendDirectMail'); }
   }
 }
 
@@ -868,13 +1122,13 @@ function openCompareModal() {
   if (!selected.length) return;
   const codes = selected.map(m => m.code).join(', ');
   const rows = [
-    ['Photo', ...selected.map(m => `<img src="${m.images[0].src}" style="height:85px;margin:0 auto;object-fit:contain;">`)],
-    ['Famille', ...selected.map(m => esc(L(m.catLabel)))],
-    ['Désignation', ...selected.map(m => esc(L(m.subtitle)))],
-    ['Points clés 1', ...selected.map(m => m.keyMetrics[0] ? `<strong>${esc(L(m.keyMetrics[0].k))}</strong> : ${esc(m.keyMetrics[0].v)}` : '—')],
-    ['Points clés 2', ...selected.map(m => m.keyMetrics[1] ? `<strong>${esc(L(m.keyMetrics[1].k))}</strong> : ${esc(m.keyMetrics[1].v)}` : '—')],
-    ['Points clés 3', ...selected.map(m => m.keyMetrics[2] ? `<strong>${esc(L(m.keyMetrics[2].k))}</strong> : ${esc(m.keyMetrics[2].v)}` : '—')],
-    ['Tarification', ...selected.map(() => `<span style="color:#098034;font-weight:700;">Sur devis / Proforma PPI</span>`)]
+    [esc(t('cmpPhoto')), ...selected.map(m => `<img src="${m.images[0].src}" style="height:85px;margin:0 auto;object-fit:contain;">`)],
+    [esc(t('cmpFamily')), ...selected.map(m => esc(L(m.catLabel)))],
+    [esc(t('cmpDesc')), ...selected.map(m => esc(L(m.subtitle)))],
+    [esc(t('cmpKey1')), ...selected.map(m => m.keyMetrics[0] ? `<strong>${esc(L(m.keyMetrics[0].k))}</strong> : ${fmtVal(m.keyMetrics[0].v)}` : '—')],
+    [esc(t('cmpKey2')), ...selected.map(m => m.keyMetrics[1] ? `<strong>${esc(L(m.keyMetrics[1].k))}</strong> : ${fmtVal(m.keyMetrics[1].v)}` : '—')],
+    [esc(t('cmpKey3')), ...selected.map(m => m.keyMetrics[2] ? `<strong>${esc(L(m.keyMetrics[2].k))}</strong> : ${fmtVal(m.keyMetrics[2].v)}` : '—')],
+    [esc(t('cmpPricing')), ...selected.map(() => `<span style="color:#098034;font-weight:700;">${esc(t('cmpPricingVal'))}</span>`)]
   ];
   document.getElementById('compareModalTitle').textContent = `${t('btnCompare')} (${selected.length}/3)`;
   document.getElementById('compareModalBody').innerHTML = `
@@ -900,6 +1154,8 @@ function renderFooter() {
   document.getElementById('footerQuickTitle').textContent = t('footerQuick');
   document.getElementById('footerContactTitle').textContent = t('footerContact');
   document.getElementById('footerRight').textContent = t('footerRight');
+  const fl = [['flCat','footerLinkCat'],['flSol','footerLinkSol'],['flSrv','footerLinkSrv'],['flPpi','footerLinkPpi']];
+  fl.forEach(([id, key]) => { const el = document.getElementById(id); if (el) el.textContent = t(key); });
 }
 
 /* ---- Main Dispatcher ---- */

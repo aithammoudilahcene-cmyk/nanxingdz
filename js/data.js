@@ -1,9 +1,11 @@
-/* www.nanxingdz.com — Base de données complète V4 (108 équipements · 6 familles · sans prix) */
+/* www.nanxingdz.com — Base de données V4.2 (108 fiches PDF individuelles + Capture Prospects · sans prix) */
 const SITE_CONFIG = {
   domain: 'www.nanxingdz.com',
   email: 'contact@nanxingdz.com',
   whatsappDisplay: '+1 438 816 3232',
-  whatsappDigits: '14388163232'
+  whatsappDigits: '14388163232',
+  // Remplacez l'URL ci-dessous par l'URL de votre Application Web Google Apps Script (https://script.google.com/macros/s/.../exec)
+  formEndpoint: 'https://script.google.com/macros/s/AKfycbxZXkQxvog4JXdO25rMWoOCfq1lVwzEqFRSlsEoMWG2pxUKtz1gZ1zzjrBrqor9odKR2A/exec'
 };
 
 const I18N = {
@@ -91,7 +93,75 @@ const I18N = {
       "Scies CNC séries NPC / NPL · Plaqueuses V-belt & PUR · Centres 6 faces ND612 · Nesting NC5714LP",
       "Étude de dossiers PPI & lignes complètes pour industriels en Algérie — contact@nanxingdz.com",
       "Support WhatsApp dédié : +1 438 816 3232"
-    ]
+    ],
+    "cmpPhoto": "Photo",
+    "cmpFamily": "Famille",
+    "cmpDesc": "Désignation",
+    "cmpKey1": "Point clé 1",
+    "cmpKey2": "Point clé 2",
+    "cmpKey3": "Point clé 3",
+    "cmpPricing": "Tarification",
+    "cmpPricingVal": "Sur devis / Proforma PPI",
+    "footerLinkCat": "Catalogue Équipements (108 modèles)",
+    "footerLinkSol": "Solutions & Lignes Automatisées",
+    "footerLinkSrv": "Service Après-Vente & Pièces",
+    "footerLinkPpi": "Demander une Facture Proforma (PPI)",
+    "sol1T": "1. Pack Atelier Industriel Sur-Mesure (4 machines)",
+    "sol1D": "Scie CNC NPC380 / NPC380S + Plaqueuse V-belt PUR NB771DE / NB771M + Centre 6 faces ND612DT / ND612DCT + Cellule Nesting NC5714LP.",
+    "sol2T": "2. Cellules Nesting & Débit Robotisé",
+    "sol2D": "Alimentation par robot 4 axes, étiquetage rotatif en temps masqué, double portique NC6714LP PLUS et interconnexion MES / ERP.",
+    "sol3T": "3. Lignes de Plaquage Flexibles & Retourneurs",
+    "sol3D": "Lignes simple ou double face jusqu'à 45–50 m/min avec retourneurs automatiques, stations PUR bi-couleur et contrôle qualité en ligne.",
+    "sol4T": "4. Emballage Carton Intelligent (Série NKP / JCP)",
+    "sol4D": "Mesure dimensionnelle automatique, découpe carton CNC sur mesure sans stock de formats multiples et fermeture automatique.",
+    "srvSub": "Installation, Mise en Service & Formation",
+    "srvLi1": "Étude d'implantation atelier (énergie, aspiration poussières, air comprimé 0,6–0,7 MPa).",
+    "srvLi2": "Installation mécanique, mise à niveau, calibration et tests de coupe / perçage.",
+    "srvLi3": "Formation des opérateurs sur SYNTEC, NXCutSaw, FCC et maintenance préventive.",
+    "srvLi4": "Assistance technique à distance et suivi de garantie constructeur 12 mois pièces.",
+    "srvPartsT": "Demande de Pièces de Rechange d'Origine",
+    "srvPartsD": "Pour identifier rapidement toute pièce d'origine Nanxing, préparez la plaque signalétique, le numéro de série et une photo de la pièce.",
+    "srvPartsBtn": "🛠️ Commander / Identifier une pièce",
+    "srvPartsWa": "💬 Envoyer la photo par WhatsApp",
+    "cmpText": "Fondée en 1996 à Dongguan et cotée à la Bourse de Shenzhen (code 002757), Nanxing Machinery Co., Ltd. est l'un des leaders mondiaux des équipements intelligents pour l'industrie du bois et de l'ameublement. En Algérie, SISC assure la représentation technique, l'accompagnement des dossiers d'importation (PPI), l'émission de factures proforma officielles et le suivi technique.",
+    "kpi1": "Année de création",
+    "kpi2": "Bases de production",
+    "kpi3": "Centres de service mondiaux",
+    "kpi4": "Certification qualité",
+    "contactCardT": "Coordonnées officielles — www.nanxingdz.com",
+    "lblEmail": "Email :",
+    "lblWa": "WhatsApp Commercial & PPI :",
+    "lblPolicy": "Politique tarifaire :",
+    "pdfGateTitle": "Accès Fiche Technique PDF",
+    "pdfGateNotice": "Pour télécharger la fiche technique PDF individuelle de cette machine, veuillez compléter cette fiche de renseignement. Vos coordonnées seront transmises à notre équipe et un message de remerciement vous sera envoyé automatiquement par email.",
+    "fFullName": "Nom et prénom *",
+    "fCompanyReq": "Entreprise / Atelier *",
+    "fWilayaReq": "Wilaya / Ville *",
+    "fEmailReq": "Adresse email *",
+    "fPhoneReq": "Téléphone / WhatsApp *",
+    "fNeedReq": "Votre besoin",
+    "fNeedOpts": [
+      "Demande de Facture Proforma (PPI)",
+      "Projet d'achat à court terme",
+      "Étude de ligne / Extension d'atelier",
+      "Documentation technique uniquement"
+    ],
+    "pdfSubmitBtn": "Valider et télécharger la fiche PDF",
+    "pdfSending": "Enregistrement et préparation du PDF...",
+    "pdfErrRequired": "Veuillez remplir tous les champs obligatoires (*) pour débloquer le téléchargement.",
+    "pdfErrEmail": "Veuillez saisir une adresse email valide (ex. contact@entreprise.dz).",
+    "pdfErrPhone": "Veuillez saisir un numéro de téléphone ou WhatsApp valide (au moins 8 chiffres).",
+    "pdfSuccessTitle": "Merci pour votre intérêt !",
+    "pdfSuccessMsg": "Vos renseignements ont bien été transmis à contact@nanxingdz.com et un email de remerciement vient de vous être envoyé. Le téléchargement de la fiche individuelle démarre automatiquement.",
+    "pdfManualLink": "⬇ Télécharger la fiche PDF (si le téléchargement n'a pas démarré)",
+    "pdfErrNetwork": "Impossible de joindre le service d'envoi pour le moment. Vérifiez votre connexion Internet et réessayez.",
+    "pdfActivationNotice": "Activation initiale requise : un email d'activation vient d'être envoyé sur contact@nanxingdz.com. Ouvrez cette boîte mail et cliquez une fois sur « Activate Form », puis réessayez.",
+    "pdfLocalNotice": "Mode aperçu local détecté : sur le site en ligne (https://), vos coordonnées sont envoyées automatiquement à contact@nanxingdz.com avec email de remerciement. Téléchargement local autorisé pour votre test.",
+    "autoReplyBody": "Bonjour,\n\nMerci d'avoir visité notre portail officiel www.nanxingdz.com et pour l'intérêt que vous portez aux équipements industriels Nanxing Machinery.\n\nVotre téléchargement de la fiche technique PDF demandée a bien été enregistré. Notre équipe technique SISC reste à votre entière disposition pour toute étude d'atelier, configuration sur mesure ou émission de Facture Proforma (dossier PPI Algérie).\n\nCordialement,\nL'équipe Nanxing Algérie — SISC\nSite web : www.nanxingdz.com\nEmail : contact@nanxingdz.com\nWhatsApp : +1 438 816 3232",
+    "ppiDirectSent": "Votre demande a bien été transmise à contact@nanxingdz.com et un accusé de réception vous a été envoyé par email.",
+    "fEmailOpt": "Votre adresse email (pour recevoir l'accusé de réception)",
+    "fPhoneOpt": "Téléphone / WhatsApp",
+    "sendDirectMail": "Envoyer directement à contact@nanxingdz.com"
   },
   "ar": {
     "brandSub": "البوابة الرسمية للجزائر · SISC",
@@ -177,7 +247,75 @@ const I18N = {
       "مناشير CNC · ماكينات لصق الحواف V-belt و PUR · مراكز التثقيب سداسية الأوجه ND612 · خلايا Nesting",
       "مرافقة كاملة لملفات PPI وخطوط الإنتاج الصناعية في الجزائر — contact@nanxingdz.com",
       "واتساب مخصص للاستشارات والعروض: +1 438 816 3232"
-    ]
+    ],
+    "cmpPhoto": "الصورة",
+    "cmpFamily": "العائلة",
+    "cmpDesc": "الوصف",
+    "cmpKey1": "الميزة الرئيسية 1",
+    "cmpKey2": "الميزة الرئيسية 2",
+    "cmpKey3": "الميزة الرئيسية 3",
+    "cmpPricing": "التسعير",
+    "cmpPricingVal": "عرض سعر / فاتورة أولية PPI",
+    "footerLinkCat": "كتالوج الماكينات (108 موديل)",
+    "footerLinkSol": "الحلول وخطوط الإنتاج المؤتمتة",
+    "footerLinkSrv": "خدمة ما بعد البيع وقطع الغيار",
+    "footerLinkPpi": "طلب فاتورة أولية (ملف PPI)",
+    "sol1T": "1. باقة الورشة الصناعية المتكاملة (4 ماكينات)",
+    "sol1D": "منشار CNC NPC380 / NPC380S + ماكينة لصق حواف PUR NB771DE / NB771M + مركز تثقيب سداسي الأوجه ND612DT / ND612DCT + خلية Nesting NC5714LP.",
+    "sol2T": "2. خلايا Nesting والتقطيع الروبوتي",
+    "sol2D": "تغذية بروبوت 4 محاور بدون حفرة، لصق ملصقات دوّار، جسر مزدوج NC6714LP PLUS وربط كامل مع MES / ERP.",
+    "sol3T": "3. خطوط لصق الحواف المرنة ووحدات التدوير",
+    "sol3D": "خطوط أحادية أو ثنائية الجانب بسرعة تصل إلى 45–50 م/دقيقة مع مرجعات آلية ومحطات غراء PUR ثنائية اللون.",
+    "sol4T": "4. التغليف وتقطيع الكرتون الذكي (سلسلة NKP / JCP)",
+    "sol4D": "قياس تلقائي لأبعاد الطرود، تقطيع كرتون CNC حسب المقاس بدون تخزين مقاسات متعددة وإغلاق آلي.",
+    "srvSub": "التركيب، التشغيل وتكوين العمال",
+    "srvLi1": "دراسة تخطيط المصنع (الكهرباء، شفط الغبار، الهواء المضغوط 0.6–0.7 MPa).",
+    "srvLi2": "التركيب الميكانيكي، الضبط والمعايرة واختبارات القص والتثقيب.",
+    "srvLi3": "تكوين المشغّلين على أنظمة SYNTEC و NXCutSaw و FCC والصيانة الوقائية.",
+    "srvLi4": "دعم تقني عن بُعد ومتابعة ضمان المصنع لمدة 12 شهراً لقطع الغيار.",
+    "srvPartsT": "طلب قطع الغيار الأصلية",
+    "srvPartsD": "لتحديد أي قطعة غيار أصلية من Nanxing بسرعة، يرجى تجهيز اللوحة التعريفية للماكينة، الرقم التسلسلي وصورة واضحة للقطعة.",
+    "srvPartsBtn": "🛠️ طلب / تحديد قطعة غيار",
+    "srvPartsWa": "💬 إرسال الصورة عبر واتساب",
+    "cmpText": "تأسست شركة Nanxing Machinery Co., Ltd. عام 1996 في دونغقوان وهي مدرجة في بورصة شنتشن (002757)، وتُعد من الرواد العالميين في معدات صناعة الأثاث الذكية. في الجزائر، تتولى SISC التمثيل التقني ومرافقة ملفات الاستيراد (PPI) وإصدار الفواتير الأولية الرسمية والمتابعة التقنية.",
+    "kpi1": "سنة التأسيس",
+    "kpi2": "قواعد الإنتاج",
+    "kpi3": "مركز خدمة عالمياً",
+    "kpi4": "شهادة الجودة",
+    "contactCardT": "بيانات التواصل الرسمية — www.nanxingdz.com",
+    "lblEmail": "البريد الإلكتروني:",
+    "lblWa": "واتساب المبيعات و PPI:",
+    "lblPolicy": "سياسة الأسعار:",
+    "pdfGateTitle": "تحميل البطاقة التقنية PDF",
+    "pdfGateNotice": "لتحميل البطاقة التقنية الخاصة بهذه الماكينة مجاناً، يرجى ملء استمارة المعلومات الإلزامية أدناه. سيتم إرسال بياناتك إلى فريقنا وإرسال رسالة شكر تلقائية إلى بريدك الإلكتروني.",
+    "fFullName": "الاسم واللقب *",
+    "fCompanyReq": "اسم الشركة / المصنع *",
+    "fWilayaReq": "الولاية / المدينة *",
+    "fEmailReq": "البريد الإلكتروني *",
+    "fPhoneReq": "رقم الهاتف / واتساب *",
+    "fNeedReq": "طبيعة المشروع",
+    "fNeedOpts": [
+      "طلب فاتورة أولية (ملف PPI)",
+      "مشروع شراء قريب",
+      "دراسة خط إنتاج / توسيع مصنع",
+      "معلومات تقنية فقط"
+    ],
+    "pdfSubmitBtn": "تأكيد وتحميل البطاقة التقنية PDF",
+    "pdfSending": "جاري تسجيل البيانات وتجهيز ملف PDF...",
+    "pdfErrRequired": "يرجى ملء جميع الحقول الإلزامية (*) لتفعيل التحميل.",
+    "pdfErrEmail": "يرجى إدخال بريد إلكتروني صحيح (مثال: name@company.dz).",
+    "pdfErrPhone": "يرجى إدخال رقم هاتف أو واتساب صحيح (8 أرقام على الأقل).",
+    "pdfSuccessTitle": "شكراً لزيارتكم واهتمامكم!",
+    "pdfSuccessMsg": "تم إرسال بياناتك بنجاح إلى contact@nanxingdz.com وتم إرسال رسالة شكر تلقائية إلى بريدك الإلكتروني. يبدأ تحميل البطاقة التقنية لهذه الماكينة الآن.",
+    "pdfManualLink": "⬇ تحميل البطاقة التقنية PDF (في حال لم يبدأ التحميل تلقائياً)",
+    "pdfErrNetwork": "تعذر الاتصال بخدمة الإرسال حالياً. يرجى التحقق من اتصال الإنترنت والمحاولة مجدداً.",
+    "pdfActivationNotice": "مطلوب تفعيل أولي لمرة واحدة: تم إرسال رسالة تفعيل إلى contact@nanxingdz.com. اضغط على Activate Form داخل البريد ثم أعد المحاولة.",
+    "pdfLocalNotice": "وضع المعاينة المحلية: عند فتح الموقع عبر https:// يتم إرسال البيانات تلقائياً إلى contact@nanxingdz.com مع رسالة شكر تلقائية للزائر.",
+    "autoReplyBody": "السلام عليكم،\n\nشكراً لزيارتكم بوابتنا الرسمية www.nanxingdz.com ولاهتمامكم بمعدات Nanxing Machinery الصناعية.\n\nلقد تم تسجيل طلبكم لتحميل البطاقة التقنية PDF بنجاح. يبقى فريقنا التقني في خدمتكم لأي استفسار، دراسة مشروع أو إعداد فاتورة أولية مطابقة لملف PPI في الجزائر.\n\nمع خالص التحية،\nفريق Nanxing الجزائر — SISC\nالموقع: www.nanxingdz.com\nالبريد الإلكتروني: contact@nanxingdz.com\nواتساب: +1 438 816 3232",
+    "ppiDirectSent": "تم إرسال طلبك بنجاح إلى contact@nanxingdz.com وتم إرسال رسالة تأكيد إلى بريدك الإلكتروني.",
+    "fEmailOpt": "بريدك الإلكتروني (لتلقي رسالة التأكيد)",
+    "fPhoneOpt": "رقم الهاتف / واتساب",
+    "sendDirectMail": "إرسال مباشر إلى contact@nanxingdz.com"
   },
   "en": {
     "brandSub": "Official Algeria Portal · SISC",
@@ -263,7 +401,75 @@ const I18N = {
       "CNC Beam Saws · V-belt & PUR Edge Banders · 6-Sided Drilling ND612 · CNC Nesting NC5714LP",
       "Dedicated PPI import dossier support for Algerian manufacturers — contact@nanxingdz.com",
       "Direct WhatsApp Desk: +1 438 816 3232"
-    ]
+    ],
+    "cmpPhoto": "Photo",
+    "cmpFamily": "Family",
+    "cmpDesc": "Description",
+    "cmpKey1": "Key spec 1",
+    "cmpKey2": "Key spec 2",
+    "cmpKey3": "Key spec 3",
+    "cmpPricing": "Pricing",
+    "cmpPricingVal": "On request / PPI Proforma",
+    "footerLinkCat": "Equipment Catalogue (108 models)",
+    "footerLinkSol": "Automated Solutions & Lines",
+    "footerLinkSrv": "After-Sales Service & Spare Parts",
+    "footerLinkPpi": "Request Proforma Invoice (PPI)",
+    "sol1T": "1. Complete Custom Workshop Pack (4 Machines)",
+    "sol1D": "NPC380 / NPC380S CNC beam saw + NB771DE / NB771M V-belt PUR edge bander + ND612DT / ND612DCT 6-sided drill + NC5714LP nesting cell.",
+    "sol2T": "2. Robotic Nesting & Sizing Cells",
+    "sol2D": "Pit-free 4-axis robotic feeding, masked-time rotary labeling, NC6714LP PLUS dual gantry, and MES / ERP connectivity.",
+    "sol3T": "3. Flexible Edge Banding & Return Lines",
+    "sol3D": "Single or double-sided lines up to 45–50 m/min with automatic panel returners, dual-color PUR stations, and inline quality control.",
+    "sol4T": "4. Smart Cardboard Packaging (NKP / JCP Series)",
+    "sol4D": "Automatic 3D package measurement, custom CNC cardboard box cutting without box inventory, and automated sealing.",
+    "srvSub": "Installation, Commissioning & Operator Training",
+    "srvLi1": "Workshop layout study (electrical power, dust extraction, compressed air 0.6–0.7 MPa).",
+    "srvLi2": "Mechanical installation, leveling, calibration, and cutting/drilling acceptance tests.",
+    "srvLi3": "Operator training on SYNTEC, NXCutSaw, FCC software, and preventive maintenance.",
+    "srvLi4": "Remote technical support and 12-month manufacturer spare-parts warranty follow-up.",
+    "srvPartsT": "Genuine Spare Parts Request",
+    "srvPartsD": "To quickly identify any original Nanxing spare part, please prepare the machine nameplate, serial number, and a clear photo of the part.",
+    "srvPartsBtn": "🛠️ Order / Identify a Spare Part",
+    "srvPartsWa": "💬 Send Photo via WhatsApp",
+    "cmpText": "Founded in 1996 in Dongguan and listed on the Shenzhen Stock Exchange (002757), Nanxing Machinery Co., Ltd. is a global leader in intelligent woodworking and furniture machinery. In Algeria, SISC provides technical representation, PPI import dossier support, official proforma invoices, and after-sales coordination.",
+    "kpi1": "Founded",
+    "kpi2": "Manufacturing bases",
+    "kpi3": "Global service centers",
+    "kpi4": "Quality certification",
+    "contactCardT": "Official Contacts — www.nanxingdz.com",
+    "lblEmail": "Email:",
+    "lblWa": "Sales & PPI WhatsApp:",
+    "lblPolicy": "Pricing policy:",
+    "pdfGateTitle": "PDF Technical Datasheet Access",
+    "pdfGateNotice": "To download the individual PDF datasheet for this specific machine, please complete this short contact form. Your inquiry will be sent to our team and an automatic thank-you email will be delivered to your inbox.",
+    "fFullName": "Full Name *",
+    "fCompanyReq": "Company / Factory *",
+    "fWilayaReq": "Wilaya / City *",
+    "fEmailReq": "Email Address *",
+    "fPhoneReq": "Phone / WhatsApp *",
+    "fNeedReq": "Project / Need",
+    "fNeedOpts": [
+      "Proforma Invoice Request (PPI)",
+      "Short-term purchase project",
+      "Production line / Workshop expansion",
+      "Technical information only"
+    ],
+    "pdfSubmitBtn": "Submit & Download PDF Datasheet",
+    "pdfSending": "Submitting your details & preparing PDF...",
+    "pdfErrRequired": "Please fill in all required fields (*) to unlock the PDF download.",
+    "pdfErrEmail": "Please enter a valid email address (e.g. name@company.com).",
+    "pdfErrPhone": "Please enter a valid phone or WhatsApp number (at least 8 digits).",
+    "pdfSuccessTitle": "Thank you for your interest!",
+    "pdfSuccessMsg": "Your details have been sent to contact@nanxingdz.com and an automatic thank-you email has been sent to your address. Your individual machine PDF is now downloading.",
+    "pdfManualLink": "⬇ Download PDF Datasheet (if download didn't start)",
+    "pdfErrNetwork": "Could not reach the submission service right now. Please check your internet connection and try again.",
+    "pdfActivationNotice": "One-time activation required: an activation email has been sent to contact@nanxingdz.com. Click 'Activate Form' once in that inbox, then try again.",
+    "pdfLocalNotice": "Local preview mode detected: once hosted on https://, leads are automatically emailed to contact@nanxingdz.com with an automatic thank-you reply.",
+    "autoReplyBody": "Hello,\n\nThank you for visiting our official portal www.nanxingdz.com and for your interest in Nanxing Machinery industrial equipment.\n\nYour PDF technical datasheet download has been recorded. Our SISC technical team remains at your disposal for any technical details, workshop layout study, or official PPI Proforma Invoice in Algeria.\n\nBest regards,\nNanxing Algeria Team — SISC\nWebsite: www.nanxingdz.com\nEmail: contact@nanxingdz.com\nWhatsApp: +1 438 816 3232",
+    "ppiDirectSent": "Your request has been sent to contact@nanxingdz.com and a confirmation email has been sent to your inbox.",
+    "fEmailOpt": "Your Email Address (to receive confirmation)",
+    "fPhoneOpt": "Phone / WhatsApp",
+    "sendDirectMail": "Send directly to contact@nanxingdz.com"
   }
 };
 
@@ -299,11 +505,11 @@ const TAXONOMY = [
             }
           },
           {
-            "id": "eb-auto",
+            "id": "eb-manual",
             "label": {
-              "fr": "Plaqueuses automatiques",
-              "ar": "أوتوماتيكية",
-              "en": "Auto Edge Bander"
+              "fr": "Plaqueuses manuelles & courbes",
+              "ar": "لصق الحواف اليدوي والمنحني",
+              "en": "Manual & Curved Edge Bander"
             }
           },
           {
@@ -371,14 +577,6 @@ const TAXONOMY = [
               "fr": "Scies CNC chargement arrière",
               "ar": "تغذية خلفية CNC",
               "en": "Rear Feed Panel Dividing Saw"
-            }
-          },
-          {
-            "id": "saw-precision",
-            "label": {
-              "fr": "Scies de précision",
-              "ar": "مناشير دقيقة",
-              "en": "Precision Panel Saw"
             }
           },
           {
@@ -914,7 +1112,11 @@ const MACHINES = [
           "ar": "أقصى قص",
           "en": "Max cutting"
         },
-        "v": "3 800 × 120 mm"
+        "v": {
+          "fr": "3 800 × 120 mm",
+          "ar": "3 800 × 120 mm",
+          "en": "3 800 × 120 mm"
+        }
       },
       {
         "k": {
@@ -922,7 +1124,11 @@ const MACHINES = [
           "ar": "المحرك الرئيسي",
           "en": "Main motor"
         },
-        "v": "18,5 kW + 2,2 kW"
+        "v": {
+          "fr": "18,5 kW + 2,2 kW",
+          "ar": "18.5 kW + 2.2 kW",
+          "en": "18.5 kW + 2.2 kW"
+        }
       },
       {
         "k": {
@@ -930,48 +1136,124 @@ const MACHINES = [
           "ar": "سرعة العربة",
           "en": "Carriage speed"
         },
-        "v": "90 / 120 m/min"
+        "v": {
+          "fr": "90 / 120 m/min",
+          "ar": "90 / 120 m/min",
+          "en": "90 / 120 m/min"
+        }
       }
     ],
     "specs": [
       [
-        "Longueur de coupe max.",
-        "3 800 mm"
+        {
+          "fr": "Longueur de coupe max.",
+          "ar": "أقصى طول قص",
+          "en": "Max cutting length"
+        },
+        {
+          "fr": "3 800 mm",
+          "ar": "3 800 mm",
+          "en": "3 800 mm"
+        }
       ],
       [
-        "Hauteur de coupe max.",
-        "120 mm"
+        {
+          "fr": "Hauteur de coupe max.",
+          "ar": "أقصى ارتفاع قص",
+          "en": "Max cutting height"
+        },
+        {
+          "fr": "120 mm",
+          "ar": "120 mm",
+          "en": "120 mm"
+        }
       ],
       [
-        "Moteur scie principale / inciseur",
-        "18,5 kW / 2,2 kW"
+        {
+          "fr": "Moteur scie principale / inciseur",
+          "ar": "محرك المنشار الرئيسي / محرك التحزيز",
+          "en": "Main saw / scoring motor"
+        },
+        {
+          "fr": "18,5 kW / 2,2 kW",
+          "ar": "18.5 kW / 2.2 kW",
+          "en": "18.5 kW / 2.2 kW"
+        }
       ],
       [
-        "Vitesse chariot (aller / retour)",
-        "90 / 120 m/min"
+        {
+          "fr": "Vitesse chariot (aller / retour)",
+          "ar": "سرعة عربة المنشار (تقدم / رجوع)",
+          "en": "Saw carriage speed (fwd / ret)"
+        },
+        {
+          "fr": "90 / 120 m/min",
+          "ar": "90 / 120 m/min",
+          "en": "90 / 120 m/min"
+        }
       ],
       [
-        "Vitesse d'avance pousseur",
-        "85 m/min"
+        {
+          "fr": "Vitesse d'avance pousseur",
+          "ar": "سرعة تقدم الدافع",
+          "en": "Pusher feed speed"
+        },
+        {
+          "fr": "85 m/min",
+          "ar": "85 m/min",
+          "en": "85 m/min"
+        }
       ],
       [
-        "Nombre de pinces pneumatiques",
-        "11 unités"
+        {
+          "fr": "Nombre de pinces pneumatiques",
+          "ar": "عدد الملاقط الهوائية",
+          "en": "Number of pneumatic grippers"
+        },
+        {
+          "fr": "11 unités",
+          "ar": "11 ملقطاً",
+          "en": "11 units"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "27,7 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "27,7 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "27.7 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "27.7 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Poids net",
-        "5 400 kg"
+        {
+          "fr": "Poids net",
+          "ar": "الوزن الصافي",
+          "en": "Net weight"
+        },
+        {
+          "fr": "5 400 kg",
+          "ar": "5 400 kg",
+          "en": "5 400 kg"
+        }
       ],
       [
-        "Dimensions hors tout (L × l × H)",
-        "7 375 × 6 000 × 1 820 mm"
+        {
+          "fr": "Dimensions hors tout (L × l × H)",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions (L × W × H)"
+        },
+        {
+          "fr": "7 375 × 6 000 × 1 820 mm",
+          "ar": "7 375 × 6 000 × 1 820 mm",
+          "en": "7 375 × 6 000 × 1 820 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/catalogue_16_fiches_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_npc380.pdf",
     "images": [
       {
         "src": "assets/images/machines/npc380_main.jpg",
@@ -1041,7 +1323,11 @@ const MACHINES = [
           "ar": "أقصى قص",
           "en": "Max cutting"
         },
-        "v": "3 800 × 120 mm"
+        "v": {
+          "fr": "3 800 × 120 mm",
+          "ar": "3 800 × 120 mm",
+          "en": "3 800 × 120 mm"
+        }
       },
       {
         "k": {
@@ -1049,7 +1335,11 @@ const MACHINES = [
           "ar": "ميزة رئيسية",
           "en": "Key feature"
         },
-        "v": "Levage Servo / Rainurage"
+        "v": {
+          "fr": "Levage Servo / Rainurage",
+          "ar": "رفع سيرفو / تحزيز",
+          "en": "Servo Lift / Grooving"
+        }
       },
       {
         "k": {
@@ -1057,44 +1347,112 @@ const MACHINES = [
           "ar": "المحرك الرئيسي",
           "en": "Main motor"
         },
-        "v": "18,5 kW + 2,2 kW"
+        "v": {
+          "fr": "18,5 kW + 2,2 kW",
+          "ar": "18.5 kW + 2.2 kW",
+          "en": "18.5 kW + 2.2 kW"
+        }
       }
     ],
     "specs": [
       [
-        "Longueur / Hauteur de coupe max.",
-        "3 800 mm / 120 mm"
+        {
+          "fr": "Longueur / Hauteur de coupe max.",
+          "ar": "أقصى طول / ارتفاع قص",
+          "en": "Max cutting length / height"
+        },
+        {
+          "fr": "3 800 mm / 120 mm",
+          "ar": "3 800 mm / 120 mm",
+          "en": "3 800 mm / 120 mm"
+        }
       ],
       [
-        "Levage lame principale",
-        "Servomoteur (fonction rainurage)"
+        {
+          "fr": "Levage lame principale",
+          "ar": "رفع الشفرة الرئيسية",
+          "en": "Main blade lifting"
+        },
+        {
+          "fr": "Servomoteur (fonction rainurage)",
+          "ar": "محرك سيرفو (وظيفة التحزيز)",
+          "en": "Servo motor (grooving function)"
+        }
       ],
       [
-        "Mode matériaux spéciaux",
-        "Panneaux nid d'abeille aluminium"
+        {
+          "fr": "Mode matériaux spéciaux",
+          "ar": "وضع المواد الخاصة",
+          "en": "Special materials mode"
+        },
+        {
+          "fr": "Panneaux nid d'abeille aluminium",
+          "ar": "ألواح قرص العسل الألمنيوم",
+          "en": "Aluminum honeycomb panels"
+        }
       ],
       [
-        "Moteur principal / inciseur",
-        "18,5 kW / 2,2 kW"
+        {
+          "fr": "Moteur principal / inciseur",
+          "ar": "المحرك الرئيسي / محرك التحزيز",
+          "en": "Main / scoring motor"
+        },
+        {
+          "fr": "18,5 kW / 2,2 kW",
+          "ar": "18.5 kW / 2.2 kW",
+          "en": "18.5 kW / 2.2 kW"
+        }
       ],
       [
-        "Vitesse chariot (aller / retour)",
-        "90 / 120 m/min"
+        {
+          "fr": "Vitesse chariot (aller / retour)",
+          "ar": "سرعة عربة المنشار (تقدم / رجوع)",
+          "en": "Saw carriage speed (fwd / ret)"
+        },
+        {
+          "fr": "90 / 120 m/min",
+          "ar": "90 / 120 m/min",
+          "en": "90 / 120 m/min"
+        }
       ],
       [
-        "Vitesse pousseur / Pinces",
-        "85 m/min / 11 unités"
+        {
+          "fr": "Vitesse pousseur / Pinces",
+          "ar": "سرعة الدافع / الملاقط",
+          "en": "Pusher speed / grippers"
+        },
+        {
+          "fr": "85 m/min / 11 unités",
+          "ar": "85 م/دقيقة / 11 ملقطاً",
+          "en": "85 m/min / 11 units"
+        }
       ],
       [
-        "Alimentation électrique",
-        "380 V / 3 Ph / 50 Hz"
+        {
+          "fr": "Alimentation électrique",
+          "ar": "التغذية الكهربائية",
+          "en": "Power supply"
+        },
+        {
+          "fr": "380 V / 3 Ph / 50 Hz",
+          "ar": "380 V / 3 Ph / 50 Hz",
+          "en": "380 V / 3 Ph / 50 Hz"
+        }
       ],
       [
-        "Encombrement indicatif",
-        "7 375 × 6 000 × 1 820 mm"
+        {
+          "fr": "Encombrement indicatif",
+          "ar": "الأبعاد التقريبية",
+          "en": "Approx. footprint"
+        },
+        {
+          "fr": "7 375 × 6 000 × 1 820 mm",
+          "ar": "7 375 × 6 000 × 1 820 mm",
+          "en": "7 375 × 6 000 × 1 820 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/catalogue_16_fiches_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_npc380s.pdf",
     "images": [
       {
         "src": "assets/images/machines/npc380s_main.jpg",
@@ -1164,7 +1522,11 @@ const MACHINES = [
           "ar": "أقصى قص",
           "en": "Max cutting"
         },
-        "v": "4 400 × 90 (120) mm"
+        "v": {
+          "fr": "4 400 × 90 (120) mm",
+          "ar": "4 400 × 90 (120) mm",
+          "en": "4 400 × 90 (120) mm"
+        }
       },
       {
         "k": {
@@ -1172,7 +1534,11 @@ const MACHINES = [
           "ar": "الوزن الصافي",
           "en": "Net weight"
         },
-        "v": "7 000 kg"
+        "v": {
+          "fr": "7 000 kg",
+          "ar": "7 000 kg",
+          "en": "7 000 kg"
+        }
       },
       {
         "k": {
@@ -1180,48 +1546,124 @@ const MACHINES = [
           "ar": "القدرة الإجمالية",
           "en": "Total power"
         },
-        "v": "23 kW"
+        "v": {
+          "fr": "23 kW",
+          "ar": "23 kW",
+          "en": "23 kW"
+        }
       }
     ],
     "specs": [
       [
-        "Longueur / Hauteur de coupe",
-        "4 400 mm / 90 mm (option 120 mm)"
+        {
+          "fr": "Longueur / Hauteur de coupe",
+          "ar": "طول / ارتفاع القص",
+          "en": "Cutting length / height"
+        },
+        {
+          "fr": "4 400 mm / 90 mm (option 120 mm)",
+          "ar": "4400 مم / 90 مم (خيار 120 مم)",
+          "en": "4,400 mm / 90 mm (opt. 120 mm)"
+        }
       ],
       [
-        "Moteur scie principale",
-        "15 kW – 4 500 tr/min (Ø380 / max Ø400)"
+        {
+          "fr": "Moteur scie principale",
+          "ar": "محرك المنشار الرئيسي",
+          "en": "Main saw motor"
+        },
+        {
+          "fr": "15 kW – 4 500 tr/min (Ø380 / max Ø400)",
+          "ar": "15 كيلوواط – 4500 دورة/دقيقة (Ø380 / أقصى Ø400)",
+          "en": "15 kW – 4,500 rpm (Ø380 / max Ø400)"
+        }
       ],
       [
-        "Scie inciseur",
-        "4 300 tr/min (Ø200 mm)"
+        {
+          "fr": "Scie inciseur",
+          "ar": "منشار التحزيز",
+          "en": "Scoring saw"
+        },
+        {
+          "fr": "4 300 tr/min (Ø200 mm)",
+          "ar": "4300 دورة/دقيقة (Ø200 مم)",
+          "en": "4,300 rpm (Ø200 mm)"
+        }
       ],
       [
-        "Vitesse chariot (aller / retour)",
-        "90 / 120 m/min (servo 2 kW)"
+        {
+          "fr": "Vitesse chariot (aller / retour)",
+          "ar": "سرعة عربة المنشار (تقدم / رجوع)",
+          "en": "Saw carriage speed (fwd / ret)"
+        },
+        {
+          "fr": "90 / 120 m/min (servo 2 kW)",
+          "ar": "90 / 120 م/دقيقة (سيرفو 2 كيلوواط)",
+          "en": "90 / 120 m/min (2 kW servo)"
+        }
       ],
       [
-        "Vitesse d'avance pousseur",
-        "85 m/min (servo 2 kW)"
+        {
+          "fr": "Vitesse d'avance pousseur",
+          "ar": "سرعة تقدم الدافع",
+          "en": "Pusher feed speed"
+        },
+        {
+          "fr": "85 m/min (servo 2 kW)",
+          "ar": "85 م/دقيقة (سيرفو 2 كيلوواط)",
+          "en": "85 m/min (2 kW servo)"
+        }
       ],
       [
-        "Tables avant à coussin d'air",
-        "3 tables – Soufflerie 2,2 kW (5,2 m³/min)"
+        {
+          "fr": "Tables avant à coussin d'air",
+          "ar": "طاولات أمامية بالوسادة الهوائية",
+          "en": "Front air-float tables"
+        },
+        {
+          "fr": "3 tables – Soufflerie 2,2 kW (5,2 m³/min)",
+          "ar": "3 طاولات هوائية – مروحة 2.2 كيلوواط (5.2 م³/دقيقة)",
+          "en": "3 air tables – 2.2 kW blower (5.2 m³/min)"
+        }
       ],
       [
-        "Aspiration / Air comprimé",
-        "Ø150 mm × 3 / 0,6 MPa"
+        {
+          "fr": "Aspiration / Air comprimé",
+          "ar": "شفط الغبار / الهواء المضغوط",
+          "en": "Dust extraction / Compressed air"
+        },
+        {
+          "fr": "Ø150 mm × 3 / 0,6 MPa",
+          "ar": "Ø150 mm × 3 / 0.6 MPa",
+          "en": "Ø150 mm × 3 / 0.6 MPa"
+        }
       ],
       [
-        "Puissance totale / Poids net",
-        "23 kW (380 V / 50 Hz) / 7 000 kg"
+        {
+          "fr": "Puissance totale / Poids net",
+          "ar": "القدرة الإجمالية / الوزن الصافي",
+          "en": "Total power / Net weight"
+        },
+        {
+          "fr": "23 kW (380 V / 50 Hz) / 7 000 kg",
+          "ar": "23 kW (380 V / 50 Hz) / 7 000 kg",
+          "en": "23 kW (380 V / 50 Hz) / 7 000 kg"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "8 000 × 5 900 × 1 800 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "8 000 × 5 900 × 1 800 mm",
+          "ar": "8 000 × 5 900 × 1 800 mm",
+          "en": "8 000 × 5 900 × 1 800 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/catalogue_16_fiches_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_npc440.pdf",
     "images": [
       {
         "src": "assets/images/machines/npc440_main.jpg",
@@ -1323,7 +1765,11 @@ const MACHINES = [
           "ar": "أقصى قص",
           "en": "Max cutting"
         },
-        "v": "3 200–3 270 × 90–120 mm"
+        "v": {
+          "fr": "3 200–3 270 × 90–120 mm",
+          "ar": "3 200–3 270 × 90–120 mm",
+          "en": "3 200–3 270 × 90–120 mm"
+        }
       },
       {
         "k": {
@@ -1331,7 +1777,11 @@ const MACHINES = [
           "ar": "التغذية",
           "en": "Infeed"
         },
-        "v": "Table élévatrice arrière"
+        "v": {
+          "fr": "Table élévatrice arrière",
+          "ar": "طاولة رفع خلفية",
+          "en": "Rear lifting table"
+        }
       },
       {
         "k": {
@@ -1339,45 +1789,121 @@ const MACHINES = [
           "ar": "سرعة العربة",
           "en": "Carriage"
         },
-        "v": "90 / 120 m/min"
+        "v": {
+          "fr": "90 / 120 m/min",
+          "ar": "90 / 120 m/min",
+          "en": "90 / 120 m/min"
+        }
       }
     ],
     "specs": [
       [
-        "Longueur de coupe max.",
-        "3 200 mm (Std) / 3 270 mm (Cat. 2026)"
+        {
+          "fr": "Longueur de coupe max.",
+          "ar": "أقصى طول قص",
+          "en": "Max cutting length"
+        },
+        {
+          "fr": "3 200 mm (Std) / 3 270 mm (Cat. 2026)",
+          "ar": "3200 مم (قياسي) / 3270 مم (كتالوج 2026)",
+          "en": "3,200 mm (Std) / 3,270 mm (2026 Cat.)"
+        }
       ],
       [
-        "Épaisseur de coupe max.",
-        "90 mm (Std) / 120 mm (Cat. 2026)"
+        {
+          "fr": "Épaisseur de coupe max.",
+          "ar": "أقصى سمك قص",
+          "en": "Max cutting thickness"
+        },
+        {
+          "fr": "90 mm (Std) / 120 mm (Cat. 2026)",
+          "ar": "90 مم (قياسي) / 120 مم (كتالوج 2026)",
+          "en": "90 mm (Std) / 120 mm (2026 Cat.)"
+        }
       ],
       [
-        "Format max. chargement arrière",
-        "2 750 × 1 220 mm"
+        {
+          "fr": "Format max. chargement arrière",
+          "ar": "أقصى مقاس تغذية خلفية",
+          "en": "Max rear loading size"
+        },
+        {
+          "fr": "2 750 × 1 220 mm",
+          "ar": "2 750 × 1 220 mm",
+          "en": "2 750 × 1 220 mm"
+        }
       ],
       [
-        "Moteur scie principale / inciseur",
-        "15–18,5 kW / 2,2 kW (4 300 tr/min)"
+        {
+          "fr": "Moteur scie principale / inciseur",
+          "ar": "محرك المنشار الرئيسي / محرك التحزيز",
+          "en": "Main saw / scoring motor"
+        },
+        {
+          "fr": "15–18,5 kW / 2,2 kW (4 300 tr/min)",
+          "ar": "15–18.5 كيلوواط / 2.2 كيلوواط (4300 دورة/دقيقة)",
+          "en": "15–18.5 kW / 2.2 kW (4,300 rpm)"
+        }
       ],
       [
-        "Vitesse chariot (aller / retour)",
-        "90 / 120 m/min"
+        {
+          "fr": "Vitesse chariot (aller / retour)",
+          "ar": "سرعة عربة المنشار (تقدم / رجوع)",
+          "en": "Saw carriage speed (fwd / ret)"
+        },
+        {
+          "fr": "90 / 120 m/min",
+          "ar": "90 / 120 m/min",
+          "en": "90 / 120 m/min"
+        }
       ],
       [
-        "Avance pousseur / arrière",
-        "85 m/min / 60 m/min"
+        {
+          "fr": "Avance pousseur / arrière",
+          "ar": "سرعة الدافع / التغذية الخلفية",
+          "en": "Pusher / rear feed speed"
+        },
+        {
+          "fr": "85 m/min / 60 m/min",
+          "ar": "85 m/min / 60 m/min",
+          "en": "85 m/min / 60 m/min"
+        }
       ],
       [
-        "Pinces pneumatiques",
-        "9–10 unités"
+        {
+          "fr": "Pinces pneumatiques",
+          "ar": "الملاقط الهوائية",
+          "en": "Pneumatic grippers"
+        },
+        {
+          "fr": "9–10 unités",
+          "ar": "9–10 ملاقط",
+          "en": "9–10 units"
+        }
       ],
       [
-        "Aspiration / Puissance totale",
-        "Ø150 mm × 3 / 26–30,7 kW"
+        {
+          "fr": "Aspiration / Puissance totale",
+          "ar": "شفط الغبار / القدرة الإجمالية",
+          "en": "Dust extraction / Total power"
+        },
+        {
+          "fr": "Ø150 mm × 3 / 26–30,7 kW",
+          "ar": "Ø150 mm × 3 / 26–30.7 kW",
+          "en": "Ø150 mm × 3 / 26–30.7 kW"
+        }
       ],
       [
-        "Poids net / Encombrement",
-        "5 800–6 500 kg / 7 100–7 500 × 5 400 × 1 820 mm"
+        {
+          "fr": "Poids net / Encombrement",
+          "ar": "الوزن الصافي / الأبعاد",
+          "en": "Net weight / Footprint"
+        },
+        {
+          "fr": "5 800–6 500 kg / 7 100–7 500 × 5 400 × 1 820 mm",
+          "ar": "5 800–6 500 kg / 7 100–7 500 × 5 400 × 1 820 mm",
+          "en": "5 800–6 500 kg / 7 100–7 500 × 5 400 × 1 820 mm"
+        }
       ]
     ],
     "pdf": "assets/pdf/fiche_technique_nanxing_NPC330LE.pdf",
@@ -1466,7 +1992,11 @@ const MACHINES = [
           "ar": "طول القص",
           "en": "Cutting length"
         },
-        "v": "3 100 mm (opt. 3 700)"
+        "v": {
+          "fr": "3 100 mm (opt. 3 700)",
+          "ar": "3100 مم (خيار 3700)",
+          "en": "3,100 mm (opt. 3,700)"
+        }
       },
       {
         "k": {
@@ -1474,7 +2004,11 @@ const MACHINES = [
           "ar": "السمك 90°/45°",
           "en": "90°/45° depth"
         },
-        "v": "100 mm / 70–71 mm"
+        "v": {
+          "fr": "100 mm / 70–71 mm",
+          "ar": "100 mm / 70–71 mm",
+          "en": "100 mm / 70–71 mm"
+        }
       },
       {
         "k": {
@@ -1482,37 +2016,97 @@ const MACHINES = [
           "ar": "الوزن الصافي",
           "en": "Net weight"
         },
-        "v": "1 000 kg"
+        "v": {
+          "fr": "1 000 kg",
+          "ar": "1 000 kg",
+          "en": "1 000 kg"
+        }
       }
     ],
     "specs": [
       [
-        "Longueur de coupe utile",
-        "3 100 mm (MJK1138F1 : 3 700 mm)"
+        {
+          "fr": "Longueur de coupe utile",
+          "ar": "طول القص الفعلي",
+          "en": "Effective cutting length"
+        },
+        {
+          "fr": "3 100 mm (MJK1138F1 : 3 700 mm)",
+          "ar": "3 100 mm (MJK1138F1 : 3 700 mm)",
+          "en": "3 100 mm (MJK1138F1 : 3 700 mm)"
+        }
       ],
       [
-        "Épaisseur coupe à 0° / 45°",
-        "100 mm / 70–71 mm"
+        {
+          "fr": "Épaisseur coupe à 0° / 45°",
+          "ar": "سمك القص عند 0° / 45°",
+          "en": "Cutting depth at 0° / 45°"
+        },
+        {
+          "fr": "100 mm / 70–71 mm",
+          "ar": "100 mm / 70–71 mm",
+          "en": "100 mm / 70–71 mm"
+        }
       ],
       [
-        "Guide transversal",
-        "Motorisé servo — commande écran tactile"
+        {
+          "fr": "Guide transversal",
+          "ar": "المسطرة العرضية",
+          "en": "Crosscut fence"
+        },
+        {
+          "fr": "Motorisé servo — commande écran tactile",
+          "ar": "محرك سيرفو — تحكم بشاشة لمس",
+          "en": "Servo motorized — touchscreen control"
+        }
       ],
       [
-        "Levage / Inclinaison",
-        "Électrique (bouton) / 0°–45° volant"
+        {
+          "fr": "Levage / Inclinaison",
+          "ar": "الرفع / الإمالة",
+          "en": "Lifting / Tilting"
+        },
+        {
+          "fr": "Électrique (bouton) / 0°–45° volant",
+          "ar": "كهربائي (زر) / إمالة يدوية 0°–45°",
+          "en": "Electric (button) / 0°–45° handwheel"
+        }
       ],
       [
-        "Moteur principal / inciseur",
-        "5,5 kW (3 800/5 200 tr/min) / 1,1 kW (9 000 tr/min)"
+        {
+          "fr": "Moteur principal / inciseur",
+          "ar": "المحرك الرئيسي / محرك التحزيز",
+          "en": "Main / scoring motor"
+        },
+        {
+          "fr": "5,5 kW (3 800/5 200 tr/min) / 1,1 kW (9 000 tr/min)",
+          "ar": "5.5 كيلوواط (3800/5200 دورة/دقيقة) / 1.1 كيلوواط (9000 دورة/دقيقة)",
+          "en": "5.5 kW (3,800/5,200 rpm) / 1.1 kW (9,000 rpm)"
+        }
       ],
       [
-        "Buse d'aspiration / Puissance",
-        "Ø120 mm / 6,72–7 kW (380 V – 50 Hz)"
+        {
+          "fr": "Buse d'aspiration / Puissance",
+          "ar": "فوهة الشفط / القدرة",
+          "en": "Dust port / Power"
+        },
+        {
+          "fr": "Ø120 mm / 6,72–7 kW (380 V – 50 Hz)",
+          "ar": "Ø120 mm / 6.72–7 kW (380 V – 50 Hz)",
+          "en": "Ø120 mm / 6.72–7 kW (380 V – 50 Hz)"
+        }
       ],
       [
-        "Poids net / Dimensions",
-        "1 000 kg / 3 400 × 3 440 × 1 680 mm"
+        {
+          "fr": "Poids net / Dimensions",
+          "ar": "الوزن الصافي / الأبعاد",
+          "en": "Net weight / Dimensions"
+        },
+        {
+          "fr": "1 000 kg / 3 400 × 3 440 × 1 680 mm",
+          "ar": "1 000 kg / 3 400 × 3 440 × 1 680 mm",
+          "en": "1 000 kg / 3 400 × 3 440 × 1 680 mm"
+        }
       ]
     ],
     "pdf": "assets/pdf/fiche_technique_nanxing_MJK1132F1.pdf",
@@ -1601,7 +2195,11 @@ const MACHINES = [
           "ar": "طول القص",
           "en": "Cutting length"
         },
-        "v": "3 100 mm (opt. 3 700)"
+        "v": {
+          "fr": "3 100 mm (opt. 3 700)",
+          "ar": "3100 مم (خيار 3700)",
+          "en": "3,100 mm (opt. 3,700)"
+        }
       },
       {
         "k": {
@@ -1609,7 +2207,11 @@ const MACHINES = [
           "ar": "المحركات",
           "en": "Motors"
         },
-        "v": "5,5 kW + 1,1 kW"
+        "v": {
+          "fr": "5,5 kW + 1,1 kW",
+          "ar": "5.5 kW + 1.1 kW",
+          "en": "5.5 kW + 1.1 kW"
+        }
       },
       {
         "k": {
@@ -1617,37 +2219,97 @@ const MACHINES = [
           "ar": "الوزن الصافي",
           "en": "Net weight"
         },
-        "v": "810 kg"
+        "v": {
+          "fr": "810 kg",
+          "ar": "810 kg",
+          "en": "810 kg"
+        }
       }
     ],
     "specs": [
       [
-        "Longueur de coupe utile",
-        "3 100 mm (MJ1138F : 3 700 mm)"
+        {
+          "fr": "Longueur de coupe utile",
+          "ar": "طول القص الفعلي",
+          "en": "Effective cutting length"
+        },
+        {
+          "fr": "3 100 mm (MJ1138F : 3 700 mm)",
+          "ar": "3 100 mm (MJ1138F : 3 700 mm)",
+          "en": "3 100 mm (MJ1138F : 3 700 mm)"
+        }
       ],
       [
-        "Épaisseur coupe à 0° / 45°",
-        "100 mm / 70–71 mm"
+        {
+          "fr": "Épaisseur coupe à 0° / 45°",
+          "ar": "سمك القص عند 0° / 45°",
+          "en": "Cutting depth at 0° / 45°"
+        },
+        {
+          "fr": "100 mm / 70–71 mm",
+          "ar": "100 mm / 70–71 mm",
+          "en": "100 mm / 70–71 mm"
+        }
       ],
       [
-        "Levage / Inclinaison",
-        "Électrique / Volant 0°–45° (affichage digital)"
+        {
+          "fr": "Levage / Inclinaison",
+          "ar": "الرفع / الإمالة",
+          "en": "Lifting / Tilting"
+        },
+        {
+          "fr": "Électrique / Volant 0°–45° (affichage digital)",
+          "ar": "كهربائي / عجلة 0°–45° (شاشة رقمية)",
+          "en": "Electric / 0°–45° handwheel (digital readout)"
+        }
       ],
       [
-        "Moteur principal / inciseur",
-        "5,5 kW (3 800/5 200 tr/min) / 1,1 kW (9 000 tr/min)"
+        {
+          "fr": "Moteur principal / inciseur",
+          "ar": "المحرك الرئيسي / محرك التحزيز",
+          "en": "Main / scoring motor"
+        },
+        {
+          "fr": "5,5 kW (3 800/5 200 tr/min) / 1,1 kW (9 000 tr/min)",
+          "ar": "5.5 كيلوواط (3800/5200 دورة/دقيقة) / 1.1 كيلوواط (9000 دورة/دقيقة)",
+          "en": "5.5 kW (3,800/5,200 rpm) / 1.1 kW (9,000 rpm)"
+        }
       ],
       [
-        "Buse d'aspiration / Puissance",
-        "Ø120 mm / 6,6 kW (380 V – 50 Hz)"
+        {
+          "fr": "Buse d'aspiration / Puissance",
+          "ar": "فوهة الشفط / القدرة",
+          "en": "Dust port / Power"
+        },
+        {
+          "fr": "Ø120 mm / 6,6 kW (380 V – 50 Hz)",
+          "ar": "Ø120 mm / 6.6 kW (380 V – 50 Hz)",
+          "en": "Ø120 mm / 6.6 kW (380 V – 50 Hz)"
+        }
       ],
       [
-        "Poids net",
-        "810 kg (MJ1138F : 830 kg)"
+        {
+          "fr": "Poids net",
+          "ar": "الوزن الصافي",
+          "en": "Net weight"
+        },
+        {
+          "fr": "810 kg (MJ1138F : 830 kg)",
+          "ar": "810 kg (MJ1138F : 830 kg)",
+          "en": "810 kg (MJ1138F : 830 kg)"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "3 400 × 3 380 × 1 400 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "3 400 × 3 380 × 1 400 mm",
+          "ar": "3 400 × 3 380 × 1 400 mm",
+          "en": "3 400 × 3 380 × 1 400 mm"
+        }
       ]
     ],
     "pdf": "assets/pdf/fiche_technique_nanxing_MJ1132F.pdf",
@@ -1768,7 +2430,11 @@ const MACHINES = [
           "ar": "طول القص",
           "en": "Cutting length"
         },
-        "v": "3 100 mm (opt. 3 700)"
+        "v": {
+          "fr": "3 100 mm (opt. 3 700)",
+          "ar": "3100 مم (خيار 3700)",
+          "en": "3,100 mm (opt. 3,700)"
+        }
       },
       {
         "k": {
@@ -1776,7 +2442,11 @@ const MACHINES = [
           "ar": "الضبط",
           "en": "Adjustment"
         },
-        "v": "Volants manuels 0–45°"
+        "v": {
+          "fr": "Volants manuels 0–45°",
+          "ar": "عجلات يدوية 0–45°",
+          "en": "Manual handwheels 0–45°"
+        }
       },
       {
         "k": {
@@ -1784,33 +2454,85 @@ const MACHINES = [
           "ar": "الوزن الصافي",
           "en": "Net weight"
         },
-        "v": "785 kg"
+        "v": {
+          "fr": "785 kg",
+          "ar": "785 kg",
+          "en": "785 kg"
+        }
       }
     ],
     "specs": [
       [
-        "Longueur de coupe utile",
-        "3 100 mm (MJ1138M : 3 700 mm)"
+        {
+          "fr": "Longueur de coupe utile",
+          "ar": "طول القص الفعلي",
+          "en": "Effective cutting length"
+        },
+        {
+          "fr": "3 100 mm (MJ1138M : 3 700 mm)",
+          "ar": "3 100 mm (MJ1138M : 3 700 mm)",
+          "en": "3 100 mm (MJ1138M : 3 700 mm)"
+        }
       ],
       [
-        "Épaisseur coupe à 0° / 45°",
-        "100 mm / 70 mm"
+        {
+          "fr": "Épaisseur coupe à 0° / 45°",
+          "ar": "سمك القص عند 0° / 45°",
+          "en": "Cutting depth at 0° / 45°"
+        },
+        {
+          "fr": "100 mm / 70 mm",
+          "ar": "100 mm / 70 mm",
+          "en": "100 mm / 70 mm"
+        }
       ],
       [
-        "Levage & Inclinaison",
-        "Manuel par double volant (0°–45°)"
+        {
+          "fr": "Levage & Inclinaison",
+          "ar": "الرفع والإمالة",
+          "en": "Lifting & Tilting"
+        },
+        {
+          "fr": "Manuel par double volant (0°–45°)",
+          "ar": "يدوي بعجلتين (0°–45°)",
+          "en": "Manual dual handwheel (0°–45°)"
+        }
       ],
       [
-        "Moteur principal / inciseur",
-        "5,5 kW (3 800/5 200 tr/min) / 1,1 kW (9 000 tr/min)"
+        {
+          "fr": "Moteur principal / inciseur",
+          "ar": "المحرك الرئيسي / محرك التحزيز",
+          "en": "Main / scoring motor"
+        },
+        {
+          "fr": "5,5 kW (3 800/5 200 tr/min) / 1,1 kW (9 000 tr/min)",
+          "ar": "5.5 كيلوواط (3800/5200 دورة/دقيقة) / 1.1 كيلوواط (9000 دورة/دقيقة)",
+          "en": "5.5 kW (3,800/5,200 rpm) / 1.1 kW (9,000 rpm)"
+        }
       ],
       [
-        "Buse d'aspiration / Puissance",
-        "Ø120 mm / 6,6 kW (380 V – 50 Hz)"
+        {
+          "fr": "Buse d'aspiration / Puissance",
+          "ar": "فوهة الشفط / القدرة",
+          "en": "Dust port / Power"
+        },
+        {
+          "fr": "Ø120 mm / 6,6 kW (380 V – 50 Hz)",
+          "ar": "Ø120 mm / 6.6 kW (380 V – 50 Hz)",
+          "en": "Ø120 mm / 6.6 kW (380 V – 50 Hz)"
+        }
       ],
       [
-        "Poids net / Encombrement",
-        "785 kg (opt. 830 kg) / 3 400 × 3 380 × 1 400 mm"
+        {
+          "fr": "Poids net / Encombrement",
+          "ar": "الوزن الصافي / الأبعاد",
+          "en": "Net weight / Footprint"
+        },
+        {
+          "fr": "785 kg (opt. 830 kg) / 3 400 × 3 380 × 1 400 mm",
+          "ar": "785 كغ (خيار 830 كغ) / 3400×3380×1400 مم",
+          "en": "785 kg (opt. 830 kg) / 3,400 × 3,380 × 1,400 mm"
+        }
       ]
     ],
     "pdf": "assets/pdf/fiche_technique_nanxing_MJ1132M.pdf",
@@ -1899,7 +2621,11 @@ const MACHINES = [
           "ar": "سرعة التغذية",
           "en": "Feed speed"
         },
-        "v": "18 / 22 / 26 m/min"
+        "v": {
+          "fr": "18 / 22 / 26 m/min",
+          "ar": "18 / 22 / 26 m/min",
+          "en": "18 / 22 / 26 m/min"
+        }
       },
       {
         "k": {
@@ -1907,7 +2633,11 @@ const MACHINES = [
           "ar": "سمك اللوح",
           "en": "Panel thick."
         },
-        "v": "8 – 60 mm"
+        "v": {
+          "fr": "8 – 60 mm",
+          "ar": "8 – 60 mm",
+          "en": "8 – 60 mm"
+        }
       },
       {
         "k": {
@@ -1915,32 +2645,76 @@ const MACHINES = [
           "ar": "الطول",
           "en": "Length"
         },
-        "v": "4 900 mm"
+        "v": {
+          "fr": "4 900 mm",
+          "ar": "4 900 mm",
+          "en": "4 900 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Épaisseur panneau / chant",
-        "8 – 60 mm / 0,4 – 3 mm"
+        {
+          "fr": "Épaisseur panneau / chant",
+          "ar": "سمك اللوح / شريط الحافة",
+          "en": "Panel / edge thickness"
+        },
+        {
+          "fr": "8 – 60 mm / 0,4 – 3 mm",
+          "ar": "8 – 60 mm / 0.4 – 3 mm",
+          "en": "8 – 60 mm / 0.4 – 3 mm"
+        }
       ],
       [
-        "Vitesses d'avance",
-        "18 / 22 / 26 m/min"
+        {
+          "fr": "Vitesses d'avance",
+          "ar": "سرعات التغذية",
+          "en": "Feed speeds"
+        },
+        {
+          "fr": "18 / 22 / 26 m/min",
+          "ar": "18 / 22 / 26 m/min",
+          "en": "18 / 22 / 26 m/min"
+        }
       ],
       [
-        "Option de finition",
-        "Racleur plat double lame"
+        {
+          "fr": "Option de finition",
+          "ar": "خيار التشطيب",
+          "en": "Finishing option"
+        },
+        {
+          "fr": "Racleur plat double lame",
+          "ar": "كاشط مسطح بشفرتين",
+          "en": "2-blade flat scraper"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "13,5 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "13,5 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "13.5 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "13.5 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "4 900 × 700 × 1 900 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "4 900 × 700 × 1 900 mm",
+          "ar": "4 900 × 700 × 1 900 mm",
+          "en": "4 900 × 700 × 1 900 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/catalogue_16_fiches_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nb650n.pdf",
     "images": [
       {
         "src": "assets/images/machines/nb650n_main.jpg",
@@ -2018,7 +2792,11 @@ const MACHINES = [
           "ar": "أقل عرض",
           "en": "Min. width"
         },
-        "v": "35 mm (200 × 35 mm)"
+        "v": {
+          "fr": "35 mm (200 × 35 mm)",
+          "ar": "35 mm (200 × 35 mm)",
+          "en": "35 mm (200 × 35 mm)"
+        }
       },
       {
         "k": {
@@ -2026,7 +2804,11 @@ const MACHINES = [
           "ar": "التغرية",
           "en": "Gluing"
         },
-        "v": "PUR bi-couleur"
+        "v": {
+          "fr": "PUR bi-couleur",
+          "ar": "PUR ثنائي اللون",
+          "en": "Dual-color PUR"
+        }
       },
       {
         "k": {
@@ -2034,40 +2816,100 @@ const MACHINES = [
           "ar": "تدوير الزوايا",
           "en": "Rounding"
         },
-        "v": "4 moteurs (26 m/min)"
+        "v": {
+          "fr": "4 moteurs (26 m/min)",
+          "ar": "4 محركات (26 م/دقيقة)",
+          "en": "4 motors (26 m/min)"
+        }
       }
     ],
     "specs": [
       [
-        "Dimensions mini. panneau",
-        "120 × 120 mm / 200 × 35 mm"
+        {
+          "fr": "Dimensions mini. panneau",
+          "ar": "أصغر أبعاد للوح",
+          "en": "Min. panel dimensions"
+        },
+        {
+          "fr": "120 × 120 mm / 200 × 35 mm",
+          "ar": "120 × 120 mm / 200 × 35 mm",
+          "en": "120 × 120 mm / 200 × 35 mm"
+        }
       ],
       [
-        "Épaisseur panneau / chant",
-        "8 – 60 mm / 0,4 – 3 mm"
+        {
+          "fr": "Épaisseur panneau / chant",
+          "ar": "سمك اللوح / شريط الحافة",
+          "en": "Panel / edge thickness"
+        },
+        {
+          "fr": "8 – 60 mm / 0,4 – 3 mm",
+          "ar": "8 – 60 mm / 0.4 – 3 mm",
+          "en": "8 – 60 mm / 0.4 – 3 mm"
+        }
       ],
       [
-        "Vitesses d'avance",
-        "18 / 22 / 26 m/min"
+        {
+          "fr": "Vitesses d'avance",
+          "ar": "سرعات التغذية",
+          "en": "Feed speeds"
+        },
+        {
+          "fr": "18 / 22 / 26 m/min",
+          "ar": "18 / 22 / 26 m/min",
+          "en": "18 / 22 / 26 m/min"
+        }
       ],
       [
-        "Système d'encollage",
-        "PUR bi-couleur sans nettoyage + station bi-fût"
+        {
+          "fr": "Système d'encollage",
+          "ar": "نظام التغرية",
+          "en": "Gluing system"
+        },
+        {
+          "fr": "PUR bi-couleur sans nettoyage + station bi-fût",
+          "ar": "PUR ثنائي اللون بدون تنظيف + محطة مزدوجة",
+          "en": "Dual-color no-clean PUR + 2-tank station"
+        }
       ],
       [
-        "Coupe en bout / Copiage",
-        "30° + 45° / 4 moteurs haute vitesse"
+        {
+          "fr": "Coupe en bout / Copiage",
+          "ar": "قطع الأطراف / تدوير الزوايا",
+          "en": "End cutting / Corner rounding"
+        },
+        {
+          "fr": "30° + 45° / 4 moteurs haute vitesse",
+          "ar": "30° + 45° / 4 محركات تدوير زوايا سريعة",
+          "en": "30° + 45° / 4 high-speed rounding motors"
+        }
       ],
       [
-        "Commande / Aspiration",
-        "Écran tactile 10\" (PC opt.) / Ø125 mm × 8"
+        {
+          "fr": "Commande / Aspiration",
+          "ar": "نظام التحكم / شفط الغبار",
+          "en": "Control / Dust extraction"
+        },
+        {
+          "fr": "Écran tactile 10\" (PC opt.) / Ø125 mm × 8",
+          "ar": "شاشة لمس 10 بوصة (خيار PC) / Ø125 مم × 8",
+          "en": "10\" touchscreen (PC opt.) / Ø125 mm × 8"
+        }
       ],
       [
-        "Puissance totale / Dimensions",
-        "23 kW / 10 000 × 910 × 1 930 mm"
+        {
+          "fr": "Puissance totale / Dimensions",
+          "ar": "القدرة الإجمالية / الأبعاد",
+          "en": "Total power / Dimensions"
+        },
+        {
+          "fr": "23 kW / 10 000 × 910 × 1 930 mm",
+          "ar": "23 kW / 10 000 × 910 × 1 930 mm",
+          "en": "23 kW / 10 000 × 910 × 1 930 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/catalogue_16_fiches_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nb671ne.pdf",
     "images": [
       {
         "src": "assets/images/machines/nb671ne_main.jpg",
@@ -2145,7 +2987,11 @@ const MACHINES = [
           "ar": "الضاغط العلوي",
           "en": "Top presser"
         },
-        "v": "Courroie V-belt"
+        "v": {
+          "fr": "Courroie V-belt",
+          "ar": "حزام V-belt",
+          "en": "V-belt presser"
+        }
       },
       {
         "k": {
@@ -2153,7 +2999,11 @@ const MACHINES = [
           "ar": "التحكم",
           "en": "Control"
         },
-        "v": "PC industriel + Servo"
+        "v": {
+          "fr": "PC industriel + Servo",
+          "ar": "حاسوب صناعي PC + سيرفو",
+          "en": "Industrial PC + Servo"
+        }
       },
       {
         "k": {
@@ -2161,40 +3011,100 @@ const MACHINES = [
           "ar": "الأبعاد",
           "en": "Size"
         },
-        "v": "8 100 × 910 mm"
+        "v": {
+          "fr": "8 100 × 910 mm",
+          "ar": "8 100 × 910 mm",
+          "en": "8 100 × 910 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Système de pression",
-        "Courroie V-belt sur rail et poutre acier"
+        {
+          "fr": "Système de pression",
+          "ar": "نظام الضغط العلوي",
+          "en": "Top pressure system"
+        },
+        {
+          "fr": "Courroie V-belt sur rail et poutre acier",
+          "ar": "حزام V-belt على سكة وعارضة فولاذية",
+          "en": "V-belt on steel rail and beam"
+        }
       ],
       [
-        "Panneau / Chant",
-        "8 – 60 mm / 0,4 – 3 mm (min. 200 × 35 mm)"
+        {
+          "fr": "Panneau / Chant",
+          "ar": "اللوح / شريط الحافة",
+          "en": "Panel / Edge tape"
+        },
+        {
+          "fr": "8 – 60 mm / 0,4 – 3 mm (min. 200 × 35 mm)",
+          "ar": "8–60 مم / 0.4–3 مم (أدنى مقاس 200×35 مم)",
+          "en": "8–60 mm / 0.4–3 mm (min. 200 × 35 mm)"
+        }
       ],
       [
-        "Vitesses d'avance",
-        "18 / 22 / 26 m/min"
+        {
+          "fr": "Vitesses d'avance",
+          "ar": "سرعات التغذية",
+          "en": "Feed speeds"
+        },
+        {
+          "fr": "18 / 22 / 26 m/min",
+          "ar": "18 / 22 / 26 m/min",
+          "en": "18 / 22 / 26 m/min"
+        }
       ],
       [
-        "Encollage",
-        "PUR bi-couleur sans nettoyage"
+        {
+          "fr": "Encollage",
+          "ar": "التغرية",
+          "en": "Gluing"
+        },
+        {
+          "fr": "PUR bi-couleur sans nettoyage",
+          "ar": "PUR ثنائي اللون بدون تنظيف",
+          "en": "Dual-color no-clean PUR"
+        }
       ],
       [
-        "Groupes servo",
-        "Coupe horizontale servo + racleur profilé servo"
+        {
+          "fr": "Groupes servo",
+          "ar": "الوحدات العاملة بالسيرفو",
+          "en": "Servo units"
+        },
+        {
+          "fr": "Coupe horizontale servo + racleur profilé servo",
+          "ar": "قطع أطراف أفقي بالسيرفو + كاشط بالسيرفو",
+          "en": "Servo flat end cutting + servo profile scraping"
+        }
       ],
       [
-        "Commande / Puissance",
-        "PC industriel / 27 kW (380 V – 50 Hz)"
+        {
+          "fr": "Commande / Puissance",
+          "ar": "نظام التحكم / القدرة",
+          "en": "Control / Power"
+        },
+        {
+          "fr": "PC industriel / 27 kW (380 V – 50 Hz)",
+          "ar": "حاسوب صناعي PC / 27 كيلوواط (380V – 50Hz)",
+          "en": "Industrial PC / 27 kW (380 V – 50 Hz)"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "8 100 × 910 × 1 930 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "8 100 × 910 × 1 930 mm",
+          "ar": "8 100 × 910 × 1 930 mm",
+          "en": "8 100 × 910 × 1 930 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/catalogue_16_fiches_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nb761.pdf",
     "images": [
       {
         "src": "assets/images/machines/nb761_main.jpg",
@@ -2272,7 +3182,11 @@ const MACHINES = [
           "ar": "التغرية",
           "en": "Gluing"
         },
-        "v": "EVA Pré-fusion + PUR"
+        "v": {
+          "fr": "EVA Pré-fusion + PUR",
+          "ar": "صهر مسبق EVA + PUR",
+          "en": "EVA Pre-melt + PUR"
+        }
       },
       {
         "k": {
@@ -2280,7 +3194,11 @@ const MACHINES = [
           "ar": "تدوير الزوايا",
           "en": "Rounding"
         },
-        "v": "4 moteurs (26 m/min)"
+        "v": {
+          "fr": "4 moteurs (26 m/min)",
+          "ar": "4 محركات (26 م/دقيقة)",
+          "en": "4 motors (26 m/min)"
+        }
       },
       {
         "k": {
@@ -2288,40 +3206,100 @@ const MACHINES = [
           "ar": "القدرة / الطول",
           "en": "Power / Len."
         },
-        "v": "32 kW / 10 100 mm"
+        "v": {
+          "fr": "32 kW / 10 100 mm",
+          "ar": "32 kW / 10 100 mm",
+          "en": "32 kW / 10 100 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Système de pression",
-        "Courroie V-belt lourde sur rail et poutre acier"
+        {
+          "fr": "Système de pression",
+          "ar": "نظام الضغط العلوي",
+          "en": "Top pressure system"
+        },
+        {
+          "fr": "Courroie V-belt lourde sur rail et poutre acier",
+          "ar": "حزام V-belt ثقيل على سكة وعارضة فولاذية",
+          "en": "Heavy V-belt on steel rail and beam"
+        }
       ],
       [
-        "Panneau / Chant",
-        "8 – 60 mm / 0,4 – 3 mm (min. 200 × 35 mm)"
+        {
+          "fr": "Panneau / Chant",
+          "ar": "اللوح / شريط الحافة",
+          "en": "Panel / Edge tape"
+        },
+        {
+          "fr": "8 – 60 mm / 0,4 – 3 mm (min. 200 × 35 mm)",
+          "ar": "8–60 مم / 0.4–3 مم (أدنى مقاس 200×35 مم)",
+          "en": "8–60 mm / 0.4–3 mm (min. 200 × 35 mm)"
+        }
       ],
       [
-        "Vitesses d'avance",
-        "18 / 22 / 26 m/min"
+        {
+          "fr": "Vitesses d'avance",
+          "ar": "سرعات التغذية",
+          "en": "Feed speeds"
+        },
+        {
+          "fr": "18 / 22 / 26 m/min",
+          "ar": "18 / 22 / 26 m/min",
+          "en": "18 / 22 / 26 m/min"
+        }
       ],
       [
-        "Système d'encollage",
-        "Pré-fusion (EVA) + système PUR"
+        {
+          "fr": "Système d'encollage",
+          "ar": "نظام التغرية",
+          "en": "Gluing system"
+        },
+        {
+          "fr": "Pré-fusion (EVA) + système PUR",
+          "ar": "صهر مسبق (EVA) + نظام PUR",
+          "en": "Pre-melt (EVA) + PUR system"
+        }
       ],
       [
-        "Coupe en bout / Copiage",
-        "30° + 45° / 4 moteurs haute vitesse"
+        {
+          "fr": "Coupe en bout / Copiage",
+          "ar": "قطع الأطراف / تدوير الزوايا",
+          "en": "End cutting / Corner rounding"
+        },
+        {
+          "fr": "30° + 45° / 4 moteurs haute vitesse",
+          "ar": "30° + 45° / 4 محركات تدوير زوايا سريعة",
+          "en": "30° + 45° / 4 high-speed rounding motors"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "32 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "32 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "32 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "32 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "10 100 × 910 × 1 930 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "10 100 × 910 × 1 930 mm",
+          "ar": "10 100 × 910 × 1 930 mm",
+          "en": "10 100 × 910 × 1 930 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/catalogue_16_fiches_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nb771de.pdf",
     "images": [
       {
         "src": "assets/images/machines/nb771de_main.jpg",
@@ -2399,7 +3377,11 @@ const MACHINES = [
           "ar": "محطات الغراء",
           "en": "Gluing units"
         },
-        "v": "2 unités (PUR + EVA)"
+        "v": {
+          "fr": "2 unités (PUR + EVA)",
+          "ar": "وحدتان (PUR + EVA)",
+          "en": "2 units (PUR + EVA)"
+        }
       },
       {
         "k": {
@@ -2407,7 +3389,11 @@ const MACHINES = [
           "ar": "السرعة",
           "en": "Feed speed"
         },
-        "v": "18 / 22 / 26 m/min"
+        "v": {
+          "fr": "18 / 22 / 26 m/min",
+          "ar": "18 / 22 / 26 m/min",
+          "en": "18 / 22 / 26 m/min"
+        }
       },
       {
         "k": {
@@ -2415,36 +3401,88 @@ const MACHINES = [
           "ar": "الطول",
           "en": "Length"
         },
-        "v": "10 960 mm"
+        "v": {
+          "fr": "10 960 mm",
+          "ar": "10 960 mm",
+          "en": "10 960 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Système de pression",
-        "Courroie V-belt lourde sur rail et poutre acier"
+        {
+          "fr": "Système de pression",
+          "ar": "نظام الضغط العلوي",
+          "en": "Top pressure system"
+        },
+        {
+          "fr": "Courroie V-belt lourde sur rail et poutre acier",
+          "ar": "حزام V-belt ثقيل على سكة وعارضة فولاذية",
+          "en": "Heavy V-belt on steel rail and beam"
+        }
       ],
       [
-        "Panneau / Chant",
-        "8 – 60 mm / 0,4 – 3 mm (min. 200 × 35 mm)"
+        {
+          "fr": "Panneau / Chant",
+          "ar": "اللوح / شريط الحافة",
+          "en": "Panel / Edge tape"
+        },
+        {
+          "fr": "8 – 60 mm / 0,4 – 3 mm (min. 200 × 35 mm)",
+          "ar": "8–60 مم / 0.4–3 مم (أدنى مقاس 200×35 مم)",
+          "en": "8–60 mm / 0.4–3 mm (min. 200 × 35 mm)"
+        }
       ],
       [
-        "Vitesses d'avance",
-        "18 / 22 / 26 m/min"
+        {
+          "fr": "Vitesses d'avance",
+          "ar": "سرعات التغذية",
+          "en": "Feed speeds"
+        },
+        {
+          "fr": "18 / 22 / 26 m/min",
+          "ar": "18 / 22 / 26 m/min",
+          "en": "18 / 22 / 26 m/min"
+        }
       ],
       [
-        "Postes d'encollage",
-        "Double unité indépendante (PUR bi-couleur + pré-fusion)"
+        {
+          "fr": "Postes d'encollage",
+          "ar": "محطات التغرية",
+          "en": "Gluing stations"
+        },
+        {
+          "fr": "Double unité indépendante (PUR bi-couleur + pré-fusion)",
+          "ar": "محطتا تغرية مستقلتان (PUR ثنائي اللون + صهر مسبق)",
+          "en": "Dual independent gluing (dual-color PUR + pre-melt)"
+        }
       ],
       [
-        "Magasins chants",
-        "2 postes multi-pistes (2 / 4 / 6 / 8 / 12 pistes)"
+        {
+          "fr": "Magasins chants",
+          "ar": "مخازن شرائط الحافة",
+          "en": "Edge tape magazines"
+        },
+        {
+          "fr": "2 postes multi-pistes (2 / 4 / 6 / 8 / 12 pistes)",
+          "ar": "محطتا تغذية متعددة القنوات (2 / 4 / 6 / 8 / 12 مساراً)",
+          "en": "2 multi-channel tape feeds (2 / 4 / 6 / 8 / 12 ch)"
+        }
       ],
       [
-        "Puissance totale / Dimensions",
-        "29,5 kW / 10 960 × 910 × 1 930 mm"
+        {
+          "fr": "Puissance totale / Dimensions",
+          "ar": "القدرة الإجمالية / الأبعاد",
+          "en": "Total power / Dimensions"
+        },
+        {
+          "fr": "29,5 kW / 10 960 × 910 × 1 930 mm",
+          "ar": "29.5 kW / 10 960 × 910 × 1 930 mm",
+          "en": "29.5 kW / 10 960 × 910 × 1 930 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/catalogue_16_fiches_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nb771me.pdf",
     "images": [
       {
         "src": "assets/images/machines/nb771me_main.jpg",
@@ -2522,7 +3560,11 @@ const MACHINES = [
           "ar": "الرمز السابق",
           "en": "Previous code"
         },
-        "v": "NB7PCGM-PC"
+        "v": {
+          "fr": "NB7PCGM-PC",
+          "ar": "NB7PCGM-PC",
+          "en": "NB7PCGM-PC"
+        }
       },
       {
         "k": {
@@ -2530,7 +3572,11 @@ const MACHINES = [
           "ar": "التحكم",
           "en": "Control"
         },
-        "v": "PC + Full Servo"
+        "v": {
+          "fr": "PC + Full Servo",
+          "ar": "PC + Full Servo",
+          "en": "PC + Full Servo"
+        }
       },
       {
         "k": {
@@ -2538,44 +3584,112 @@ const MACHINES = [
           "ar": "القدرة",
           "en": "Power"
         },
-        "v": "35,7 kW (10,96 m)"
+        "v": {
+          "fr": "35,7 kW (10,96 m)",
+          "ar": "35.7 kW (10.96 m)",
+          "en": "35.7 kW (10.96 m)"
+        }
       }
     ],
     "specs": [
       [
-        "Référence / Ancien code",
-        "NB771M (ex NB7PCGM-PC)"
+        {
+          "fr": "Référence / Ancien code",
+          "ar": "المرجع / الرمز السابق",
+          "en": "Model / Previous code"
+        },
+        {
+          "fr": "NB771M (ex NB7PCGM-PC)",
+          "ar": "NB771M (سابقاً NB7PCGM-PC)",
+          "en": "NB771M (formerly NB7PCGM-PC)"
+        }
       ],
       [
-        "Presseur supérieur",
-        "Courroie V-belt sur rail et poutre acier"
+        {
+          "fr": "Presseur supérieur",
+          "ar": "الضاغط العلوي",
+          "en": "Top presser"
+        },
+        {
+          "fr": "Courroie V-belt sur rail et poutre acier",
+          "ar": "حزام V-belt على سكة وعارضة فولاذية",
+          "en": "V-belt on steel rail and beam"
+        }
       ],
       [
-        "Panneau / Chant",
-        "8 – 60 mm / 0,4 – 3 mm (min. 200 × 35 mm)"
+        {
+          "fr": "Panneau / Chant",
+          "ar": "اللوح / شريط الحافة",
+          "en": "Panel / Edge tape"
+        },
+        {
+          "fr": "8 – 60 mm / 0,4 – 3 mm (min. 200 × 35 mm)",
+          "ar": "8–60 مم / 0.4–3 مم (أدنى مقاس 200×35 مم)",
+          "en": "8–60 mm / 0.4–3 mm (min. 200 × 35 mm)"
+        }
       ],
       [
-        "Vitesses d'avance",
-        "18 / 22 / 26 m/min"
+        {
+          "fr": "Vitesses d'avance",
+          "ar": "سرعات التغذية",
+          "en": "Feed speeds"
+        },
+        {
+          "fr": "18 / 22 / 26 m/min",
+          "ar": "18 / 22 / 26 m/min",
+          "en": "18 / 22 / 26 m/min"
+        }
       ],
       [
-        "Postes d'encollage",
-        "Double unité (PUR bi-couleur + pré-fusion)"
+        {
+          "fr": "Postes d'encollage",
+          "ar": "محطات التغرية",
+          "en": "Gluing stations"
+        },
+        {
+          "fr": "Double unité (PUR bi-couleur + pré-fusion)",
+          "ar": "محطتا تغرية (PUR ثنائي اللون + صهر مسبق)",
+          "en": "Dual gluing unit (dual-color PUR + pre-melt)"
+        }
       ],
       [
-        "Groupes servo",
-        "Coupe horizontale servo, racleur servo, détection épaisseur"
+        {
+          "fr": "Groupes servo",
+          "ar": "الوحدات العاملة بالسيرفو",
+          "en": "Servo units"
+        },
+        {
+          "fr": "Coupe horizontale servo, racleur servo, détection épaisseur",
+          "ar": "قطع أفقي بالسيرفو، كاشط بالسيرفو وكشف تلقائي للسمك",
+          "en": "Servo end cutting, servo scraping, auto thickness detection"
+        }
       ],
       [
-        "Commande / Puissance",
-        "PC industriel / 35,7 kW (380 V – 50 Hz)"
+        {
+          "fr": "Commande / Puissance",
+          "ar": "نظام التحكم / القدرة",
+          "en": "Control / Power"
+        },
+        {
+          "fr": "PC industriel / 35,7 kW (380 V – 50 Hz)",
+          "ar": "حاسوب صناعي PC / 35.7 كيلوواط (380V – 50Hz)",
+          "en": "Industrial PC / 35.7 kW (380 V – 50 Hz)"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "10 960 × 910 × 1 930 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "10 960 × 910 × 1 930 mm",
+          "ar": "10 960 × 910 × 1 930 mm",
+          "en": "10 960 × 910 × 1 930 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/catalogue_16_fiches_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nb771m.pdf",
     "images": [
       {
         "src": "assets/images/machines/nb771m_main.jpg",
@@ -2653,7 +3767,11 @@ const MACHINES = [
           "ar": "مقاس اللوح",
           "en": "Panel size"
         },
-        "v": "200–2800 × 30–1220 mm"
+        "v": {
+          "fr": "200–2800 × 30–1220 mm",
+          "ar": "200–2800 × 30–1220 mm",
+          "en": "200–2800 × 30–1220 mm"
+        }
       },
       {
         "k": {
@@ -2661,7 +3779,11 @@ const MACHINES = [
           "ar": "السرعات",
           "en": "X/Y/Z speed"
         },
-        "v": "135 / 75 / 30 m/min"
+        "v": {
+          "fr": "135 / 75 / 30 m/min",
+          "ar": "135 / 75 / 30 m/min",
+          "en": "135 / 75 / 30 m/min"
+        }
       },
       {
         "k": {
@@ -2669,36 +3791,88 @@ const MACHINES = [
           "ar": "المغازل",
           "en": "Spindles"
         },
-        "v": "5,5 kW ATC 6 + 3,5 kW"
+        "v": {
+          "fr": "5,5 kW ATC 6 + 3,5 kW",
+          "ar": "5.5 kW ATC 6 + 3.5 kW",
+          "en": "5.5 kW ATC 6 + 3.5 kW"
+        }
       }
     ],
     "specs": [
       [
-        "Dimensions panneau (L × l × Ép.)",
-        "200 – 2 800 × 30 – 1 220 × 10 – 60 mm"
+        {
+          "fr": "Dimensions panneau (L × l × Ép.)",
+          "ar": "أبعاد اللوح (طول × عرض × سمك)",
+          "en": "Panel size (L × W × T)"
+        },
+        {
+          "fr": "200 – 2 800 × 30 – 1 220 × 10 – 60 mm",
+          "ar": "200 – 2 800 × 30 – 1 220 × 10 – 60 mm",
+          "en": "200 – 2 800 × 30 – 1 220 × 10 – 60 mm"
+        }
       ],
       [
-        "Vitesses axes (X / Y / Z)",
-        "135 / 75 / 30 m/min"
+        {
+          "fr": "Vitesses axes (X / Y / Z)",
+          "ar": "سرعات المحاور (X / Y / Z)",
+          "en": "Axis speeds (X / Y / Z)"
+        },
+        {
+          "fr": "135 / 75 / 30 m/min",
+          "ar": "135 / 75 / 30 m/min",
+          "en": "135 / 75 / 30 m/min"
+        }
       ],
       [
-        "Blocs de perçage sup. / inf.",
-        "2 × (19V + horiz. X/Y) / 9V inf."
+        {
+          "fr": "Blocs de perçage sup. / inf.",
+          "ar": "وحدات التثقيب العلوية / السفلية",
+          "en": "Top / bottom drilling blocks"
+        },
+        {
+          "fr": "2 × (19V + horiz. X/Y) / 9V inf.",
+          "ar": "2 × (19 عمودية + أفقية X/Y) / 9 سفلية",
+          "en": "2 × (19V + horiz. X/Y) / 9V bottom"
+        }
       ],
       [
-        "Broches de fraisage",
-        "5,5 kW sup. (ATC 6) + 3,5 kW inf."
+        {
+          "fr": "Broches de fraisage",
+          "ar": "مغازل التفريز",
+          "en": "Routing spindles"
+        },
+        {
+          "fr": "5,5 kW sup. (ATC 6) + 3,5 kW inf.",
+          "ar": "5.5 كيلوواط علوي (ATC 6) + 3.5 كيلوواط سفلي",
+          "en": "5.5 kW top (ATC 6) + 3.5 kW bottom"
+        }
       ],
       [
-        "Commande & Formats",
-        "SYNTEC / Windows – MPR, DXF, BPP, XML, XXL"
+        {
+          "fr": "Commande & Formats",
+          "ar": "نظام التحكم والصيغ المدعومة",
+          "en": "Control & Supported formats"
+        },
+        {
+          "fr": "SYNTEC / Windows – MPR, DXF, BPP, XML, XXL",
+          "ar": "SYNTEC / Windows – MPR, DXF, BPP, XML, XXL",
+          "en": "SYNTEC / Windows – MPR, DXF, BPP, XML, XXL"
+        }
       ],
       [
-        "Puissance totale / Dimensions",
-        "23,93 kW / 6 150 × 3 010 × 2 325 mm"
+        {
+          "fr": "Puissance totale / Dimensions",
+          "ar": "القدرة الإجمالية / الأبعاد",
+          "en": "Total power / Dimensions"
+        },
+        {
+          "fr": "23,93 kW / 6 150 × 3 010 × 2 325 mm",
+          "ar": "23.93 kW / 6 150 × 3 010 × 2 325 mm",
+          "en": "23.93 kW / 6 150 × 3 010 × 2 325 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/catalogue_16_fiches_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nd612dt.pdf",
     "images": [
       {
         "src": "assets/images/machines/nd612dt_main.jpg",
@@ -2776,7 +3950,11 @@ const MACHINES = [
           "ar": "مسار القطع",
           "en": "Flow"
         },
-        "v": "Traversant (Throughfeed)"
+        "v": {
+          "fr": "Traversant (Throughfeed)",
+          "ar": "تمرير مستمر (Throughfeed)",
+          "en": "Throughfeed"
+        }
       },
       {
         "k": {
@@ -2784,7 +3962,11 @@ const MACHINES = [
           "ar": "مقاس اللوح",
           "en": "Panel size"
         },
-        "v": "250–2800 × 50–1220 mm"
+        "v": {
+          "fr": "250–2800 × 50–1220 mm",
+          "ar": "250–2800 × 50–1220 mm",
+          "en": "250–2800 × 50–1220 mm"
+        }
       },
       {
         "k": {
@@ -2792,36 +3974,88 @@ const MACHINES = [
           "ar": "القدرة",
           "en": "Power"
         },
-        "v": "26,18 kW"
+        "v": {
+          "fr": "26,18 kW",
+          "ar": "26.18 kW",
+          "en": "26.18 kW"
+        }
       }
     ],
     "specs": [
       [
-        "Flux de production",
-        "Traversant (entrée avant / sortie arrière)"
+        {
+          "fr": "Flux de production",
+          "ar": "مسار الإنتاج",
+          "en": "Production flow"
+        },
+        {
+          "fr": "Traversant (entrée avant / sortie arrière)",
+          "ar": "تمرير مستمر (دخول أمامي / خروج خلفي)",
+          "en": "Throughfeed (front infeed / rear outfeed)"
+        }
       ],
       [
-        "Dimensions panneau",
-        "250 – 2 800 × 50 – 1 220 × 10 – 60 mm"
+        {
+          "fr": "Dimensions panneau",
+          "ar": "أبعاد اللوح",
+          "en": "Panel dimensions"
+        },
+        {
+          "fr": "250 – 2 800 × 50 – 1 220 × 10 – 60 mm",
+          "ar": "250 – 2 800 × 50 – 1 220 × 10 – 60 mm",
+          "en": "250 – 2 800 × 50 – 1 220 × 10 – 60 mm"
+        }
       ],
       [
-        "Vitesses axes (X / Y / Z)",
-        "135 / 75 / 30 m/min"
+        {
+          "fr": "Vitesses axes (X / Y / Z)",
+          "ar": "سرعات المحاور (X / Y / Z)",
+          "en": "Axis speeds (X / Y / Z)"
+        },
+        {
+          "fr": "135 / 75 / 30 m/min",
+          "ar": "135 / 75 / 30 m/min",
+          "en": "135 / 75 / 30 m/min"
+        }
       ],
       [
-        "Blocs de perçage",
-        "Sup. : 19×2 V + X(3×4) + Y(2×4) | Inf. : 9V"
+        {
+          "fr": "Blocs de perçage",
+          "ar": "وحدات التثقيب",
+          "en": "Drilling blocks"
+        },
+        {
+          "fr": "Sup. : 19×2 V + X(3×4) + Y(2×4) | Inf. : 9V",
+          "ar": "علوي: 19×2 عمودية + X(3×4) + Y(2×4) | سفلي: 9 عمودية",
+          "en": "Top: 19×2 V + X(3×4) + Y(2×4) | Bottom: 9V"
+        }
       ],
       [
-        "Broches de fraisage",
-        "5,5 kW ATC sup. + 3,5 kW inf."
+        {
+          "fr": "Broches de fraisage",
+          "ar": "مغازل التفريز",
+          "en": "Routing spindles"
+        },
+        {
+          "fr": "5,5 kW ATC sup. + 3,5 kW inf.",
+          "ar": "5.5 كيلوواط ATC علوي + 3.5 كيلوواط سفلي",
+          "en": "5.5 kW ATC top + 3.5 kW bottom"
+        }
       ],
       [
-        "Puissance totale / Dimensions",
-        "26,18 kW / 7 440 × 3 010 × 2 320 mm"
+        {
+          "fr": "Puissance totale / Dimensions",
+          "ar": "القدرة الإجمالية / الأبعاد",
+          "en": "Total power / Dimensions"
+        },
+        {
+          "fr": "26,18 kW / 7 440 × 3 010 × 2 320 mm",
+          "ar": "26.18 kW / 7 440 × 3 010 × 2 320 mm",
+          "en": "26.18 kW / 7 440 × 3 010 × 2 320 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/catalogue_16_fiches_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nd612dtl.pdf",
     "images": [
       {
         "src": "assets/images/machines/nd612dtl_main.jpg",
@@ -2899,7 +4133,11 @@ const MACHINES = [
           "ar": "المغازل و ATC",
           "en": "Spindles / ATC"
         },
-        "v": "ATC 8 + Axe C (ATC 2)"
+        "v": {
+          "fr": "ATC 8 + Axe C (ATC 2)",
+          "ar": "ATC 8 + محور C (ATC 2)",
+          "en": "8-slot ATC + C-Axis (ATC 2)"
+        }
       },
       {
         "k": {
@@ -2907,7 +4145,11 @@ const MACHINES = [
           "ar": "المجاري المخفية",
           "en": "Hardware"
         },
-        "v": "Lamello / LogiClip / LED"
+        "v": {
+          "fr": "Lamello / LogiClip / LED",
+          "ar": "Lamello / LogiClip / LED",
+          "en": "Lamello / LogiClip / LED"
+        }
       },
       {
         "k": {
@@ -2915,44 +4157,112 @@ const MACHINES = [
           "ar": "الوزن / القدرة",
           "en": "Weight / Power"
         },
-        "v": "3 680 kg / 31,1 kW"
+        "v": {
+          "fr": "3 680 kg / 31,1 kW",
+          "ar": "3 680 kg / 31.1 kW",
+          "en": "3 680 kg / 31.1 kW"
+        }
       }
     ],
     "specs": [
       [
-        "Dimensions panneau (L × l × Ép.)",
-        "200 – 3 000 × 30 – 1 220 (agrégat 800) × 10 – 60 mm"
+        {
+          "fr": "Dimensions panneau (L × l × Ép.)",
+          "ar": "أبعاد اللوح (طول × عرض × سمك)",
+          "en": "Panel size (L × W × T)"
+        },
+        {
+          "fr": "200 – 3 000 × 30 – 1 220 (agrégat 800) × 10 – 60 mm",
+          "ar": "200–3000 × 30–1220 (مجمّع 800) × 10–60 مم",
+          "en": "200–3,000 × 30–1,220 (aggregate 800) × 10–60 mm"
+        }
       ],
       [
-        "Vitesses axes (X-U / Y / Z)",
-        "135 / 75 / 30 m/min"
+        {
+          "fr": "Vitesses axes (X-U / Y / Z)",
+          "ar": "سرعات المحاور (X-U / Y / Z)",
+          "en": "Axis speeds (X-U / Y / Z)"
+        },
+        {
+          "fr": "135 / 75 / 30 m/min",
+          "ar": "135 / 75 / 30 m/min",
+          "en": "135 / 75 / 30 m/min"
+        }
       ],
       [
-        "Blocs de perçage (5 000 tr/min)",
-        "Sup. : 2 × (19V + 3×2 X + 2×2 Y) | Inf. : 9V"
+        {
+          "fr": "Blocs de perçage (5 000 tr/min)",
+          "ar": "وحدات التثقيب (5000 دورة/دقيقة)",
+          "en": "Drilling blocks (5,000 rpm)"
+        },
+        {
+          "fr": "Sup. : 2 × (19V + 3×2 X + 2×2 Y) | Inf. : 9V",
+          "ar": "علوي: 2 × (19 عمودية + 3×2 X + 2×2 Y) | سفلي: 9 عمودية",
+          "en": "Top: 2 × (19V + 3×2 X + 2×2 Y) | Bottom: 9V"
+        }
       ],
       [
-        "Broches supérieures",
-        "1× 5,5 kW ATC 8 (ISO30) + 1× 5,5 kW Axe C ATC 2"
+        {
+          "fr": "Broches supérieures",
+          "ar": "المغازل العلوية",
+          "en": "Top spindles"
+        },
+        {
+          "fr": "1× 5,5 kW ATC 8 (ISO30) + 1× 5,5 kW Axe C ATC 2",
+          "ar": "1× 5.5 كيلوواط ATC 8 (ISO30) + 1× 5.5 كيلوواط محور C ATC 2",
+          "en": "1× 5.5 kW ATC 8 (ISO30) + 1× 5.5 kW C-Axis ATC 2"
+        }
       ],
       [
-        "Broche inférieure",
-        "3,5 kW (ER25, 18 000 tr/min)"
+        {
+          "fr": "Broche inférieure",
+          "ar": "المغزل السفلي",
+          "en": "Bottom spindle"
+        },
+        {
+          "fr": "3,5 kW (ER25, 18 000 tr/min)",
+          "ar": "3.5 kW (ER25, 18 000 rpm)",
+          "en": "3.5 kW (ER25, 18 000 rpm)"
+        }
       ],
       [
-        "Commande & Formats",
-        "SYNTEC Windows 10 – MPR, DXF, BAN, BPP, PDX, XML, XXL"
+        {
+          "fr": "Commande & Formats",
+          "ar": "نظام التحكم والصيغ المدعومة",
+          "en": "Control & Supported formats"
+        },
+        {
+          "fr": "SYNTEC Windows 10 – MPR, DXF, BAN, BPP, PDX, XML, XXL",
+          "ar": "SYNTEC Windows 10 – MPR, DXF, BAN, BPP, PDX, XML, XXL",
+          "en": "SYNTEC Windows 10 – MPR, DXF, BAN, BPP, PDX, XML, XXL"
+        }
       ],
       [
-        "Aspiration / Air comprimé",
-        "Ø200 + Ø125 mm / 0,6 – 0,7 MPa"
+        {
+          "fr": "Aspiration / Air comprimé",
+          "ar": "شفط الغبار / الهواء المضغوط",
+          "en": "Dust extraction / Compressed air"
+        },
+        {
+          "fr": "Ø200 + Ø125 mm / 0,6 – 0,7 MPa",
+          "ar": "Ø200 + Ø125 mm / 0.6 – 0.7 MPa",
+          "en": "Ø200 + Ø125 mm / 0.6 – 0.7 MPa"
+        }
       ],
       [
-        "Puissance / Poids / Dimensions",
-        "31,1 kW / 3 680 kg / 6 150 × 3 840 × 2 320 mm"
+        {
+          "fr": "Puissance / Poids / Dimensions",
+          "ar": "القدرة / الوزن / الأبعاد",
+          "en": "Power / Weight / Dimensions"
+        },
+        {
+          "fr": "31,1 kW / 3 680 kg / 6 150 × 3 840 × 2 320 mm",
+          "ar": "31.1 kW / 3 680 kg / 6 150 × 3 840 × 2 320 mm",
+          "en": "31.1 kW / 3 680 kg / 6 150 × 3 840 × 2 320 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/catalogue_16_fiches_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nd612dct.pdf",
     "images": [
       {
         "src": "assets/images/machines/nd612dct_main.jpg",
@@ -3054,7 +4364,11 @@ const MACHINES = [
           "ar": "عرض اللوح",
           "en": "Panel width"
         },
-        "v": "250 – 2 550 mm"
+        "v": {
+          "fr": "250 – 2 550 mm",
+          "ar": "250 – 2 550 mm",
+          "en": "250 – 2 550 mm"
+        }
       },
       {
         "k": {
@@ -3062,7 +4376,11 @@ const MACHINES = [
           "ar": "السمك / المسافة",
           "en": "Thick / Pitch"
         },
-        "v": "50 mm / 32 mm"
+        "v": {
+          "fr": "50 mm / 32 mm",
+          "ar": "50 mm / 32 mm",
+          "en": "50 mm / 32 mm"
+        }
       },
       {
         "k": {
@@ -3070,36 +4388,88 @@ const MACHINES = [
           "ar": "الوزن / القدرة",
           "en": "Weight / Power"
         },
-        "v": "5 200 kg / 25 kW"
+        "v": {
+          "fr": "5 200 kg / 25 kW",
+          "ar": "5 200 kg / 25 kW",
+          "en": "5 200 kg / 25 kW"
+        }
       }
     ],
     "specs": [
       [
-        "Largeur panneau (min / max)",
-        "250 mm / 2 550 mm"
+        {
+          "fr": "Largeur panneau (min / max)",
+          "ar": "عرض اللوح (أدنى / أقصى)",
+          "en": "Panel width (min / max)"
+        },
+        {
+          "fr": "250 mm / 2 550 mm",
+          "ar": "250 mm / 2 550 mm",
+          "en": "250 mm / 2 550 mm"
+        }
       ],
       [
-        "Épaisseur max. / Entraxe",
-        "50 mm / 32 mm"
+        {
+          "fr": "Épaisseur max. / Entraxe",
+          "ar": "أقصى سمك / المسافة بين الريش",
+          "en": "Max thickness / Spindle pitch"
+        },
+        {
+          "fr": "50 mm / 32 mm",
+          "ar": "50 mm / 32 mm",
+          "en": "50 mm / 32 mm"
+        }
       ],
       [
-        "Profondeur perçage vert. / horiz.",
-        "50 mm / 40 mm"
+        {
+          "fr": "Profondeur perçage vert. / horiz.",
+          "ar": "عمق التثقيب العمودي / الأفقي",
+          "en": "Vertical / horizontal drill depth"
+        },
+        {
+          "fr": "50 mm / 40 mm",
+          "ar": "50 mm / 40 mm",
+          "en": "50 mm / 40 mm"
+        }
       ],
       [
-        "Avance / Commande",
-        "Convoyage 3 sections / PC industriel"
+        {
+          "fr": "Avance / Commande",
+          "ar": "التغذية / نظام التحكم",
+          "en": "Feeding / Control"
+        },
+        {
+          "fr": "Convoyage 3 sections / PC industriel",
+          "ar": "تغذية من 3 مراحل / حاسوب صناعي PC",
+          "en": "3-section conveyor / Industrial PC"
+        }
       ],
       [
-        "Puissance totale / Poids net",
-        "25 kW (380 V – 50 Hz) / 5 200 kg"
+        {
+          "fr": "Puissance totale / Poids net",
+          "ar": "القدرة الإجمالية / الوزن الصافي",
+          "en": "Total power / Net weight"
+        },
+        {
+          "fr": "25 kW (380 V – 50 Hz) / 5 200 kg",
+          "ar": "25 kW (380 V – 50 Hz) / 5 200 kg",
+          "en": "25 kW (380 V – 50 Hz) / 5 200 kg"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "5 540 × 3 660 × 1 950 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "5 540 × 3 660 × 1 950 mm",
+          "ar": "5 540 × 3 660 × 1 950 mm",
+          "en": "5 540 × 3 660 × 1 950 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/catalogue_16_fiches_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_ndc402.pdf",
     "images": [
       {
         "src": "assets/images/machines/ndc402_main.jpg",
@@ -3177,7 +4547,11 @@ const MACHINES = [
           "ar": "مقاس الطاولة",
           "en": "Working area"
         },
-        "v": "4 298 × 2 200 mm (14 zones)"
+        "v": {
+          "fr": "4 298 × 2 200 mm (14 zones)",
+          "ar": "4298 × 2200 مم (14 منطقة)",
+          "en": "4,298 × 2,200 mm (14 zones)"
+        }
       },
       {
         "k": {
@@ -3185,7 +4559,11 @@ const MACHINES = [
           "ar": "التكوين",
           "en": "Config"
         },
-        "v": "Bloc 21V · Sans Axe C"
+        "v": {
+          "fr": "Bloc 21V · Sans Axe C",
+          "ar": "وحدة 21 ريشة · بدون محور C",
+          "en": "21V block · No C-Axis"
+        }
       },
       {
         "k": {
@@ -3193,44 +4571,112 @@ const MACHINES = [
           "ar": "السرعات",
           "en": "X/Y/Z speed"
         },
-        "v": "100 / 100 / 20 m/min"
+        "v": {
+          "fr": "100 / 100 / 20 m/min",
+          "ar": "100 / 100 / 20 m/min",
+          "en": "100 / 100 / 20 m/min"
+        }
       }
     ],
     "specs": [
       [
-        "Référence / Ancien code",
-        "NC5714LP Standard (ex NCG4322LE)"
+        {
+          "fr": "Référence / Ancien code",
+          "ar": "المرجع / الرمز السابق",
+          "en": "Model / Previous code"
+        },
+        {
+          "fr": "NC5714LP Standard (ex NCG4322LE)",
+          "ar": "NC5714LP قياسي (سابقاً NCG4322LE)",
+          "en": "NC5714LP Standard (formerly NCG4322LE)"
+        }
       ],
       [
-        "Format utile / Table",
-        "4 298 × 2 200 × 200 mm / 4 098 × 2 100 mm"
+        {
+          "fr": "Format utile / Table",
+          "ar": "مساحة التشغيل / الطاولة",
+          "en": "Working area / Table"
+        },
+        {
+          "fr": "4 298 × 2 200 × 200 mm / 4 098 × 2 100 mm",
+          "ar": "4 298 × 2 200 × 200 mm / 4 098 × 2 100 mm",
+          "en": "4 298 × 2 200 × 200 mm / 4 098 × 2 100 mm"
+        }
       ],
       [
-        "Zones de vide & Pompes",
-        "14 zones indépendantes / 2× 7,5 kW (300 m³/h)"
+        {
+          "fr": "Zones de vide & Pompes",
+          "ar": "مناطق التفريغ والمضخات",
+          "en": "Vacuum zones & pumps"
+        },
+        {
+          "fr": "14 zones indépendantes / 2× 7,5 kW (300 m³/h)",
+          "ar": "14 منطقة تفريغ مستقلة / 2×7.5 كيلوواط (300 م³/ساعة)",
+          "en": "14 independent zones / 2× 7.5 kW (300 m³/h)"
+        }
       ],
       [
-        "Vitesses axes (X / Y / Z)",
-        "100 / 100 / 20 m/min"
+        {
+          "fr": "Vitesses axes (X / Y / Z)",
+          "ar": "سرعات المحاور (X / Y / Z)",
+          "en": "Axis speeds (X / Y / Z)"
+        },
+        {
+          "fr": "100 / 100 / 20 m/min",
+          "ar": "100 / 100 / 20 m/min",
+          "en": "100 / 100 / 20 m/min"
+        }
       ],
       [
-        "Broche principale & ATC",
-        "9 kW – 24 000 tr/min (ISO30, sans Axe C) / ATC 12"
+        {
+          "fr": "Broche principale & ATC",
+          "ar": "المغزل الرئيسي ومخزن الأدوات ATC",
+          "en": "Main spindle & ATC"
+        },
+        {
+          "fr": "9 kW – 24 000 tr/min (ISO30, sans Axe C) / ATC 12",
+          "ar": "9 كيلوواط – 24000 دورة/دقيقة (ISO30، بدون محور C) / ATC 12",
+          "en": "9 kW – 24,000 rpm (ISO30, no C-Axis) / 12-slot ATC"
+        }
       ],
       [
-        "Groupe de perçage",
-        "Bloc 21 mèches verticales (4 000 tr/min)"
+        {
+          "fr": "Groupe de perçage",
+          "ar": "وحدة التثقيب",
+          "en": "Drilling unit"
+        },
+        {
+          "fr": "Bloc 21 mèches verticales (4 000 tr/min)",
+          "ar": "وحدة تثقيب 21 ريشة عمودية (4000 دورة/دقيقة)",
+          "en": "21-bit vertical drilling block (4,000 rpm)"
+        }
       ],
       [
-        "Commande & Logiciels",
-        "SYNTEC / PC Windows + FCC + armoire climatisée"
+        {
+          "fr": "Commande & Logiciels",
+          "ar": "نظام التحكم والبرامج",
+          "en": "Control & Software"
+        },
+        {
+          "fr": "SYNTEC / PC Windows + FCC + armoire climatisée",
+          "ar": "SYNTEC / حاسوب Windows + برنامج FCC + خزانة مكيفة",
+          "en": "SYNTEC / Windows PC + FCC + air-conditioned cabinet"
+        }
       ],
       [
-        "Puissance / Poids / Emprise",
-        "44 kW / 8 400 kg / 15 500 × 4 600 × 2 500 mm"
+        {
+          "fr": "Puissance / Poids / Emprise",
+          "ar": "القدرة / الوزن / المساحة",
+          "en": "Power / Weight / Footprint"
+        },
+        {
+          "fr": "44 kW / 8 400 kg / 15 500 × 4 600 × 2 500 mm",
+          "ar": "44 kW / 8 400 kg / 15 500 × 4 600 × 2 500 mm",
+          "en": "44 kW / 8 400 kg / 15 500 × 4 600 × 2 500 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/catalogue_16_fiches_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nc5714lp-std.pdf",
     "images": [
       {
         "src": "assets/images/machines/nc5714lp_main.jpg",
@@ -3340,7 +4786,11 @@ const MACHINES = [
           "ar": "الميزة الرئيسية",
           "en": "Key feature"
         },
-        "v": "Axe C orientable (agrégats)"
+        "v": {
+          "fr": "Axe C orientable (agrégats)",
+          "ar": "محور C قابل للتوجيه (للمجمّعات)",
+          "en": "Rotatable C-axis (aggregates)"
+        }
       },
       {
         "k": {
@@ -3348,7 +4798,11 @@ const MACHINES = [
           "ar": "مقاس الطاولة",
           "en": "Working area"
         },
-        "v": "4 298 × 2 200 mm (14 zones)"
+        "v": {
+          "fr": "4 298 × 2 200 mm (14 zones)",
+          "ar": "4298 × 2200 مم (14 منطقة)",
+          "en": "4,298 × 2,200 mm (14 zones)"
+        }
       },
       {
         "k": {
@@ -3356,44 +4810,112 @@ const MACHINES = [
           "ar": "التثقيب / ATC",
           "en": "Drill / ATC"
         },
-        "v": "Bloc 21V + ATC 12"
+        "v": {
+          "fr": "Bloc 21V + ATC 12",
+          "ar": "وحدة 21 ريشة + ATC 12",
+          "en": "21V block + 12-slot ATC"
+        }
       }
     ],
     "specs": [
       [
-        "Référence / Ancien code",
-        "NC5714LP Axe C (ex NCG4322LE C-Axis)"
+        {
+          "fr": "Référence / Ancien code",
+          "ar": "المرجع / الرمز السابق",
+          "en": "Model / Previous code"
+        },
+        {
+          "fr": "NC5714LP Axe C (ex NCG4322LE C-Axis)",
+          "ar": "NC5714LP محور C (سابقاً NCG4322LE C-Axis)",
+          "en": "NC5714LP C-Axis (formerly NCG4322LE C-Axis)"
+        }
       ],
       [
-        "Format utile / Table",
-        "4 298 × 2 200 × 200 mm / 4 098 × 2 100 mm"
+        {
+          "fr": "Format utile / Table",
+          "ar": "مساحة التشغيل / الطاولة",
+          "en": "Working area / Table"
+        },
+        {
+          "fr": "4 298 × 2 200 × 200 mm / 4 098 × 2 100 mm",
+          "ar": "4 298 × 2 200 × 200 mm / 4 098 × 2 100 mm",
+          "en": "4 298 × 2 200 × 200 mm / 4 098 × 2 100 mm"
+        }
       ],
       [
-        "Zones de vide & Pompes",
-        "14 zones indépendantes / 2× 7,5 kW (300 m³/h)"
+        {
+          "fr": "Zones de vide & Pompes",
+          "ar": "مناطق التفريغ والمضخات",
+          "en": "Vacuum zones & pumps"
+        },
+        {
+          "fr": "14 zones indépendantes / 2× 7,5 kW (300 m³/h)",
+          "ar": "14 منطقة تفريغ مستقلة / 2×7.5 كيلوواط (300 م³/ساعة)",
+          "en": "14 independent zones / 2× 7.5 kW (300 m³/h)"
+        }
       ],
       [
-        "Vitesses axes (X / Y / Z)",
-        "100 / 100 / 20 m/min"
+        {
+          "fr": "Vitesses axes (X / Y / Z)",
+          "ar": "سرعات المحاور (X / Y / Z)",
+          "en": "Axis speeds (X / Y / Z)"
+        },
+        {
+          "fr": "100 / 100 / 20 m/min",
+          "ar": "100 / 100 / 20 m/min",
+          "en": "100 / 100 / 20 m/min"
+        }
       ],
       [
-        "Broche principale & Axe C",
-        "Broche ATC haute vitesse avec Axe C orientable"
+        {
+          "fr": "Broche principale & Axe C",
+          "ar": "المغزل الرئيسي ومحور C",
+          "en": "Main spindle & C-Axis"
+        },
+        {
+          "fr": "Broche ATC haute vitesse avec Axe C orientable",
+          "ar": "مغزل ATC عالي السرعة مع محور C قابل للتوجيه",
+          "en": "High-speed ATC spindle with rotatable C-axis"
+        }
       ],
       [
-        "Groupe de perçage / ATC",
-        "Bloc 21V (4 000 tr/min) / ATC 12 + palpeur outil"
+        {
+          "fr": "Groupe de perçage / ATC",
+          "ar": "وحدة التثقيب / مخزن الأدوات ATC",
+          "en": "Drilling unit / ATC"
+        },
+        {
+          "fr": "Bloc 21V (4 000 tr/min) / ATC 12 + palpeur outil",
+          "ar": "وحدة 21 ريشة (4000 دورة/دقيقة) / ATC 12 + حساس أدوات",
+          "en": "21V block (4,000 rpm) / 12-slot ATC + tool probe"
+        }
       ],
       [
-        "Automatisation AL + UL",
-        "Table élévatrice 3,5 t, étiquetage rotatif, convoyeur"
+        {
+          "fr": "Automatisation AL + UL",
+          "ar": "الأتمتة AL + UL",
+          "en": "AL + UL Automation"
+        },
+        {
+          "fr": "Table élévatrice 3,5 t, étiquetage rotatif, convoyeur",
+          "ar": "طاولة رفع 3.5 طن، لصق ملصقات دوّار، سير تفريغ",
+          "en": "3.5 t lifting table, rotary labeling, outfeed conveyor"
+        }
       ],
       [
-        "Puissance / Poids / Emprise",
-        "44 kW / 8 400 kg / 15 500 × 4 600 × 2 500 mm"
+        {
+          "fr": "Puissance / Poids / Emprise",
+          "ar": "القدرة / الوزن / المساحة",
+          "en": "Power / Weight / Footprint"
+        },
+        {
+          "fr": "44 kW / 8 400 kg / 15 500 × 4 600 × 2 500 mm",
+          "ar": "44 kW / 8 400 kg / 15 500 × 4 600 × 2 500 mm",
+          "en": "44 kW / 8 400 kg / 15 500 × 4 600 × 2 500 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/catalogue_16_fiches_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nc5714lp-caxis.pdf",
     "images": [
       {
         "src": "assets/images/machines/nc5714lp_main.jpg",
@@ -3495,7 +5017,11 @@ const MACHINES = [
           "ar": "البنية",
           "en": "Architecture"
         },
-        "v": "Double Portique (Dual Gantry)"
+        "v": {
+          "fr": "Double Portique (Dual Gantry)",
+          "ar": "جسر مزدوج (Dual Gantry)",
+          "en": "Dual Gantry"
+        }
       },
       {
         "k": {
@@ -3503,7 +5029,11 @@ const MACHINES = [
           "ar": "المغازل",
           "en": "Spindles"
         },
-        "v": "9 kW × 2 (opt. 12 kW × 2)"
+        "v": {
+          "fr": "9 kW × 2 (opt. 12 kW × 2)",
+          "ar": "9×2 كيلوواط (خيار 12×2)",
+          "en": "9 kW × 2 (opt. 12 kW × 2)"
+        }
       },
       {
         "k": {
@@ -3511,40 +5041,100 @@ const MACHINES = [
           "ar": "الوزن / القدرة",
           "en": "Weight / Power"
         },
-        "v": "10 000 kg / 72 kW"
+        "v": {
+          "fr": "10 000 kg / 72 kW",
+          "ar": "10 000 kg / 72 kW",
+          "en": "10 000 kg / 72 kW"
+        }
       }
     ],
     "specs": [
       [
-        "Architecture",
-        "Double portique haute cadence (Dual Gantry) AL + UL"
+        {
+          "fr": "Architecture",
+          "ar": "البنية المعمارية",
+          "en": "Architecture"
+        },
+        {
+          "fr": "Double portique haute cadence (Dual Gantry) AL + UL",
+          "ar": "جسر مزدوج فائق الإنتاجية (Dual Gantry) AL + UL",
+          "en": "High-output Dual Gantry AL + UL"
+        }
       ],
       [
-        "Dimensions table / Vide",
-        "4 300 × 2 200 mm / 14 zones indépendantes"
+        {
+          "fr": "Dimensions table / Vide",
+          "ar": "أبعاد الطاولة / التفريغ",
+          "en": "Table size / Vacuum"
+        },
+        {
+          "fr": "4 300 × 2 200 mm / 14 zones indépendantes",
+          "ar": "4300 × 2200 مم / 14 منطقة تفريغ مستقلة",
+          "en": "4,300 × 2,200 mm / 14 independent zones"
+        }
       ],
       [
-        "Vitesses axes (X / Y / Z)",
-        "60 / 60 / 20 m/min"
+        {
+          "fr": "Vitesses axes (X / Y / Z)",
+          "ar": "سرعات المحاور (X / Y / Z)",
+          "en": "Axis speeds (X / Y / Z)"
+        },
+        {
+          "fr": "60 / 60 / 20 m/min",
+          "ar": "60 / 60 / 20 m/min",
+          "en": "60 / 60 / 20 m/min"
+        }
       ],
       [
-        "Broches / ATC",
-        "9 kW × 2 (option 12 kW × 2) / ATC 12"
+        {
+          "fr": "Broches / ATC",
+          "ar": "المغازل / مخزن الأدوات ATC",
+          "en": "Spindles / ATC"
+        },
+        {
+          "fr": "9 kW × 2 (option 12 kW × 2) / ATC 12",
+          "ar": "9×2 كيلوواط (خيار 12×2) / ATC 12",
+          "en": "9 kW × 2 (opt. 12 kW × 2) / 12-slot ATC"
+        }
       ],
       [
-        "Perçage vertical",
-        "10 / 21 mèches verticales (4 000 tr/min)"
+        {
+          "fr": "Perçage vertical",
+          "ar": "التثقيب العمودي",
+          "en": "Vertical drilling"
+        },
+        {
+          "fr": "10 / 21 mèches verticales (4 000 tr/min)",
+          "ar": "10 / 21 ريشة عمودية (4000 دورة/دقيقة)",
+          "en": "10 / 21 vertical bits (4,000 rpm)"
+        }
       ],
       [
-        "Puissance / Poids net",
-        "72 kW (380 V – 50 Hz) / 10 000 kg"
+        {
+          "fr": "Puissance / Poids net",
+          "ar": "القدرة / الوزن الصافي",
+          "en": "Power / Net weight"
+        },
+        {
+          "fr": "72 kW (380 V – 50 Hz) / 10 000 kg",
+          "ar": "72 kW (380 V – 50 Hz) / 10 000 kg",
+          "en": "72 kW (380 V – 50 Hz) / 10 000 kg"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "18 800 × 3 960 × 2 500 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "18 800 × 3 960 × 2 500 mm",
+          "ar": "18 800 × 3 960 × 2 500 mm",
+          "en": "18 800 × 3 960 × 2 500 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/catalogue_16_fiches_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nc6714lp-plus.pdf",
     "images": [
       {
         "src": "assets/images/machines/nc6714lp_main.jpg",
@@ -3622,7 +5212,11 @@ const MACHINES = [
           "ar": "أقصى قص",
           "en": "Max cutting"
         },
-        "v": "2 800 × 30 mm"
+        "v": {
+          "fr": "2 800 × 30 mm",
+          "ar": "2 800 × 30 mm",
+          "en": "2 800 × 30 mm"
+        }
       },
       {
         "k": {
@@ -3630,7 +5224,11 @@ const MACHINES = [
           "ar": "الإنتاجية",
           "en": "Output"
         },
-        "v": "1 500 pcs / équipe"
+        "v": {
+          "fr": "1 500 pcs / équipe",
+          "ar": "1500 قطعة / وردية",
+          "en": "1,500 pcs / shift"
+        }
       },
       {
         "k": {
@@ -3638,36 +5236,88 @@ const MACHINES = [
           "ar": "القدرة / الوزن",
           "en": "Power / Weight"
         },
-        "v": "35 kW / 6 500 kg"
+        "v": {
+          "fr": "35 kW / 6 500 kg",
+          "ar": "35 kW / 6 500 kg",
+          "en": "35 kW / 6 500 kg"
+        }
       }
     ],
     "specs": [
       [
-        "Longueur / Hauteur de coupe max.",
-        "2 800 mm / 30 mm"
+        {
+          "fr": "Longueur / Hauteur de coupe max.",
+          "ar": "أقصى طول / ارتفاع قص",
+          "en": "Max cutting length / height"
+        },
+        {
+          "fr": "2 800 mm / 30 mm",
+          "ar": "2 800 mm / 30 mm",
+          "en": "2 800 mm / 30 mm"
+        }
       ],
       [
-        "Moteur scie principale / inciseur",
-        "7,5 kW / 2,2 kW"
+        {
+          "fr": "Moteur scie principale / inciseur",
+          "ar": "محرك المنشار الرئيسي / محرك التحزيز",
+          "en": "Main saw / scoring motor"
+        },
+        {
+          "fr": "7,5 kW / 2,2 kW",
+          "ar": "7.5 kW / 2.2 kW",
+          "en": "7.5 kW / 2.2 kW"
+        }
       ],
       [
-        "Vitesse chariot (aller / retour)",
-        "90 / 120 m/min"
+        {
+          "fr": "Vitesse chariot (aller / retour)",
+          "ar": "سرعة عربة المنشار (تقدم / رجوع)",
+          "en": "Saw carriage speed (fwd / ret)"
+        },
+        {
+          "fr": "90 / 120 m/min",
+          "ar": "90 / 120 m/min",
+          "en": "90 / 120 m/min"
+        }
       ],
       [
-        "Vitesse pousseur / Pinces",
-        "85 m/min / 8 unités"
+        {
+          "fr": "Vitesse pousseur / Pinces",
+          "ar": "سرعة الدافع / الملاقط",
+          "en": "Pusher speed / grippers"
+        },
+        {
+          "fr": "85 m/min / 8 unités",
+          "ar": "85 م/دقيقة / 8 ملاقط",
+          "en": "85 m/min / 8 units"
+        }
       ],
       [
-        "Puissance totale / Poids net",
-        "35 kW (380 V / 50 Hz) / 6 500 kg"
+        {
+          "fr": "Puissance totale / Poids net",
+          "ar": "القدرة الإجمالية / الوزن الصافي",
+          "en": "Total power / Net weight"
+        },
+        {
+          "fr": "35 kW (380 V / 50 Hz) / 6 500 kg",
+          "ar": "35 kW (380 V / 50 Hz) / 6 500 kg",
+          "en": "35 kW (380 V / 50 Hz) / 6 500 kg"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "11 260 × 10 000 × 4 000 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "11 260 × 10 000 × 4 000 mm",
+          "ar": "11 260 × 10 000 × 4 000 mm",
+          "en": "11 260 × 10 000 × 4 000 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot1_fiches_techniques_decoupe_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_npc330-smart.pdf",
     "images": [
       {
         "src": "assets/images/machines/npc330smart_main.jpg",
@@ -3753,7 +5403,11 @@ const MACHINES = [
           "ar": "أقصى قص",
           "en": "Max cut"
         },
-        "v": "3 800 × 120 mm"
+        "v": {
+          "fr": "3 800 × 120 mm",
+          "ar": "3 800 × 120 mm",
+          "en": "3 800 × 120 mm"
+        }
       },
       {
         "k": {
@@ -3761,7 +5415,11 @@ const MACHINES = [
           "ar": "المحركات",
           "en": "Motors"
         },
-        "v": "18,5 kW × 2 (opt. 22×2)"
+        "v": {
+          "fr": "18,5 kW × 2 (opt. 22×2)",
+          "ar": "18.5×2 كيلوواط (خيار 22×2)",
+          "en": "18.5 kW × 2 (opt. 22×2)"
+        }
       },
       {
         "k": {
@@ -3769,36 +5427,88 @@ const MACHINES = [
           "ar": "الوزن / القدرة",
           "en": "Weight / Power"
         },
-        "v": "18 000 kg / 70,3 kW"
+        "v": {
+          "fr": "18 000 kg / 70,3 kW",
+          "ar": "18 000 kg / 70.3 kW",
+          "en": "18 000 kg / 70.3 kW"
+        }
       }
     ],
     "specs": [
       [
-        "Longueur / Hauteur de coupe max.",
-        "3 800 mm / 120 mm"
+        {
+          "fr": "Longueur / Hauteur de coupe max.",
+          "ar": "أقصى طول / ارتفاع قص",
+          "en": "Max cutting length / height"
+        },
+        {
+          "fr": "3 800 mm / 120 mm",
+          "ar": "3 800 mm / 120 mm",
+          "en": "3 800 mm / 120 mm"
+        }
       ],
       [
-        "Moteurs scies principales / inciseur",
-        "18,5 kW × 2 (opt. 22 kW) / 2,2 kW"
+        {
+          "fr": "Moteurs scies principales / inciseur",
+          "ar": "محركات المناشير الرئيسية / التحزيز",
+          "en": "Main saw motors / scoring"
+        },
+        {
+          "fr": "18,5 kW × 2 (opt. 22 kW) / 2,2 kW",
+          "ar": "18.5×2 كيلوواط (خيار 22) / 2.2 كيلوواط",
+          "en": "18.5 kW × 2 (opt. 22 kW) / 2.2 kW"
+        }
       ],
       [
-        "Vitesse chariot (aller / retour)",
-        "100 / 120 m/min"
+        {
+          "fr": "Vitesse chariot (aller / retour)",
+          "ar": "سرعة عربة المنشار (تقدم / رجوع)",
+          "en": "Saw carriage speed (fwd / ret)"
+        },
+        {
+          "fr": "100 / 120 m/min",
+          "ar": "100 / 120 m/min",
+          "en": "100 / 120 m/min"
+        }
       ],
       [
-        "Vitesses pousseurs / Pinces",
-        "85 & 52 m/min / 7 + (8+2) pinces"
+        {
+          "fr": "Vitesses pousseurs / Pinces",
+          "ar": "سرعات الدافعين / الملاقط",
+          "en": "Twin pushers speed / grippers"
+        },
+        {
+          "fr": "85 & 52 m/min / 7 + (8+2) pinces",
+          "ar": "85 و 52 م/دقيقة / 7 + (8+2) ملقط",
+          "en": "85 & 52 m/min / 7 + (8+2) clamps"
+        }
       ],
       [
-        "Puissance totale / Poids net",
-        "70,3 kW (380 V / 50 Hz) / 18 000 kg"
+        {
+          "fr": "Puissance totale / Poids net",
+          "ar": "القدرة الإجمالية / الوزن الصافي",
+          "en": "Total power / Net weight"
+        },
+        {
+          "fr": "70,3 kW (380 V / 50 Hz) / 18 000 kg",
+          "ar": "70.3 kW (380 V / 50 Hz) / 18 000 kg",
+          "en": "70.3 kW (380 V / 50 Hz) / 18 000 kg"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "13 384 × 7 300 × 2 020 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "13 384 × 7 300 × 2 020 mm",
+          "ar": "13 384 × 7 300 × 2 020 mm",
+          "en": "13 384 × 7 300 × 2 020 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot1_fiches_techniques_decoupe_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nzh3825d.pdf",
     "images": [
       {
         "src": "assets/images/machines/nzh3825d_main.jpg",
@@ -3892,7 +5602,11 @@ const MACHINES = [
           "ar": "أقصى قص",
           "en": "Max cut"
         },
-        "v": "3 780 × 120 mm"
+        "v": {
+          "fr": "3 780 × 120 mm",
+          "ar": "3 780 × 120 mm",
+          "en": "3 780 × 120 mm"
+        }
       },
       {
         "k": {
@@ -3900,7 +5614,11 @@ const MACHINES = [
           "ar": "الدفع",
           "en": "Pushers"
         },
-        "v": "Double pousseur (10+2)"
+        "v": {
+          "fr": "Double pousseur (10+2)",
+          "ar": "دافع مزدوج (10+2)",
+          "en": "Twin pusher (10+2)"
+        }
       },
       {
         "k": {
@@ -3908,36 +5626,88 @@ const MACHINES = [
           "ar": "الوزن / القدرة",
           "en": "Weight / Power"
         },
-        "v": "9 300 kg / 38,5 kW"
+        "v": {
+          "fr": "9 300 kg / 38,5 kW",
+          "ar": "9 300 kg / 38.5 kW",
+          "en": "9 300 kg / 38.5 kW"
+        }
       }
     ],
     "specs": [
       [
-        "Longueur / Hauteur de coupe max.",
-        "3 780 mm / 120 mm"
+        {
+          "fr": "Longueur / Hauteur de coupe max.",
+          "ar": "أقصى طول / ارتفاع قص",
+          "en": "Max cutting length / height"
+        },
+        {
+          "fr": "3 780 mm / 120 mm",
+          "ar": "3 780 mm / 120 mm",
+          "en": "3 780 mm / 120 mm"
+        }
       ],
       [
-        "Moteur principal / inciseur",
-        "18,5 kW / 2,2 kW"
+        {
+          "fr": "Moteur principal / inciseur",
+          "ar": "المحرك الرئيسي / محرك التحزيز",
+          "en": "Main / scoring motor"
+        },
+        {
+          "fr": "18,5 kW / 2,2 kW",
+          "ar": "18.5 kW / 2.2 kW",
+          "en": "18.5 kW / 2.2 kW"
+        }
       ],
       [
-        "Vitesse chariot (aller / retour)",
-        "100 / 120 m/min"
+        {
+          "fr": "Vitesse chariot (aller / retour)",
+          "ar": "سرعة عربة المنشار (تقدم / رجوع)",
+          "en": "Saw carriage speed (fwd / ret)"
+        },
+        {
+          "fr": "100 / 120 m/min",
+          "ar": "100 / 120 m/min",
+          "en": "100 / 120 m/min"
+        }
       ],
       [
-        "Vitesses pousseurs / Pinces",
-        "85 & 52 m/min / 10 + 2 unités"
+        {
+          "fr": "Vitesses pousseurs / Pinces",
+          "ar": "سرعات الدافعين / الملاقط",
+          "en": "Twin pushers speed / grippers"
+        },
+        {
+          "fr": "85 & 52 m/min / 10 + 2 unités",
+          "ar": "85 و 52 م/دقيقة / 10 + 2 ملقط",
+          "en": "85 & 52 m/min / 10 + 2 units"
+        }
       ],
       [
-        "Puissance totale / Poids net",
-        "38,5 kW (380 V / 50 Hz) / 9 300 kg"
+        {
+          "fr": "Puissance totale / Poids net",
+          "ar": "القدرة الإجمالية / الوزن الصافي",
+          "en": "Total power / Net weight"
+        },
+        {
+          "fr": "38,5 kW (380 V / 50 Hz) / 9 300 kg",
+          "ar": "38.5 kW (380 V / 50 Hz) / 9 300 kg",
+          "en": "38.5 kW (380 V / 50 Hz) / 9 300 kg"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "12 000 × 8 830 × 1 820 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "12 000 × 8 830 × 1 820 mm",
+          "ar": "12 000 × 8 830 × 1 820 mm",
+          "en": "12 000 × 8 830 × 1 820 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot1_fiches_techniques_decoupe_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_npl738dr.pdf",
     "images": [
       {
         "src": "assets/images/machines/npl738dr_main.jpg",
@@ -4015,7 +5785,11 @@ const MACHINES = [
           "ar": "أقصى قص",
           "en": "Max cut"
         },
-        "v": "3 800 × 120 mm"
+        "v": {
+          "fr": "3 800 × 120 mm",
+          "ar": "3 800 × 120 mm",
+          "en": "3 800 × 120 mm"
+        }
       },
       {
         "k": {
@@ -4023,7 +5797,11 @@ const MACHINES = [
           "ar": "التغذية الخلفية",
           "en": "Rear infeed"
         },
-        "v": "3 660 × 2 440 mm"
+        "v": {
+          "fr": "3 660 × 2 440 mm",
+          "ar": "3 660 × 2 440 mm",
+          "en": "3 660 × 2 440 mm"
+        }
       },
       {
         "k": {
@@ -4031,36 +5809,88 @@ const MACHINES = [
           "ar": "الوزن / القدرة",
           "en": "Weight / Power"
         },
-        "v": "11 060–12 000 kg / 40 kW"
+        "v": {
+          "fr": "11 060–12 000 kg / 40 kW",
+          "ar": "11 060–12 000 kg / 40 kW",
+          "en": "11 060–12 000 kg / 40 kW"
+        }
       }
     ],
     "specs": [
       [
-        "Longueur / Hauteur de coupe max.",
-        "3 800 mm / 120 mm (NPL440D : 4 400 mm)"
+        {
+          "fr": "Longueur / Hauteur de coupe max.",
+          "ar": "أقصى طول / ارتفاع قص",
+          "en": "Max cutting length / height"
+        },
+        {
+          "fr": "3 800 mm / 120 mm (NPL440D : 4 400 mm)",
+          "ar": "3 800 mm / 120 mm (NPL440D : 4 400 mm)",
+          "en": "3 800 mm / 120 mm (NPL440D : 4 400 mm)"
+        }
       ],
       [
-        "Format max. chargement arrière",
-        "3 660 × 2 440 mm (axial) / 3 660 × 2 200 mm (latéral)"
+        {
+          "fr": "Format max. chargement arrière",
+          "ar": "أقصى مقاس تغذية خلفية",
+          "en": "Max rear loading size"
+        },
+        {
+          "fr": "3 660 × 2 440 mm (axial) / 3 660 × 2 200 mm (latéral)",
+          "ar": "3660 × 2440 مم (محوري) / 3660 × 2200 مم (جانبي)",
+          "en": "3,660 × 2,440 mm (axial) / 3,660 × 2,200 mm (side)"
+        }
       ],
       [
-        "Moteur principal / inciseur",
-        "18,5 kW (opt. 22 kW) / 2,2 kW"
+        {
+          "fr": "Moteur principal / inciseur",
+          "ar": "المحرك الرئيسي / محرك التحزيز",
+          "en": "Main / scoring motor"
+        },
+        {
+          "fr": "18,5 kW (opt. 22 kW) / 2,2 kW",
+          "ar": "18.5 كيلوواط (خيار 22) / 2.2 كيلوواط",
+          "en": "18.5 kW (opt. 22 kW) / 2.2 kW"
+        }
       ],
       [
-        "Vitesse chariot / Pousseurs",
-        "100–120 m/min / 85 & 52 m/min (10+2 pinces)"
+        {
+          "fr": "Vitesse chariot / Pousseurs",
+          "ar": "سرعة العربة / الدافعين",
+          "en": "Carriage / twin pushers speed"
+        },
+        {
+          "fr": "100–120 m/min / 85 & 52 m/min (10+2 pinces)",
+          "ar": "100–120 م/دقيقة / 85 و 52 م/دقيقة (10+2 ملقط)",
+          "en": "100–120 m/min / 85 & 52 m/min (10+2 clamps)"
+        }
       ],
       [
-        "Puissance totale / Poids net",
-        "40 kW (380 V / 50 Hz) / 11 060 – 12 000 kg"
+        {
+          "fr": "Puissance totale / Poids net",
+          "ar": "القدرة الإجمالية / الوزن الصافي",
+          "en": "Total power / Net weight"
+        },
+        {
+          "fr": "40 kW (380 V / 50 Hz) / 11 060 – 12 000 kg",
+          "ar": "40 kW (380 V / 50 Hz) / 11 060 – 12 000 kg",
+          "en": "40 kW (380 V / 50 Hz) / 11 060 – 12 000 kg"
+        }
       ],
       [
-        "Encombrement (axial)",
-        "13 384 × 6 700 × 2 000 mm"
+        {
+          "fr": "Encombrement (axial)",
+          "ar": "الأبعاد (تغذية محورية)",
+          "en": "Footprint (axial loading)"
+        },
+        {
+          "fr": "13 384 × 6 700 × 2 000 mm",
+          "ar": "13 384 × 6 700 × 2 000 mm",
+          "en": "13 384 × 6 700 × 2 000 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot1_fiches_techniques_decoupe_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_npl380d.pdf",
     "images": [
       {
         "src": "assets/images/machines/npl380d_main.jpg",
@@ -4138,7 +5968,11 @@ const MACHINES = [
           "ar": "ارتفاع القص",
           "en": "Cut height"
         },
-        "v": "165 mm (long. 3 800 mm)"
+        "v": {
+          "fr": "165 mm (long. 3 800 mm)",
+          "ar": "165 مم (طول 3800 مم)",
+          "en": "165 mm (length 3,800 mm)"
+        }
       },
       {
         "k": {
@@ -4146,7 +5980,11 @@ const MACHINES = [
           "ar": "الدفع",
           "en": "Pushers"
         },
-        "v": "Double pousseur (10+2)"
+        "v": {
+          "fr": "Double pousseur (10+2)",
+          "ar": "دافع مزدوج (10+2)",
+          "en": "Twin pusher (10+2)"
+        }
       },
       {
         "k": {
@@ -4154,32 +5992,76 @@ const MACHINES = [
           "ar": "التغذية",
           "en": "Infeed"
         },
-        "v": "Arrière 4 colonnes sans fosse"
+        "v": {
+          "fr": "Arrière 4 colonnes sans fosse",
+          "ar": "تغذية خلفية 4 أعمدة بدون حفرة",
+          "en": "Rear 4-column pit-free"
+        }
       }
     ],
     "specs": [
       [
-        "Longueur / Hauteur de coupe max.",
-        "3 800 mm / 165 mm"
+        {
+          "fr": "Longueur / Hauteur de coupe max.",
+          "ar": "أقصى طول / ارتفاع قص",
+          "en": "Max cutting length / height"
+        },
+        {
+          "fr": "3 800 mm / 165 mm",
+          "ar": "3 800 mm / 165 mm",
+          "en": "3 800 mm / 165 mm"
+        }
       ],
       [
-        "Format max. chargement arrière",
-        "3 660 × 2 440 mm"
+        {
+          "fr": "Format max. chargement arrière",
+          "ar": "أقصى مقاس تغذية خلفية",
+          "en": "Max rear loading size"
+        },
+        {
+          "fr": "3 660 × 2 440 mm",
+          "ar": "3 660 × 2 440 mm",
+          "en": "3 660 × 2 440 mm"
+        }
       ],
       [
-        "Moteur principal / inciseur",
-        "18,5 – 22 kW / 2,2 kW"
+        {
+          "fr": "Moteur principal / inciseur",
+          "ar": "المحرك الرئيسي / محرك التحزيز",
+          "en": "Main / scoring motor"
+        },
+        {
+          "fr": "18,5 – 22 kW / 2,2 kW",
+          "ar": "18.5 – 22 kW / 2.2 kW",
+          "en": "18.5 – 22 kW / 2.2 kW"
+        }
       ],
       [
-        "Vitesse chariot / Pousseurs",
-        "100–120 m/min / 85 & 52 m/min"
+        {
+          "fr": "Vitesse chariot / Pousseurs",
+          "ar": "سرعة العربة / الدافعين",
+          "en": "Carriage / twin pushers speed"
+        },
+        {
+          "fr": "100–120 m/min / 85 & 52 m/min",
+          "ar": "100–120 m/min / 85 & 52 m/min",
+          "en": "100–120 m/min / 85 & 52 m/min"
+        }
       ],
       [
-        "Pinces / Alimentation",
-        "10 + 2 unités / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Pinces / Alimentation",
+          "ar": "الملاقط / التغذية الكهربائية",
+          "en": "Grippers / Power supply"
+        },
+        {
+          "fr": "10 + 2 unités / 380 V – 3 Ph – 50 Hz",
+          "ar": "10 + 2 ملقط / 380V – 3Ph – 50Hz",
+          "en": "10 + 2 units / 380 V – 3 Ph – 50 Hz"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot1_fiches_techniques_decoupe_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_npl380ds.pdf",
     "images": [
       {
         "src": "assets/images/machines/npl380d_main.jpg",
@@ -4257,7 +6139,11 @@ const MACHINES = [
           "ar": "أقصى قص",
           "en": "Max cut"
         },
-        "v": "3 270 × 120 mm"
+        "v": {
+          "fr": "3 270 × 120 mm",
+          "ar": "3 270 × 120 mm",
+          "en": "3 270 × 120 mm"
+        }
       },
       {
         "k": {
@@ -4265,7 +6151,11 @@ const MACHINES = [
           "ar": "التغذية الخلفية",
           "en": "Rear infeed"
         },
-        "v": "3 100 × 2 440 mm"
+        "v": {
+          "fr": "3 100 × 2 440 mm",
+          "ar": "3 100 × 2 440 mm",
+          "en": "3 100 × 2 440 mm"
+        }
       },
       {
         "k": {
@@ -4273,32 +6163,76 @@ const MACHINES = [
           "ar": "الوزن الصافي",
           "en": "Net weight"
         },
-        "v": "11 700 kg"
+        "v": {
+          "fr": "11 700 kg",
+          "ar": "11 700 kg",
+          "en": "11 700 kg"
+        }
       }
     ],
     "specs": [
       [
-        "Longueur / Hauteur de coupe max.",
-        "3 270 mm / 120 mm (NPL380HG : 3 800 mm)"
+        {
+          "fr": "Longueur / Hauteur de coupe max.",
+          "ar": "أقصى طول / ارتفاع قص",
+          "en": "Max cutting length / height"
+        },
+        {
+          "fr": "3 270 mm / 120 mm (NPL380HG : 3 800 mm)",
+          "ar": "3 270 mm / 120 mm (NPL380HG : 3 800 mm)",
+          "en": "3 270 mm / 120 mm (NPL380HG : 3 800 mm)"
+        }
       ],
       [
-        "Format max. chargement arrière",
-        "3 100 × 2 440 mm (axial) / 3 100 × 2 200 mm (latéral)"
+        {
+          "fr": "Format max. chargement arrière",
+          "ar": "أقصى مقاس تغذية خلفية",
+          "en": "Max rear loading size"
+        },
+        {
+          "fr": "3 100 × 2 440 mm (axial) / 3 100 × 2 200 mm (latéral)",
+          "ar": "3100 × 2440 مم (محوري) / 3100 × 2200 مم (جانبي)",
+          "en": "3,100 × 2,440 mm (axial) / 3,100 × 2,200 mm (side)"
+        }
       ],
       [
-        "Moteur principal / inciseur",
-        "18,5 kW (opt. 22 kW) / 2,2 kW"
+        {
+          "fr": "Moteur principal / inciseur",
+          "ar": "المحرك الرئيسي / محرك التحزيز",
+          "en": "Main / scoring motor"
+        },
+        {
+          "fr": "18,5 kW (opt. 22 kW) / 2,2 kW",
+          "ar": "18.5 كيلوواط (خيار 22) / 2.2 كيلوواط",
+          "en": "18.5 kW (opt. 22 kW) / 2.2 kW"
+        }
       ],
       [
-        "Vitesse chariot / Pousseur",
-        "90–120 m/min / 85 m/min (10 pinces)"
+        {
+          "fr": "Vitesse chariot / Pousseur",
+          "ar": "سرعة العربة / الدافع",
+          "en": "Carriage / pusher speed"
+        },
+        {
+          "fr": "90–120 m/min / 85 m/min (10 pinces)",
+          "ar": "90–120 م/دقيقة / 85 م/دقيقة (10 ملاقط)",
+          "en": "90–120 m/min / 85 m/min (10 clamps)"
+        }
       ],
       [
-        "Poids net / Encombrement",
-        "11 700 kg / 11 226 × 6 170 × 2 020 mm"
+        {
+          "fr": "Poids net / Encombrement",
+          "ar": "الوزن الصافي / الأبعاد",
+          "en": "Net weight / Footprint"
+        },
+        {
+          "fr": "11 700 kg / 11 226 × 6 170 × 2 020 mm",
+          "ar": "11 700 kg / 11 226 × 6 170 × 2 020 mm",
+          "en": "11 700 kg / 11 226 × 6 170 × 2 020 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot1_fiches_techniques_decoupe_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_npl330hg.pdf",
     "images": [
       {
         "src": "assets/images/machines/npl330hg_main.jpg",
@@ -4376,7 +6310,11 @@ const MACHINES = [
           "ar": "أقصى قص",
           "en": "Max cut"
         },
-        "v": "3 270 × 120 mm"
+        "v": {
+          "fr": "3 270 × 120 mm",
+          "ar": "3 270 × 120 mm",
+          "en": "3 270 × 120 mm"
+        }
       },
       {
         "k": {
@@ -4384,7 +6322,11 @@ const MACHINES = [
           "ar": "المحرك / الملاقط",
           "en": "Motor / Clamps"
         },
-        "v": "18,5 kW / 10 pinces"
+        "v": {
+          "fr": "18,5 kW / 10 pinces",
+          "ar": "18.5 كيلوواط / 10 ملاقط",
+          "en": "18.5 kW / 10 clamps"
+        }
       },
       {
         "k": {
@@ -4392,32 +6334,76 @@ const MACHINES = [
           "ar": "الوزن / القدرة",
           "en": "Weight / Power"
         },
-        "v": "4 850 kg / 27,7 kW"
+        "v": {
+          "fr": "4 850 kg / 27,7 kW",
+          "ar": "4 850 kg / 27.7 kW",
+          "en": "4 850 kg / 27.7 kW"
+        }
       }
     ],
     "specs": [
       [
-        "Longueur / Hauteur de coupe max.",
-        "3 270 mm / 120 mm"
+        {
+          "fr": "Longueur / Hauteur de coupe max.",
+          "ar": "أقصى طول / ارتفاع قص",
+          "en": "Max cutting length / height"
+        },
+        {
+          "fr": "3 270 mm / 120 mm",
+          "ar": "3 270 mm / 120 mm",
+          "en": "3 270 mm / 120 mm"
+        }
       ],
       [
-        "Moteur principal / inciseur",
-        "18,5 kW / 2,2 kW"
+        {
+          "fr": "Moteur principal / inciseur",
+          "ar": "المحرك الرئيسي / محرك التحزيز",
+          "en": "Main / scoring motor"
+        },
+        {
+          "fr": "18,5 kW / 2,2 kW",
+          "ar": "18.5 kW / 2.2 kW",
+          "en": "18.5 kW / 2.2 kW"
+        }
       ],
       [
-        "Vitesse chariot / Pousseur",
-        "90–120 m/min / 85 m/min"
+        {
+          "fr": "Vitesse chariot / Pousseur",
+          "ar": "سرعة العربة / الدافع",
+          "en": "Carriage / pusher speed"
+        },
+        {
+          "fr": "90–120 m/min / 85 m/min",
+          "ar": "90–120 m/min / 85 m/min",
+          "en": "90–120 m/min / 85 m/min"
+        }
       ],
       [
-        "Pinces / Puissance totale",
-        "10 unités / 27,7 kW (380 V – 50 Hz)"
+        {
+          "fr": "Pinces / Puissance totale",
+          "ar": "الملاقط / القدرة الإجمالية",
+          "en": "Grippers / Total power"
+        },
+        {
+          "fr": "10 unités / 27,7 kW (380 V – 50 Hz)",
+          "ar": "10 ملاقط / 27.7 كيلوواط (380V – 50Hz)",
+          "en": "10 units / 27.7 kW (380 V – 50 Hz)"
+        }
       ],
       [
-        "Poids net / Dimensions",
-        "4 850 kg / 6 900 × 5 400 × 1 820 mm"
+        {
+          "fr": "Poids net / Dimensions",
+          "ar": "الوزن الصافي / الأبعاد",
+          "en": "Net weight / Dimensions"
+        },
+        {
+          "fr": "4 850 kg / 6 900 × 5 400 × 1 820 mm",
+          "ar": "4 850 kg / 6 900 × 5 400 × 1 820 mm",
+          "en": "4 850 kg / 6 900 × 5 400 × 1 820 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot1_fiches_techniques_decoupe_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_npc330.pdf",
     "images": [
       {
         "src": "assets/images/machines/npc330s_main.jpg",
@@ -4487,7 +6473,11 @@ const MACHINES = [
           "ar": "أقصى قص",
           "en": "Max cut"
         },
-        "v": "3 270 × 120 mm"
+        "v": {
+          "fr": "3 270 × 120 mm",
+          "ar": "3 270 × 120 mm",
+          "en": "3 270 × 120 mm"
+        }
       },
       {
         "k": {
@@ -4495,7 +6485,11 @@ const MACHINES = [
           "ar": "المزايا",
           "en": "Specialties"
         },
-        "v": "Rainurage Servo + Alu"
+        "v": {
+          "fr": "Rainurage Servo + Alu",
+          "ar": "تحزيز سيرفو + ألمنيوم",
+          "en": "Servo Grooving + Alu"
+        }
       },
       {
         "k": {
@@ -4503,36 +6497,88 @@ const MACHINES = [
           "ar": "الوزن / القدرة",
           "en": "Weight / Power"
         },
-        "v": "4 850 kg / 30,5 kW"
+        "v": {
+          "fr": "4 850 kg / 30,5 kW",
+          "ar": "4 850 kg / 30.5 kW",
+          "en": "4 850 kg / 30.5 kW"
+        }
       }
     ],
     "specs": [
       [
-        "Longueur / Hauteur de coupe max.",
-        "3 270 mm / 120 mm"
+        {
+          "fr": "Longueur / Hauteur de coupe max.",
+          "ar": "أقصى طول / ارتفاع قص",
+          "en": "Max cutting length / height"
+        },
+        {
+          "fr": "3 270 mm / 120 mm",
+          "ar": "3 270 mm / 120 mm",
+          "en": "3 270 mm / 120 mm"
+        }
       ],
       [
-        "Fonctions avancées",
-        "Levage servo (rainurage) + mode nid d'abeille alu"
+        {
+          "fr": "Fonctions avancées",
+          "ar": "وظائف متقدمة",
+          "en": "Advanced functions"
+        },
+        {
+          "fr": "Levage servo (rainurage) + mode nid d'abeille alu",
+          "ar": "رفع سيرفو (تحزيز) + وضع ألواح الألمنيوم",
+          "en": "Servo lift (grooving) + aluminum honeycomb mode"
+        }
       ],
       [
-        "Moteur principal / inciseur",
-        "18,5 kW / 2,2 kW"
+        {
+          "fr": "Moteur principal / inciseur",
+          "ar": "المحرك الرئيسي / محرك التحزيز",
+          "en": "Main / scoring motor"
+        },
+        {
+          "fr": "18,5 kW / 2,2 kW",
+          "ar": "18.5 kW / 2.2 kW",
+          "en": "18.5 kW / 2.2 kW"
+        }
       ],
       [
-        "Vitesse chariot / Pousseur",
-        "90–120 m/min / 85 m/min (10 pinces)"
+        {
+          "fr": "Vitesse chariot / Pousseur",
+          "ar": "سرعة العربة / الدافع",
+          "en": "Carriage / pusher speed"
+        },
+        {
+          "fr": "90–120 m/min / 85 m/min (10 pinces)",
+          "ar": "90–120 م/دقيقة / 85 م/دقيقة (10 ملاقط)",
+          "en": "90–120 m/min / 85 m/min (10 clamps)"
+        }
       ],
       [
-        "Puissance totale / Poids net",
-        "30,5 kW (380 V / 50 Hz) / 4 850 kg"
+        {
+          "fr": "Puissance totale / Poids net",
+          "ar": "القدرة الإجمالية / الوزن الصافي",
+          "en": "Total power / Net weight"
+        },
+        {
+          "fr": "30,5 kW (380 V / 50 Hz) / 4 850 kg",
+          "ar": "30.5 kW (380 V / 50 Hz) / 4 850 kg",
+          "en": "30.5 kW (380 V / 50 Hz) / 4 850 kg"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "7 100 × 5 400 × 1 820 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "7 100 × 5 400 × 1 820 mm",
+          "ar": "7 100 × 5 400 × 1 820 mm",
+          "en": "7 100 × 5 400 × 1 820 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot1_fiches_techniques_decoupe_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_npc330s.pdf",
     "images": [
       {
         "src": "assets/images/machines/npc330s_main.jpg",
@@ -4610,7 +6656,11 @@ const MACHINES = [
           "ar": "أقصى قص",
           "en": "Max cut"
         },
-        "v": "2 780 × 120 mm"
+        "v": {
+          "fr": "2 780 × 120 mm",
+          "ar": "2 780 × 120 mm",
+          "en": "2 780 × 120 mm"
+        }
       },
       {
         "k": {
@@ -4618,7 +6668,11 @@ const MACHINES = [
           "ar": "الهيكل",
           "en": "Frame"
         },
-        "v": "Cadre lourd + chariot intégré"
+        "v": {
+          "fr": "Cadre lourd + chariot intégré",
+          "ar": "هيكل ثقيل + عربة مدمجة",
+          "en": "Heavy frame + integrated carriage"
+        }
       },
       {
         "k": {
@@ -4626,32 +6680,76 @@ const MACHINES = [
           "ar": "الوزن / القدرة",
           "en": "Weight / Power"
         },
-        "v": "4 600 kg / 27,7 kW"
+        "v": {
+          "fr": "4 600 kg / 27,7 kW",
+          "ar": "4 600 kg / 27.7 kW",
+          "en": "4 600 kg / 27.7 kW"
+        }
       }
     ],
     "specs": [
       [
-        "Longueur / Hauteur de coupe max.",
-        "2 780 mm / 120 mm (NPT330 : 3 270 mm)"
+        {
+          "fr": "Longueur / Hauteur de coupe max.",
+          "ar": "أقصى طول / ارتفاع قص",
+          "en": "Max cutting length / height"
+        },
+        {
+          "fr": "2 780 mm / 120 mm (NPT330 : 3 270 mm)",
+          "ar": "2 780 mm / 120 mm (NPT330 : 3 270 mm)",
+          "en": "2 780 mm / 120 mm (NPT330 : 3 270 mm)"
+        }
       ],
       [
-        "Moteur principal / inciseur",
-        "18,5 kW / 2,2 kW"
+        {
+          "fr": "Moteur principal / inciseur",
+          "ar": "المحرك الرئيسي / محرك التحزيز",
+          "en": "Main / scoring motor"
+        },
+        {
+          "fr": "18,5 kW / 2,2 kW",
+          "ar": "18.5 kW / 2.2 kW",
+          "en": "18.5 kW / 2.2 kW"
+        }
       ],
       [
-        "Vitesse chariot / Pousseur",
-        "90–120 m/min / 85 m/min (9 pinces)"
+        {
+          "fr": "Vitesse chariot / Pousseur",
+          "ar": "سرعة العربة / الدافع",
+          "en": "Carriage / pusher speed"
+        },
+        {
+          "fr": "90–120 m/min / 85 m/min (9 pinces)",
+          "ar": "90–120 م/دقيقة / 85 م/دقيقة (9 ملاقط)",
+          "en": "90–120 m/min / 85 m/min (9 clamps)"
+        }
       ],
       [
-        "Puissance totale / Poids net",
-        "27,7 kW (380 V / 50 Hz) / 4 600 kg"
+        {
+          "fr": "Puissance totale / Poids net",
+          "ar": "القدرة الإجمالية / الوزن الصافي",
+          "en": "Total power / Net weight"
+        },
+        {
+          "fr": "27,7 kW (380 V / 50 Hz) / 4 600 kg",
+          "ar": "27.7 kW (380 V / 50 Hz) / 4 600 kg",
+          "en": "27.7 kW (380 V / 50 Hz) / 4 600 kg"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "6 900 × 4 950 × 1 820 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "6 900 × 4 950 × 1 820 mm",
+          "ar": "6 900 × 4 950 × 1 820 mm",
+          "en": "6 900 × 4 950 × 1 820 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot1_fiches_techniques_decoupe_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_npt280.pdf",
     "images": [
       {
         "src": "assets/images/machines/npt280_main.jpg",
@@ -4729,7 +6827,11 @@ const MACHINES = [
           "ar": "الطاولة / السرعة",
           "en": "Table / Speed"
         },
-        "v": "2 800×1 220 · 80 m/min"
+        "v": {
+          "fr": "2 800×1 220 · 80 m/min",
+          "ar": "2 800×1 220 · 80 m/min",
+          "en": "2 800×1 220 · 80 m/min"
+        }
       },
       {
         "k": {
@@ -4737,7 +6839,11 @@ const MACHINES = [
           "ar": "المغزل / التثقيب",
           "en": "Spindle / Drill"
         },
-        "v": "12 kW HSK-F63 · 10/21V"
+        "v": {
+          "fr": "12 kW HSK-F63 · 10/21V",
+          "ar": "12 kW HSK-F63 · 10/21V",
+          "en": "12 kW HSK-F63 · 10/21V"
+        }
       },
       {
         "k": {
@@ -4745,32 +6851,76 @@ const MACHINES = [
           "ar": "الوزن / القدرة",
           "en": "Weight / Power"
         },
-        "v": "4 800 kg / 32 kW"
+        "v": {
+          "fr": "4 800 kg / 32 kW",
+          "ar": "4 800 kg / 32 kW",
+          "en": "4 800 kg / 32 kW"
+        }
       }
     ],
     "specs": [
       [
-        "Dimensions table / Vitesses X/Y/Z",
-        "2 800 × 1 220 mm / 80 / 80 / 20 m/min"
+        {
+          "fr": "Dimensions table / Vitesses X/Y/Z",
+          "ar": "أبعاد الطاولة / سرعات المحاور",
+          "en": "Table size / X-Y-Z speeds"
+        },
+        {
+          "fr": "2 800 × 1 220 mm / 80 / 80 / 20 m/min",
+          "ar": "2 800 × 1 220 mm / 80 / 80 / 20 m/min",
+          "en": "2 800 × 1 220 mm / 80 / 80 / 20 m/min"
+        }
       ],
       [
-        "Broche principale / ATC",
-        "12 kW Hiteco HSK-F63 / 12 positions servo"
+        {
+          "fr": "Broche principale / ATC",
+          "ar": "المغزل الرئيسي / مخزن الأدوات ATC",
+          "en": "Main spindle / ATC"
+        },
+        {
+          "fr": "12 kW Hiteco HSK-F63 / 12 positions servo",
+          "ar": "12 كيلوواط Hiteco HSK-F63 / 12 موضعاً بالسيرفو",
+          "en": "12 kW Hiteco HSK-F63 / 12-pos servo ATC"
+        }
       ],
       [
-        "Groupe de perçage vertical",
-        "10 / 21 mèches (4 000 tr/min)"
+        {
+          "fr": "Groupe de perçage vertical",
+          "ar": "وحدة التثقيب العمودي",
+          "en": "Vertical drilling unit"
+        },
+        {
+          "fr": "10 / 21 mèches (4 000 tr/min)",
+          "ar": "10 / 21 ريشة (4000 دورة/دقيقة)",
+          "en": "10 / 21 bits (4,000 rpm)"
+        }
       ],
       [
-        "Puissance totale / Poids net",
-        "32 kW (380 V / 50 Hz) / 4 800 kg"
+        {
+          "fr": "Puissance totale / Poids net",
+          "ar": "القدرة الإجمالية / الوزن الصافي",
+          "en": "Total power / Net weight"
+        },
+        {
+          "fr": "32 kW (380 V / 50 Hz) / 4 800 kg",
+          "ar": "32 kW (380 V / 50 Hz) / 4 800 kg",
+          "en": "32 kW (380 V / 50 Hz) / 4 800 kg"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "11 300 × 2 700 × 2 500 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "11 300 × 2 700 × 2 500 mm",
+          "ar": "11 300 × 2 700 × 2 500 mm",
+          "en": "11 300 × 2 700 × 2 500 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot1_fiches_techniques_decoupe_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nc649lp.pdf",
     "images": [
       {
         "src": "assets/images/machines/nc649lp_main.jpg",
@@ -4864,7 +7014,11 @@ const MACHINES = [
           "ar": "الطاولة",
           "en": "Table"
         },
-        "v": "2 800 × 1 220 mm"
+        "v": {
+          "fr": "2 800 × 1 220 mm",
+          "ar": "2 800 × 1 220 mm",
+          "en": "2 800 × 1 220 mm"
+        }
       },
       {
         "k": {
@@ -4872,7 +7026,11 @@ const MACHINES = [
           "ar": "المغزل / ATC",
           "en": "Spindle / ATC"
         },
-        "v": "9 (opt. 12) kW · ATC 12"
+        "v": {
+          "fr": "9 (opt. 12) kW · ATC 12",
+          "ar": "9 (خيار 12) كيلوواط · ATC 12",
+          "en": "9 (opt. 12) kW · 12-slot ATC"
+        }
       },
       {
         "k": {
@@ -4880,28 +7038,64 @@ const MACHINES = [
           "ar": "الوزن / القدرة",
           "en": "Weight / Power"
         },
-        "v": "4 300 kg / 28 kW"
+        "v": {
+          "fr": "4 300 kg / 28 kW",
+          "ar": "4 300 kg / 28 kW",
+          "en": "4 300 kg / 28 kW"
+        }
       }
     ],
     "specs": [
       [
-        "Dimensions table / Vitesses X/Y/Z",
-        "2 800 × 1 220 mm / 60 / 60 / 20 m/min"
+        {
+          "fr": "Dimensions table / Vitesses X/Y/Z",
+          "ar": "أبعاد الطاولة / سرعات المحاور",
+          "en": "Table size / X-Y-Z speeds"
+        },
+        {
+          "fr": "2 800 × 1 220 mm / 60 / 60 / 20 m/min",
+          "ar": "2 800 × 1 220 mm / 60 / 60 / 20 m/min",
+          "en": "2 800 × 1 220 mm / 60 / 60 / 20 m/min"
+        }
       ],
       [
-        "Broche principale / ATC",
-        "9 kW (opt. 12 kW) ISO30 / 12 positions linéaire"
+        {
+          "fr": "Broche principale / ATC",
+          "ar": "المغزل الرئيسي / مخزن الأدوات ATC",
+          "en": "Main spindle / ATC"
+        },
+        {
+          "fr": "9 kW (opt. 12 kW) ISO30 / 12 positions linéaire",
+          "ar": "9 كيلوواط (خيار 12) ISO30 / 12 موضعاً خطياً",
+          "en": "9 kW (opt. 12 kW) ISO30 / 12-pos linear ATC"
+        }
       ],
       [
-        "Puissance totale / Poids net",
-        "28 kW (380 V / 50 Hz) / 4 300 kg"
+        {
+          "fr": "Puissance totale / Poids net",
+          "ar": "القدرة الإجمالية / الوزن الصافي",
+          "en": "Total power / Net weight"
+        },
+        {
+          "fr": "28 kW (380 V / 50 Hz) / 4 300 kg",
+          "ar": "28 kW (380 V / 50 Hz) / 4 300 kg",
+          "en": "28 kW (380 V / 50 Hz) / 4 300 kg"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "11 430 × 2 180 × 2 500 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "11 430 × 2 180 × 2 500 mm",
+          "ar": "11 430 × 2 180 × 2 500 mm",
+          "en": "11 430 × 2 180 × 2 500 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot1_fiches_techniques_decoupe_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nc549lp.pdf",
     "images": [
       {
         "src": "assets/images/machines/nc549lp_main.jpg",
@@ -4979,7 +7173,11 @@ const MACHINES = [
           "ar": "التحميل",
           "en": "Loading"
         },
-        "v": "Ventouses intégrales (0 rayure)"
+        "v": {
+          "fr": "Ventouses intégrales (0 rayure)",
+          "ar": "شفط كامل للوح (بدون خدش)",
+          "en": "Full-sheet vacuum (scratch-free)"
+        }
       },
       {
         "k": {
@@ -4987,7 +7185,11 @@ const MACHINES = [
           "ar": "الطاولة",
           "en": "Table"
         },
-        "v": "2 800 × 1 220 mm"
+        "v": {
+          "fr": "2 800 × 1 220 mm",
+          "ar": "2 800 × 1 220 mm",
+          "en": "2 800 × 1 220 mm"
+        }
       },
       {
         "k": {
@@ -4995,32 +7197,76 @@ const MACHINES = [
           "ar": "الوزن / القدرة",
           "en": "Weight / Power"
         },
-        "v": "4 300 kg / 28 kW"
+        "v": {
+          "fr": "4 300 kg / 28 kW",
+          "ar": "4 300 kg / 28 kW",
+          "en": "4 300 kg / 28 kW"
+        }
       }
     ],
     "specs": [
       [
-        "Dimensions table / Vitesses X/Y/Z",
-        "2 800 × 1 220 mm / 60 / 60 / 20 m/min"
+        {
+          "fr": "Dimensions table / Vitesses X/Y/Z",
+          "ar": "أبعاد الطاولة / سرعات المحاور",
+          "en": "Table size / X-Y-Z speeds"
+        },
+        {
+          "fr": "2 800 × 1 220 mm / 60 / 60 / 20 m/min",
+          "ar": "2 800 × 1 220 mm / 60 / 60 / 20 m/min",
+          "en": "2 800 × 1 220 mm / 60 / 60 / 20 m/min"
+        }
       ],
       [
-        "Chargement",
-        "Préhension intégrale par ventouses (sans frottement)"
+        {
+          "fr": "Chargement",
+          "ar": "نظام التحميل",
+          "en": "Loading system"
+        },
+        {
+          "fr": "Préhension intégrale par ventouses (sans frottement)",
+          "ar": "رفع كامل للوح بالشفط الهوائي (بدون احتكاك)",
+          "en": "Full-sheet vacuum gripper loading (frictionless)"
+        }
       ],
       [
-        "Broche principale / ATC",
-        "9 kW (opt. 12 kW) ISO30 / 12 positions"
+        {
+          "fr": "Broche principale / ATC",
+          "ar": "المغزل الرئيسي / مخزن الأدوات ATC",
+          "en": "Main spindle / ATC"
+        },
+        {
+          "fr": "9 kW (opt. 12 kW) ISO30 / 12 positions",
+          "ar": "9 كيلوواط (خيار 12) ISO30 / 12 موضعاً",
+          "en": "9 kW (opt. 12 kW) ISO30 / 12 positions"
+        }
       ],
       [
-        "Puissance totale / Poids net",
-        "28 kW (380 V / 50 Hz) / 4 300 kg"
+        {
+          "fr": "Puissance totale / Poids net",
+          "ar": "القدرة الإجمالية / الوزن الصافي",
+          "en": "Total power / Net weight"
+        },
+        {
+          "fr": "28 kW (380 V / 50 Hz) / 4 300 kg",
+          "ar": "28 kW (380 V / 50 Hz) / 4 300 kg",
+          "en": "28 kW (380 V / 50 Hz) / 4 300 kg"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "11 430 × 2 180 × 2 500 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "11 430 × 2 180 × 2 500 mm",
+          "ar": "11 430 × 2 180 × 2 500 mm",
+          "en": "11 430 × 2 180 × 2 500 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot1_fiches_techniques_decoupe_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nc549mlp.pdf",
     "images": [
       {
         "src": "assets/images/machines/nc549mlp_main.jpg",
@@ -5098,7 +7344,11 @@ const MACHINES = [
           "ar": "الطاولة / المناطق",
           "en": "Table / Zones"
         },
-        "v": "3 100×2 150 mm (10 zones)"
+        "v": {
+          "fr": "3 100×2 150 mm (10 zones)",
+          "ar": "3100 × 2150 مم (10 مناطق)",
+          "en": "3,100 × 2,150 mm (10 zones)"
+        }
       },
       {
         "k": {
@@ -5106,7 +7356,11 @@ const MACHINES = [
           "ar": "الرمز السابق",
           "en": "Prev. code"
         },
-        "v": "NCG3021LE"
+        "v": {
+          "fr": "NCG3021LE",
+          "ar": "NCG3021LE",
+          "en": "NCG3021LE"
+        }
       },
       {
         "k": {
@@ -5114,36 +7368,88 @@ const MACHINES = [
           "ar": "الوزن / القدرة",
           "en": "Weight / Power"
         },
-        "v": "6 000 kg / 37 kW"
+        "v": {
+          "fr": "6 000 kg / 37 kW",
+          "ar": "6 000 kg / 37 kW",
+          "en": "6 000 kg / 37 kW"
+        }
       }
     ],
     "specs": [
       [
-        "Référence / Ancien code",
-        "NC5710LP (ex NCG3021LE)"
+        {
+          "fr": "Référence / Ancien code",
+          "ar": "المرجع / الرمز السابق",
+          "en": "Model / Previous code"
+        },
+        {
+          "fr": "NC5710LP (ex NCG3021LE)",
+          "ar": "NC5710LP (سابقاً NCG3021LE)",
+          "en": "NC5710LP (formerly NCG3021LE)"
+        }
       ],
       [
-        "Table de travail / Zones vide",
-        "3 100 × 2 150 mm / 10 zones indépendantes"
+        {
+          "fr": "Table de travail / Zones vide",
+          "ar": "طاولة العمل / مناطق التفريغ",
+          "en": "Work table / Vacuum zones"
+        },
+        {
+          "fr": "3 100 × 2 150 mm / 10 zones indépendantes",
+          "ar": "3100 × 2150 مم / 10 مناطق تفريغ مستقلة",
+          "en": "3,100 × 2,150 mm / 10 independent zones"
+        }
       ],
       [
-        "Vitesses X/Y/Z / Broche",
-        "60 / 60 / 20 m/min / 9 kW (opt. 12 kW)"
+        {
+          "fr": "Vitesses X/Y/Z / Broche",
+          "ar": "سرعات المحاور / المغزل",
+          "en": "X/Y/Z speeds / Spindle"
+        },
+        {
+          "fr": "60 / 60 / 20 m/min / 9 kW (opt. 12 kW)",
+          "ar": "60 / 60 / 20 م/دقيقة / 9 كيلوواط (خيار 12)",
+          "en": "60 / 60 / 20 m/min / 9 kW (opt. 12 kW)"
+        }
       ],
       [
-        "ATC / Perçage vertical",
-        "12 positions / Bloc 10V (4 000 tr/min)"
+        {
+          "fr": "ATC / Perçage vertical",
+          "ar": "مخزن الأدوات / التثقيب العمودي",
+          "en": "ATC / Vertical drilling"
+        },
+        {
+          "fr": "12 positions / Bloc 10V (4 000 tr/min)",
+          "ar": "12 موضعاً / وحدة 10 ريش (4000 دورة/دقيقة)",
+          "en": "12 positions / 10V block (4,000 rpm)"
+        }
       ],
       [
-        "Puissance totale / Poids net",
-        "37 kW (380 V / 50 Hz) / 6 000 kg"
+        {
+          "fr": "Puissance totale / Poids net",
+          "ar": "القدرة الإجمالية / الوزن الصافي",
+          "en": "Total power / Net weight"
+        },
+        {
+          "fr": "37 kW (380 V / 50 Hz) / 6 000 kg",
+          "ar": "37 kW (380 V / 50 Hz) / 6 000 kg",
+          "en": "37 kW (380 V / 50 Hz) / 6 000 kg"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "12 500 × 3 135 × 2 500 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "12 500 × 3 135 × 2 500 mm",
+          "ar": "12 500 × 3 135 × 2 500 mm",
+          "en": "12 500 × 3 135 × 2 500 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot1_fiches_techniques_decoupe_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nc5710lp.pdf",
     "images": [
       {
         "src": "assets/images/machines/nc5710lp_main.jpg",
@@ -5221,7 +7527,11 @@ const MACHINES = [
           "ar": "نقل الحركة",
           "en": "Drive"
         },
-        "v": "Vis à billes 3 axes X/Y/Z"
+        "v": {
+          "fr": "Vis à billes 3 axes X/Y/Z",
+          "ar": "براغي كروية على 3 محاور X/Y/Z",
+          "en": "3-axis X/Y/Z ball screws"
+        }
       },
       {
         "k": {
@@ -5229,7 +7539,11 @@ const MACHINES = [
           "ar": "الطاولة",
           "en": "Table"
         },
-        "v": "2 800 × 1 220 mm"
+        "v": {
+          "fr": "2 800 × 1 220 mm",
+          "ar": "2 800 × 1 220 mm",
+          "en": "2 800 × 1 220 mm"
+        }
       },
       {
         "k": {
@@ -5237,32 +7551,76 @@ const MACHINES = [
           "ar": "الوزن / القدرة",
           "en": "Weight / Power"
         },
-        "v": "4 500 kg / 28 kW"
+        "v": {
+          "fr": "4 500 kg / 28 kW",
+          "ar": "4 500 kg / 28 kW",
+          "en": "4 500 kg / 28 kW"
+        }
       }
     ],
     "specs": [
       [
-        "Dimensions table / Transmission",
-        "2 800 × 1 220 mm / Vis à billes 3 axes"
+        {
+          "fr": "Dimensions table / Transmission",
+          "ar": "أبعاد الطاولة / نظام نقل الحركة",
+          "en": "Table size / Drive system"
+        },
+        {
+          "fr": "2 800 × 1 220 mm / Vis à billes 3 axes",
+          "ar": "2800 × 1220 مم / براغي كروية على 3 محاور",
+          "en": "2,800 × 1,220 mm / 3-axis ball screws"
+        }
       ],
       [
-        "Vitesses X/Y/Z / Broche",
-        "30 / 30 / 20 m/min / 9 kW (opt. 12 kW)"
+        {
+          "fr": "Vitesses X/Y/Z / Broche",
+          "ar": "سرعات المحاور / المغزل",
+          "en": "X/Y/Z speeds / Spindle"
+        },
+        {
+          "fr": "30 / 30 / 20 m/min / 9 kW (opt. 12 kW)",
+          "ar": "30 / 30 / 20 م/دقيقة / 9 كيلوواط (خيار 12)",
+          "en": "30 / 30 / 20 m/min / 9 kW (opt. 12 kW)"
+        }
       ],
       [
-        "Magasin d'outils (ATC)",
-        "Linéaire 12 positions"
+        {
+          "fr": "Magasin d'outils (ATC)",
+          "ar": "مخزن الأدوات الآلي (ATC)",
+          "en": "Automatic tool changer (ATC)"
+        },
+        {
+          "fr": "Linéaire 12 positions",
+          "ar": "خطي 12 موضعاً",
+          "en": "12-position linear"
+        }
       ],
       [
-        "Puissance totale / Poids net",
-        "28 kW (380 V / 50 Hz) / 4 500 kg"
+        {
+          "fr": "Puissance totale / Poids net",
+          "ar": "القدرة الإجمالية / الوزن الصافي",
+          "en": "Total power / Net weight"
+        },
+        {
+          "fr": "28 kW (380 V / 50 Hz) / 4 500 kg",
+          "ar": "28 kW (380 V / 50 Hz) / 4 500 kg",
+          "en": "28 kW (380 V / 50 Hz) / 4 500 kg"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "11 540 × 2 260 × 2 500 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "11 540 × 2 260 × 2 500 mm",
+          "ar": "11 540 × 2 260 × 2 500 mm",
+          "en": "11 540 × 2 260 × 2 500 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot1_fiches_techniques_decoupe_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nc549slp.pdf",
     "images": [
       {
         "src": "assets/images/machines/nc549slp_main.jpg",
@@ -5340,7 +7698,11 @@ const MACHINES = [
           "ar": "الطاولة",
           "en": "Table"
         },
-        "v": "2 800 × 1 220 mm"
+        "v": {
+          "fr": "2 800 × 1 220 mm",
+          "ar": "2 800 × 1 220 mm",
+          "en": "2 800 × 1 220 mm"
+        }
       },
       {
         "k": {
@@ -5348,7 +7710,11 @@ const MACHINES = [
           "ar": "المغزل / ATC",
           "en": "Spindle / ATC"
         },
-        "v": "9 (opt. 12) kW · ATC 12"
+        "v": {
+          "fr": "9 (opt. 12) kW · ATC 12",
+          "ar": "9 (خيار 12) كيلوواط · ATC 12",
+          "en": "9 (opt. 12) kW · 12-slot ATC"
+        }
       },
       {
         "k": {
@@ -5356,28 +7722,64 @@ const MACHINES = [
           "ar": "الوزن / القدرة",
           "en": "Weight / Power"
         },
-        "v": "2 500 kg / 23 kW"
+        "v": {
+          "fr": "2 500 kg / 23 kW",
+          "ar": "2 500 kg / 23 kW",
+          "en": "2 500 kg / 23 kW"
+        }
       }
     ],
     "specs": [
       [
-        "Dimensions table / Vitesses X/Y/Z",
-        "2 800 × 1 220 mm / 60 / 60 / 20 m/min"
+        {
+          "fr": "Dimensions table / Vitesses X/Y/Z",
+          "ar": "أبعاد الطاولة / سرعات المحاور",
+          "en": "Table size / X-Y-Z speeds"
+        },
+        {
+          "fr": "2 800 × 1 220 mm / 60 / 60 / 20 m/min",
+          "ar": "2 800 × 1 220 mm / 60 / 60 / 20 m/min",
+          "en": "2 800 × 1 220 mm / 60 / 60 / 20 m/min"
+        }
       ],
       [
-        "Broche principale / ATC",
-        "9 kW (opt. 12 kW) ISO30 / 12 positions"
+        {
+          "fr": "Broche principale / ATC",
+          "ar": "المغزل الرئيسي / مخزن الأدوات ATC",
+          "en": "Main spindle / ATC"
+        },
+        {
+          "fr": "9 kW (opt. 12 kW) ISO30 / 12 positions",
+          "ar": "9 كيلوواط (خيار 12) ISO30 / 12 موضعاً",
+          "en": "9 kW (opt. 12 kW) ISO30 / 12 positions"
+        }
       ],
       [
-        "Puissance totale / Poids net",
-        "23 kW (380 V / 50 Hz) / 2 500 kg"
+        {
+          "fr": "Puissance totale / Poids net",
+          "ar": "القدرة الإجمالية / الوزن الصافي",
+          "en": "Total power / Net weight"
+        },
+        {
+          "fr": "23 kW (380 V / 50 Hz) / 2 500 kg",
+          "ar": "23 kW (380 V / 50 Hz) / 2 500 kg",
+          "en": "23 kW (380 V / 50 Hz) / 2 500 kg"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "4 140 × 2 180 × 2 500 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "4 140 × 2 180 × 2 500 mm",
+          "ar": "4 140 × 2 180 × 2 500 mm",
+          "en": "4 140 × 2 180 × 2 500 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot1_fiches_techniques_decoupe_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nc549.pdf",
     "images": [
       {
         "src": "assets/images/machines/nc549lp_main.jpg",
@@ -5455,7 +7857,11 @@ const MACHINES = [
           "ar": "المغازل",
           "en": "Spindles"
         },
-        "v": "2 × 9 kW (opt. 2 × 12 kW)"
+        "v": {
+          "fr": "2 × 9 kW (opt. 2 × 12 kW)",
+          "ar": "2 × 9 كيلوواط (خيار 2 × 12)",
+          "en": "2 × 9 kW (opt. 2 × 12 kW)"
+        }
       },
       {
         "k": {
@@ -5463,7 +7869,11 @@ const MACHINES = [
           "ar": "الطاولة",
           "en": "Table"
         },
-        "v": "2 800 × 1 220 mm"
+        "v": {
+          "fr": "2 800 × 1 220 mm",
+          "ar": "2 800 × 1 220 mm",
+          "en": "2 800 × 1 220 mm"
+        }
       },
       {
         "k": {
@@ -5471,28 +7881,64 @@ const MACHINES = [
           "ar": "الوزن / القدرة",
           "en": "Weight / Power"
         },
-        "v": "2 400 kg / 35 kW"
+        "v": {
+          "fr": "2 400 kg / 35 kW",
+          "ar": "2 400 kg / 35 kW",
+          "en": "2 400 kg / 35 kW"
+        }
       }
     ],
     "specs": [
       [
-        "Dimensions table / Vitesses X/Y/Z",
-        "2 800 × 1 220 mm / 60 / 60 / 20 m/min"
+        {
+          "fr": "Dimensions table / Vitesses X/Y/Z",
+          "ar": "أبعاد الطاولة / سرعات المحاور",
+          "en": "Table size / X-Y-Z speeds"
+        },
+        {
+          "fr": "2 800 × 1 220 mm / 60 / 60 / 20 m/min",
+          "ar": "2 800 × 1 220 mm / 60 / 60 / 20 m/min",
+          "en": "2 800 × 1 220 mm / 60 / 60 / 20 m/min"
+        }
       ],
       [
-        "Broches principales / ATC",
-        "9 kW × 2 (opt. 12 kW × 2) / 12 positions"
+        {
+          "fr": "Broches principales / ATC",
+          "ar": "المغازل الرئيسية / مخزن الأدوات ATC",
+          "en": "Main spindles / ATC"
+        },
+        {
+          "fr": "9 kW × 2 (opt. 12 kW × 2) / 12 positions",
+          "ar": "9×2 كيلوواط (خيار 12×2) / 12 موضعاً",
+          "en": "9 kW × 2 (opt. 12 kW × 2) / 12 positions"
+        }
       ],
       [
-        "Puissance totale / Poids net",
-        "35 kW (380 V / 50 Hz) / 2 400 kg"
+        {
+          "fr": "Puissance totale / Poids net",
+          "ar": "القدرة الإجمالية / الوزن الصافي",
+          "en": "Total power / Net weight"
+        },
+        {
+          "fr": "35 kW (380 V / 50 Hz) / 2 400 kg",
+          "ar": "35 kW (380 V / 50 Hz) / 2 400 kg",
+          "en": "35 kW (380 V / 50 Hz) / 2 400 kg"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "4 240 × 2 200 × 2 500 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "4 240 × 2 200 × 2 500 mm",
+          "ar": "4 240 × 2 200 × 2 500 mm",
+          "en": "4 240 × 2 200 × 2 500 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot1_fiches_techniques_decoupe_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nc549d.pdf",
     "images": [
       {
         "src": "assets/images/machines/nc549d_main.jpg",
@@ -5570,7 +8016,11 @@ const MACHINES = [
           "ar": "الطاولة",
           "en": "Table"
         },
-        "v": "3 100 × 2 150 mm"
+        "v": {
+          "fr": "3 100 × 2 150 mm",
+          "ar": "3 100 × 2 150 mm",
+          "en": "3 100 × 2 150 mm"
+        }
       },
       {
         "k": {
@@ -5578,7 +8028,11 @@ const MACHINES = [
           "ar": "التثقيب / الملصق",
           "en": "Drill / Label"
         },
-        "v": "Bloc 10V + module axe Y"
+        "v": {
+          "fr": "Bloc 10V + module axe Y",
+          "ar": "وحدة 10 ريش + ملصقات المحور Y",
+          "en": "10V drill block + Y-axis labeler"
+        }
       },
       {
         "k": {
@@ -5586,32 +8040,76 @@ const MACHINES = [
           "ar": "الوزن / القدرة",
           "en": "Weight / Power"
         },
-        "v": "3 500 kg / 32 kW"
+        "v": {
+          "fr": "3 500 kg / 32 kW",
+          "ar": "3 500 kg / 32 kW",
+          "en": "3 500 kg / 32 kW"
+        }
       }
     ],
     "specs": [
       [
-        "Dimensions table / Vitesses X/Y/Z",
-        "3 100 × 2 150 mm / 60 / 60 / 20 m/min"
+        {
+          "fr": "Dimensions table / Vitesses X/Y/Z",
+          "ar": "أبعاد الطاولة / سرعات المحاور",
+          "en": "Table size / X-Y-Z speeds"
+        },
+        {
+          "fr": "3 100 × 2 150 mm / 60 / 60 / 20 m/min",
+          "ar": "3 100 × 2 150 mm / 60 / 60 / 20 m/min",
+          "en": "3 100 × 2 150 mm / 60 / 60 / 20 m/min"
+        }
       ],
       [
-        "Broche principale / ATC",
-        "9 kW (opt. 12 kW) / 12 positions"
+        {
+          "fr": "Broche principale / ATC",
+          "ar": "المغزل الرئيسي / مخزن الأدوات ATC",
+          "en": "Main spindle / ATC"
+        },
+        {
+          "fr": "9 kW (opt. 12 kW) / 12 positions",
+          "ar": "9 كيلوواط (خيار 12) / 12 موضعاً",
+          "en": "9 kW (opt. 12 kW) / 12 positions"
+        }
       ],
       [
-        "Perçage vertical / Étiquetage",
-        "10 mèches (4 000 tr/min) / Module fixe axe Y"
+        {
+          "fr": "Perçage vertical / Étiquetage",
+          "ar": "التثقيب العمودي / لصق الملصقات",
+          "en": "Vertical drilling / Labeling"
+        },
+        {
+          "fr": "10 mèches (4 000 tr/min) / Module fixe axe Y",
+          "ar": "10 ريش (4000 دورة/دقيقة) / ملصقات ثابتة على المحور Y",
+          "en": "10 bits (4,000 rpm) / Fixed Y-axis labeler"
+        }
       ],
       [
-        "Puissance totale / Poids net",
-        "32 kW (380 V / 50 Hz) / 3 500 kg"
+        {
+          "fr": "Puissance totale / Poids net",
+          "ar": "القدرة الإجمالية / الوزن الصافي",
+          "en": "Total power / Net weight"
+        },
+        {
+          "fr": "32 kW (380 V / 50 Hz) / 3 500 kg",
+          "ar": "32 kW (380 V / 50 Hz) / 3 500 kg",
+          "en": "32 kW (380 V / 50 Hz) / 3 500 kg"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "4 350 × 3 300 × 2 500 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "4 350 × 3 300 × 2 500 mm",
+          "ar": "4 350 × 3 300 × 2 500 mm",
+          "en": "4 350 × 3 300 × 2 500 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot1_fiches_techniques_decoupe_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nc5710p.pdf",
     "images": [
       {
         "src": "assets/images/machines/nc5710p_main.jpg",
@@ -5689,7 +8187,11 @@ const MACHINES = [
           "ar": "أقصى تشغيل",
           "en": "Max size"
         },
-        "v": "3 100 × 900 mm"
+        "v": {
+          "fr": "3 100 × 900 mm",
+          "ar": "3 100 × 900 mm",
+          "en": "3 100 × 900 mm"
+        }
       },
       {
         "k": {
@@ -5697,7 +8199,11 @@ const MACHINES = [
           "ar": "المغزل / التفريغ",
           "en": "Spindle / Vac"
         },
-        "v": "9 kW ATC 12 · 6 zones"
+        "v": {
+          "fr": "9 kW ATC 12 · 6 zones",
+          "ar": "9 كيلوواط ATC 12 · 6 مناطق",
+          "en": "9 kW 12-slot ATC · 6 zones"
+        }
       },
       {
         "k": {
@@ -5705,32 +8211,76 @@ const MACHINES = [
           "ar": "الوزن / القدرة",
           "en": "Weight / Power"
         },
-        "v": "2 200 kg / 21 kW"
+        "v": {
+          "fr": "2 200 kg / 21 kW",
+          "ar": "2 200 kg / 21 kW",
+          "en": "2 200 kg / 21 kW"
+        }
       }
     ],
     "specs": [
       [
-        "Capacité d'usinage / Vitesses",
-        "3 100 × 900 mm / 50 / 50 / 20 m/min"
+        {
+          "fr": "Capacité d'usinage / Vitesses",
+          "ar": "قدرة التشغيل / السرعات",
+          "en": "Machining capacity / Speeds"
+        },
+        {
+          "fr": "3 100 × 900 mm / 50 / 50 / 20 m/min",
+          "ar": "3 100 × 900 mm / 50 / 50 / 20 m/min",
+          "en": "3 100 × 900 mm / 50 / 50 / 20 m/min"
+        }
       ],
       [
-        "Broche principale / ATC",
-        "9 kW / 12 positions"
+        {
+          "fr": "Broche principale / ATC",
+          "ar": "المغزل الرئيسي / مخزن الأدوات ATC",
+          "en": "Main spindle / ATC"
+        },
+        {
+          "fr": "9 kW / 12 positions",
+          "ar": "9 كيلوواط / 12 موضعاً",
+          "en": "9 kW / 12 positions"
+        }
       ],
       [
-        "Table à vide",
-        "6 zones indépendantes (pompe 5,5 kW)"
+        {
+          "fr": "Table à vide",
+          "ar": "طاولة التفريغ",
+          "en": "Vacuum table"
+        },
+        {
+          "fr": "6 zones indépendantes (pompe 5,5 kW)",
+          "ar": "6 مناطق تفريغ مستقلة (مضخة 5.5 كيلوواط)",
+          "en": "6 independent zones (5.5 kW pump)"
+        }
       ],
       [
-        "Puissance totale / Poids net",
-        "21 kW (380 V / 50 Hz) / 2 200 kg"
+        {
+          "fr": "Puissance totale / Poids net",
+          "ar": "القدرة الإجمالية / الوزن الصافي",
+          "en": "Total power / Net weight"
+        },
+        {
+          "fr": "21 kW (380 V / 50 Hz) / 2 200 kg",
+          "ar": "21 kW (380 V / 50 Hz) / 2 200 kg",
+          "en": "21 kW (380 V / 50 Hz) / 2 200 kg"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "4 400 × 2 250 × 3 350 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "4 400 × 2 250 × 3 350 mm",
+          "ar": "4 400 × 2 250 × 3 350 mm",
+          "en": "4 400 × 2 250 × 3 350 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot1_fiches_techniques_decoupe_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_ncp3109.pdf",
     "images": [
       {
         "src": "assets/images/machines/ncp3109_main.jpg",
@@ -5808,7 +8358,11 @@ const MACHINES = [
           "ar": "أقصى تشغيل",
           "en": "Max size"
         },
-        "v": "3 200 × 1 220 mm"
+        "v": {
+          "fr": "3 200 × 1 220 mm",
+          "ar": "3 200 × 1 220 mm",
+          "en": "3 200 × 1 220 mm"
+        }
       },
       {
         "k": {
@@ -5816,7 +8370,11 @@ const MACHINES = [
           "ar": "التفريغ",
           "en": "Vacuum"
         },
-        "v": "12 zones indép. (7,5 kW)"
+        "v": {
+          "fr": "12 zones indép. (7,5 kW)",
+          "ar": "12 منطقة تفريغ مستقلة (7.5 كيلوواط)",
+          "en": "12 indep. zones (7.5 kW)"
+        }
       },
       {
         "k": {
@@ -5824,28 +8382,64 @@ const MACHINES = [
           "ar": "الوزن / القدرة",
           "en": "Weight / Power"
         },
-        "v": "2 800 kg / 24 kW"
+        "v": {
+          "fr": "2 800 kg / 24 kW",
+          "ar": "2 800 kg / 24 kW",
+          "en": "2 800 kg / 24 kW"
+        }
       }
     ],
     "specs": [
       [
-        "Capacité d'usinage / Vitesses",
-        "3 200 × 1 220 mm / 50 / 50 / 20 m/min"
+        {
+          "fr": "Capacité d'usinage / Vitesses",
+          "ar": "قدرة التشغيل / السرعات",
+          "en": "Machining capacity / Speeds"
+        },
+        {
+          "fr": "3 200 × 1 220 mm / 50 / 50 / 20 m/min",
+          "ar": "3 200 × 1 220 mm / 50 / 50 / 20 m/min",
+          "en": "3 200 × 1 220 mm / 50 / 50 / 20 m/min"
+        }
       ],
       [
-        "Table à vide",
-        "12 zones indépendantes (pompe 7,5 kW)"
+        {
+          "fr": "Table à vide",
+          "ar": "طاولة التفريغ",
+          "en": "Vacuum table"
+        },
+        {
+          "fr": "12 zones indépendantes (pompe 7,5 kW)",
+          "ar": "12 منطقة تفريغ مستقلة (مضخة 7.5 كيلوواط)",
+          "en": "12 independent zones (7.5 kW pump)"
+        }
       ],
       [
-        "Puissance totale / Poids net",
-        "24 kW (380 V / 50 Hz) / 2 800 kg"
+        {
+          "fr": "Puissance totale / Poids net",
+          "ar": "القدرة الإجمالية / الوزن الصافي",
+          "en": "Total power / Net weight"
+        },
+        {
+          "fr": "24 kW (380 V / 50 Hz) / 2 800 kg",
+          "ar": "24 kW (380 V / 50 Hz) / 2 800 kg",
+          "en": "24 kW (380 V / 50 Hz) / 2 800 kg"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "4 400 × 2 500 × 3 550 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "4 400 × 2 500 × 3 550 mm",
+          "ar": "4 400 × 2 500 × 3 550 mm",
+          "en": "4 400 × 2 500 × 3 550 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot1_fiches_techniques_decoupe_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_ncg3212.pdf",
     "images": [
       {
         "src": "assets/images/machines/ncg3212_main.jpg",
@@ -5923,7 +8517,11 @@ const MACHINES = [
           "ar": "المقاس",
           "en": "Range"
         },
-        "v": "3 100 × 800 mm (min. 30 mm)"
+        "v": {
+          "fr": "3 100 × 800 mm (min. 30 mm)",
+          "ar": "3100 × 800 مم (أدنى عرض 30 مم)",
+          "en": "3,100 × 800 mm (min. 30 mm)"
+        }
       },
       {
         "k": {
@@ -5931,7 +8529,11 @@ const MACHINES = [
           "ar": "ATC / ميزات",
           "en": "ATC / Spec"
         },
-        "v": "8 outils + 45° Lamello"
+        "v": {
+          "fr": "8 outils + 45° Lamello",
+          "ar": "8 أدوات + Lamello 45°",
+          "en": "8 tools + 45° Lamello"
+        }
       },
       {
         "k": {
@@ -5939,36 +8541,88 @@ const MACHINES = [
           "ar": "الوزن / القدرة",
           "en": "Weight / Power"
         },
-        "v": "2 700 kg / 34 kW"
+        "v": {
+          "fr": "2 700 kg / 34 kW",
+          "ar": "2 700 kg / 34 kW",
+          "en": "2 700 kg / 34 kW"
+        }
       }
     ],
     "specs": [
       [
-        "Capacité d'usinage (max / min)",
-        "3 100 × 800 mm / largeur mini. 30 mm"
+        {
+          "fr": "Capacité d'usinage (max / min)",
+          "ar": "قدرة التشغيل (أقصى / أدنى)",
+          "en": "Machining capacity (max / min)"
+        },
+        {
+          "fr": "3 100 × 800 mm / largeur mini. 30 mm",
+          "ar": "3100 × 800 مم / أدنى عرض 30 مم",
+          "en": "3,100 × 800 mm / min. width 30 mm"
+        }
       ],
       [
-        "Vitesses axes (X / Y / Z)",
-        "80 / 20 / 20 m/min"
+        {
+          "fr": "Vitesses axes (X / Y / Z)",
+          "ar": "سرعات المحاور (X / Y / Z)",
+          "en": "Axis speeds (X / Y / Z)"
+        },
+        {
+          "fr": "80 / 20 / 20 m/min",
+          "ar": "80 / 20 / 20 m/min",
+          "en": "80 / 20 / 20 m/min"
+        }
       ],
       [
-        "Broches",
-        "9 kW ATC + 6 & 3,5 kW horiz. + 2,2 kW × 2 (45°) + perçage"
+        {
+          "fr": "Broches",
+          "ar": "المغازل",
+          "en": "Spindles"
+        },
+        {
+          "fr": "9 kW ATC + 6 & 3,5 kW horiz. + 2,2 kW × 2 (45°) + perçage",
+          "ar": "9 كيلوواط ATC + أفقية 6 و 3.5 + 2.2×2 (45°) + تثقيب",
+          "en": "9 kW ATC + 6 & 3.5 kW horiz. + 2.2 kW × 2 (45°) + drilling"
+        }
       ],
       [
-        "Magasin d'outils",
-        "Carrousel suiveur 8 positions"
+        {
+          "fr": "Magasin d'outils",
+          "ar": "مخزن الأدوات",
+          "en": "Tool magazine"
+        },
+        {
+          "fr": "Carrousel suiveur 8 positions",
+          "ar": "مخزن دوّار مرافق 8 مواضع",
+          "en": "8-position following carousel"
+        }
       ],
       [
-        "Puissance totale / Poids net",
-        "34 kW (380 V / 50 Hz) / 2 700 kg"
+        {
+          "fr": "Puissance totale / Poids net",
+          "ar": "القدرة الإجمالية / الوزن الصافي",
+          "en": "Total power / Net weight"
+        },
+        {
+          "fr": "34 kW (380 V / 50 Hz) / 2 700 kg",
+          "ar": "34 kW (380 V / 50 Hz) / 2 700 kg",
+          "en": "34 kW (380 V / 50 Hz) / 2 700 kg"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "5 420 × 2 720 × 2 340 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "5 420 × 2 720 × 2 340 mm",
+          "ar": "5 420 × 2 720 × 2 340 mm",
+          "en": "5 420 × 2 720 × 2 340 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot1_fiches_techniques_decoupe_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_ncb2808m.pdf",
     "images": [
       {
         "src": "assets/images/machines/ncb2808m_main.jpg",
@@ -6046,7 +8700,11 @@ const MACHINES = [
           "ar": "أقصى تشغيل",
           "en": "Max size"
         },
-        "v": "6 000 × 1 850 mm"
+        "v": {
+          "fr": "6 000 × 1 850 mm",
+          "ar": "6 000 × 1 850 mm",
+          "en": "6 000 × 1 850 mm"
+        }
       },
       {
         "k": {
@@ -6054,7 +8712,11 @@ const MACHINES = [
           "ar": "الرأس / ATC",
           "en": "Head / ATC"
         },
-        "v": "5 Axes Hiteco 12 kW · 20 outils"
+        "v": {
+          "fr": "5 Axes Hiteco 12 kW · 20 outils",
+          "ar": "5 محاور Hiteco 12 كيلوواط · 20 أداة",
+          "en": "5-Axis Hiteco 12 kW · 20 tools"
+        }
       },
       {
         "k": {
@@ -6062,36 +8724,88 @@ const MACHINES = [
           "ar": "القدرة",
           "en": "Power"
         },
-        "v": "40,8 kW (pompe 7,5 kW)"
+        "v": {
+          "fr": "40,8 kW (pompe 7,5 kW)",
+          "ar": "40.8 كيلوواط (مضخة 7.5 كيلوواط)",
+          "en": "40.8 kW (7.5 kW pump)"
+        }
       }
     ],
     "specs": [
       [
-        "Capacité d'usinage max.",
-        "6 000 × 1 850 mm (NCG4316-5A : 4 300 × 1 650 mm)"
+        {
+          "fr": "Capacité d'usinage max.",
+          "ar": "أقصى قدرة تشغيل",
+          "en": "Max machining capacity"
+        },
+        {
+          "fr": "6 000 × 1 850 mm (NCG4316-5A : 4 300 × 1 650 mm)",
+          "ar": "6 000 × 1 850 mm (NCG4316-5A : 4 300 × 1 650 mm)",
+          "en": "6 000 × 1 850 mm (NCG4316-5A : 4 300 × 1 650 mm)"
+        }
       ],
       [
-        "Vitesses axes (X / Y / Z)",
-        "60 / 60 / 15 m/min"
+        {
+          "fr": "Vitesses axes (X / Y / Z)",
+          "ar": "سرعات المحاور (X / Y / Z)",
+          "en": "Axis speeds (X / Y / Z)"
+        },
+        {
+          "fr": "60 / 60 / 15 m/min",
+          "ar": "60 / 60 / 15 m/min",
+          "en": "60 / 60 / 15 m/min"
+        }
       ],
       [
-        "Tête 5 axes / Magasin",
-        "Hiteco 12 kW 5 axes / 20 positions"
+        {
+          "fr": "Tête 5 axes / Magasin",
+          "ar": "رأس 5 محاور / مخزن الأدوات",
+          "en": "5-Axis head / Magazine"
+        },
+        {
+          "fr": "Hiteco 12 kW 5 axes / 20 positions",
+          "ar": "Hiteco 12 كيلوواط 5 محاور / 20 موضعاً",
+          "en": "Hiteco 12 kW 5-axis / 20 positions"
+        }
       ],
       [
-        "Bloc de perçage",
-        "14 vert. + horiz. X (2×4) & Y (2×4)"
+        {
+          "fr": "Bloc de perçage",
+          "ar": "وحدة التثقيب",
+          "en": "Drilling block"
+        },
+        {
+          "fr": "14 vert. + horiz. X (2×4) & Y (2×4)",
+          "ar": "14 عمودية + أفقية X (2×4) و Y (2×4)",
+          "en": "14 vert. + horiz. X (2×4) & Y (2×4)"
+        }
       ],
       [
-        "Table / Pompe à vide",
-        "Consoles & ventouses servo / 7,5 kW"
+        {
+          "fr": "Table / Pompe à vide",
+          "ar": "الطاولة / مضخة التفريغ",
+          "en": "Table / Vacuum pump"
+        },
+        {
+          "fr": "Consoles & ventouses servo / 7,5 kW",
+          "ar": "عوارض وماصات بالسيرفو / 7.5 كيلوواط",
+          "en": "Servo rails & vacuum pods / 7.5 kW"
+        }
       ],
       [
-        "Puissance / Dimensions",
-        "40,8 kW / 8 430 × 4 675 × 2 970 mm"
+        {
+          "fr": "Puissance / Dimensions",
+          "ar": "القدرة / الأبعاد",
+          "en": "Power / Dimensions"
+        },
+        {
+          "fr": "40,8 kW / 8 430 × 4 675 × 2 970 mm",
+          "ar": "40.8 kW / 8 430 × 4 675 × 2 970 mm",
+          "en": "40.8 kW / 8 430 × 4 675 × 2 970 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot1_fiches_techniques_decoupe_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_ncg6018-5af.pdf",
     "images": [
       {
         "src": "assets/images/machines/ncg6018_5af_main.jpg",
@@ -6169,7 +8883,11 @@ const MACHINES = [
           "ar": "أقصى قص",
           "en": "Max cut"
         },
-        "v": "4 400 × 120 mm"
+        "v": {
+          "fr": "4 400 × 120 mm",
+          "ar": "4 400 × 120 mm",
+          "en": "4 400 × 120 mm"
+        }
       },
       {
         "k": {
@@ -6177,7 +8895,11 @@ const MACHINES = [
           "ar": "التغذية الخلفية",
           "en": "Rear stack"
         },
-        "v": "4 200 × 2 440 mm"
+        "v": {
+          "fr": "4 200 × 2 440 mm",
+          "ar": "4 200 × 2 440 mm",
+          "en": "4 200 × 2 440 mm"
+        }
       },
       {
         "k": {
@@ -6185,32 +8907,76 @@ const MACHINES = [
           "ar": "الوزن",
           "en": "Weight"
         },
-        "v": "11 650 – 12 580 kg"
+        "v": {
+          "fr": "11 650 – 12 580 kg",
+          "ar": "11 650 – 12 580 kg",
+          "en": "11 650 – 12 580 kg"
+        }
       }
     ],
     "specs": [
       [
-        "Longueur / Hauteur de coupe",
-        "4 400 mm / 120 mm"
+        {
+          "fr": "Longueur / Hauteur de coupe",
+          "ar": "طول / ارتفاع القص",
+          "en": "Cutting length / height"
+        },
+        {
+          "fr": "4 400 mm / 120 mm",
+          "ar": "4 400 mm / 120 mm",
+          "en": "4 400 mm / 120 mm"
+        }
       ],
       [
-        "Format max. chargement arrière",
-        "4 200 × 2 440 mm"
+        {
+          "fr": "Format max. chargement arrière",
+          "ar": "أقصى مقاس تغذية خلفية",
+          "en": "Max rear loading size"
+        },
+        {
+          "fr": "4 200 × 2 440 mm",
+          "ar": "4 200 × 2 440 mm",
+          "en": "4 200 × 2 440 mm"
+        }
       ],
       [
-        "Moteur principal / inciseur",
-        "18,5 kW (opt. 22 kW) / 2,2 kW"
+        {
+          "fr": "Moteur principal / inciseur",
+          "ar": "المحرك الرئيسي / محرك التحزيز",
+          "en": "Main / scoring motor"
+        },
+        {
+          "fr": "18,5 kW (opt. 22 kW) / 2,2 kW",
+          "ar": "18.5 كيلوواط (خيار 22) / 2.2 كيلوواط",
+          "en": "18.5 kW (opt. 22 kW) / 2.2 kW"
+        }
       ],
       [
-        "Vitesse chariot / Pousseurs",
-        "100–120 m/min / 85 & 52 m/min (11+2 pinces)"
+        {
+          "fr": "Vitesse chariot / Pousseurs",
+          "ar": "سرعة العربة / الدافعين",
+          "en": "Carriage / twin pushers speed"
+        },
+        {
+          "fr": "100–120 m/min / 85 & 52 m/min (11+2 pinces)",
+          "ar": "100–120 م/دقيقة / 85 و 52 م/دقيقة (11+2 ملقط)",
+          "en": "100–120 m/min / 85 & 52 m/min (11+2 clamps)"
+        }
       ],
       [
-        "Poids / Encombrement",
-        "11 650–12 580 kg / 11 700 × 10 800 × 2 020 mm"
+        {
+          "fr": "Poids / Encombrement",
+          "ar": "الوزن / الأبعاد",
+          "en": "Weight / Footprint"
+        },
+        {
+          "fr": "11 650–12 580 kg / 11 700 × 10 800 × 2 020 mm",
+          "ar": "11 650–12 580 kg / 11 700 × 10 800 × 2 020 mm",
+          "en": "11 650–12 580 kg / 11 700 × 10 800 × 2 020 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot1_fiches_techniques_decoupe_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_npl440d.pdf",
     "images": [
       {
         "src": "assets/images/machines/npl440d_main.jpg",
@@ -6288,7 +9054,11 @@ const MACHINES = [
           "ar": "أقصى قص",
           "en": "Max cut"
         },
-        "v": "3 800 × 120 mm"
+        "v": {
+          "fr": "3 800 × 120 mm",
+          "ar": "3 800 × 120 mm",
+          "en": "3 800 × 120 mm"
+        }
       },
       {
         "k": {
@@ -6296,7 +9066,11 @@ const MACHINES = [
           "ar": "التغذية الخلفية",
           "en": "Rear stack"
         },
-        "v": "3 660 × 2 440 mm"
+        "v": {
+          "fr": "3 660 × 2 440 mm",
+          "ar": "3 660 × 2 440 mm",
+          "en": "3 660 × 2 440 mm"
+        }
       },
       {
         "k": {
@@ -6304,32 +9078,76 @@ const MACHINES = [
           "ar": "الوزن / القدرة",
           "en": "Weight / Power"
         },
-        "v": "11 060 kg / 40 kW"
+        "v": {
+          "fr": "11 060 kg / 40 kW",
+          "ar": "11 060 kg / 40 kW",
+          "en": "11 060 kg / 40 kW"
+        }
       }
     ],
     "specs": [
       [
-        "Longueur / Hauteur de coupe",
-        "3 800 mm / 120 mm"
+        {
+          "fr": "Longueur / Hauteur de coupe",
+          "ar": "طول / ارتفاع القص",
+          "en": "Cutting length / height"
+        },
+        {
+          "fr": "3 800 mm / 120 mm",
+          "ar": "3 800 mm / 120 mm",
+          "en": "3 800 mm / 120 mm"
+        }
       ],
       [
-        "Format max. chargement arrière",
-        "3 660 × 2 440 mm"
+        {
+          "fr": "Format max. chargement arrière",
+          "ar": "أقصى مقاس تغذية خلفية",
+          "en": "Max rear loading size"
+        },
+        {
+          "fr": "3 660 × 2 440 mm",
+          "ar": "3 660 × 2 440 mm",
+          "en": "3 660 × 2 440 mm"
+        }
       ],
       [
-        "Moteur principal / inciseur",
-        "18,5 kW (opt. 22 kW) / 2,2 kW"
+        {
+          "fr": "Moteur principal / inciseur",
+          "ar": "المحرك الرئيسي / محرك التحزيز",
+          "en": "Main / scoring motor"
+        },
+        {
+          "fr": "18,5 kW (opt. 22 kW) / 2,2 kW",
+          "ar": "18.5 كيلوواط (خيار 22) / 2.2 كيلوواط",
+          "en": "18.5 kW (opt. 22 kW) / 2.2 kW"
+        }
       ],
       [
-        "Vitesse chariot / Pinces",
-        "90–120 m/min / 10 unités (85 m/min)"
+        {
+          "fr": "Vitesse chariot / Pinces",
+          "ar": "سرعة العربة / الملاقط",
+          "en": "Carriage speed / grippers"
+        },
+        {
+          "fr": "90–120 m/min / 10 unités (85 m/min)",
+          "ar": "90–120 م/دقيقة / 10 ملاقط (85 م/دقيقة)",
+          "en": "90–120 m/min / 10 units (85 m/min)"
+        }
       ],
       [
-        "Puissance / Poids / Dimensions",
-        "40 kW / 11 060–12 000 kg / 11 380 × 6 700 × 2 020 mm"
+        {
+          "fr": "Puissance / Poids / Dimensions",
+          "ar": "القدرة / الوزن / الأبعاد",
+          "en": "Power / Weight / Dimensions"
+        },
+        {
+          "fr": "40 kW / 11 060–12 000 kg / 11 380 × 6 700 × 2 020 mm",
+          "ar": "40 kW / 11 060–12 000 kg / 11 380 × 6 700 × 2 020 mm",
+          "en": "40 kW / 11 060–12 000 kg / 11 380 × 6 700 × 2 020 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot1_fiches_techniques_decoupe_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_npl380hg.pdf",
     "images": [
       {
         "src": "assets/images/machines/npl380hg_main.jpg",
@@ -6389,13 +9207,13 @@ const MACHINES = [
       ],
       "ar": [
         "سرعة التغذية: 25 / 32 / 45 m/min لألواح بسمك 9–60 mm.",
-        "الميزة الرئيسية: 45 m/min · 2×12 pistes.",
+        "الميزة الرئيسية: 45 م/دقيقة · 2×12 مسار شريط.",
         "وحدات تشطيب متكاملة عالية الدقة.",
         "البطاقة التقنية والفاتورة الأولية PPI عند الطلب."
       ],
       "en": [
         "Feed speed: 25 / 32 / 45 m/min for 9–60 mm panels.",
-        "Key configuration: 45 m/min · 2×12 pistes.",
+        "Key configuration: 45 m/min · 2×12 tape channels.",
         "Full precision finishing units (pre-milling, scraping, buffing).",
         "Official PDF datasheet & PPI proforma invoice available on request."
       ]
@@ -6407,7 +9225,11 @@ const MACHINES = [
           "ar": "السرعة",
           "en": "Speed"
         },
-        "v": "25 / 32 / 45 m/min"
+        "v": {
+          "fr": "25 / 32 / 45 m/min",
+          "ar": "25 / 32 / 45 m/min",
+          "en": "25 / 32 / 45 m/min"
+        }
       },
       {
         "k": {
@@ -6415,7 +9237,11 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "45 m/min · 2×12 pistes"
+        "v": {
+          "fr": "45 m/min · 2×12 pistes",
+          "ar": "45 م/دقيقة · 2×12 مسار شريط",
+          "en": "45 m/min · 2×12 tape channels"
+        }
       },
       {
         "k": {
@@ -6423,28 +9249,64 @@ const MACHINES = [
           "ar": "القدرة / الطول",
           "en": "Power / Len."
         },
-        "v": "61,5 kW · 12 800 mm"
+        "v": {
+          "fr": "61,5 kW · 12 800 mm",
+          "ar": "61.5 kW · 12 800 mm",
+          "en": "61.5 kW · 12 800 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Vitesse d'avance",
-        "25 / 32 / 45 m/min"
+        {
+          "fr": "Vitesse d'avance",
+          "ar": "سرعة التغذية",
+          "en": "Feed speed"
+        },
+        {
+          "fr": "25 / 32 / 45 m/min",
+          "ar": "25 / 32 / 45 m/min",
+          "en": "25 / 32 / 45 m/min"
+        }
       ],
       [
-        "Épaisseur panneaux / chants",
-        "9–60 mm / 0,4 – 3 mm"
+        {
+          "fr": "Épaisseur panneaux / chants",
+          "ar": "سمك الألواح / شريط الحافة",
+          "en": "Panel / edge thickness"
+        },
+        {
+          "fr": "9–60 mm / 0,4 – 3 mm",
+          "ar": "9–60 mm / 0.4 – 3 mm",
+          "en": "9–60 mm / 0.4 – 3 mm"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "61,5 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "61,5 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "61.5 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "61.5 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "12 800 × 900 × 1 900 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "12 800 × 900 × 1 900 mm",
+          "ar": "12 800 × 900 × 1 900 mm",
+          "en": "12 800 × 900 × 1 900 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot2_fiches_techniques_plaquage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nb880h2m.pdf",
     "images": [
       {
         "src": "assets/images/machines/nb880h2m_main.jpg",
@@ -6538,7 +9400,11 @@ const MACHINES = [
           "ar": "السرعة",
           "en": "Speed"
         },
-        "v": "25 / 32 / 45 m/min"
+        "v": {
+          "fr": "25 / 32 / 45 m/min",
+          "ar": "25 / 32 / 45 m/min",
+          "en": "25 / 32 / 45 m/min"
+        }
       },
       {
         "k": {
@@ -6546,7 +9412,11 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "45 m/min · Full Servo"
+        "v": {
+          "fr": "45 m/min · Full Servo",
+          "ar": "45 m/min · Full Servo",
+          "en": "45 m/min · Full Servo"
+        }
       },
       {
         "k": {
@@ -6554,28 +9424,64 @@ const MACHINES = [
           "ar": "القدرة / الطول",
           "en": "Power / Len."
         },
-        "v": "61,5 kW · 11 500 mm"
+        "v": {
+          "fr": "61,5 kW · 11 500 mm",
+          "ar": "61.5 kW · 11 500 mm",
+          "en": "61.5 kW · 11 500 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Vitesse d'avance",
-        "25 / 32 / 45 m/min"
+        {
+          "fr": "Vitesse d'avance",
+          "ar": "سرعة التغذية",
+          "en": "Feed speed"
+        },
+        {
+          "fr": "25 / 32 / 45 m/min",
+          "ar": "25 / 32 / 45 m/min",
+          "en": "25 / 32 / 45 m/min"
+        }
       ],
       [
-        "Épaisseur panneaux / chants",
-        "9–60 mm / 0,4 – 3 mm"
+        {
+          "fr": "Épaisseur panneaux / chants",
+          "ar": "سمك الألواح / شريط الحافة",
+          "en": "Panel / edge thickness"
+        },
+        {
+          "fr": "9–60 mm / 0,4 – 3 mm",
+          "ar": "9–60 mm / 0.4 – 3 mm",
+          "en": "9–60 mm / 0.4 – 3 mm"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "61,5 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "61,5 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "61.5 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "61.5 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "11 500 × 900 × 1 900 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "11 500 × 900 × 1 900 mm",
+          "ar": "11 500 × 900 × 1 900 mm",
+          "en": "11 500 × 900 × 1 900 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot2_fiches_techniques_plaquage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nb870m.pdf",
     "images": [
       {
         "src": "assets/images/machines/nb870m_main.jpg",
@@ -6669,7 +9575,11 @@ const MACHINES = [
           "ar": "السرعة",
           "en": "Speed"
         },
-        "v": "20 / 25 / 32 m/min"
+        "v": {
+          "fr": "20 / 25 / 32 m/min",
+          "ar": "20 / 25 / 32 m/min",
+          "en": "20 / 25 / 32 m/min"
+        }
       },
       {
         "k": {
@@ -6677,7 +9587,11 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "32 m/min · PC Servo"
+        "v": {
+          "fr": "32 m/min · PC Servo",
+          "ar": "32 m/min · PC Servo",
+          "en": "32 m/min · PC Servo"
+        }
       },
       {
         "k": {
@@ -6685,28 +9599,64 @@ const MACHINES = [
           "ar": "القدرة / الطول",
           "en": "Power / Len."
         },
-        "v": "43,6 kW · 10 400 mm"
+        "v": {
+          "fr": "43,6 kW · 10 400 mm",
+          "ar": "43.6 kW · 10 400 mm",
+          "en": "43.6 kW · 10 400 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Vitesse d'avance",
-        "20 / 25 / 32 m/min"
+        {
+          "fr": "Vitesse d'avance",
+          "ar": "سرعة التغذية",
+          "en": "Feed speed"
+        },
+        {
+          "fr": "20 / 25 / 32 m/min",
+          "ar": "20 / 25 / 32 m/min",
+          "en": "20 / 25 / 32 m/min"
+        }
       ],
       [
-        "Épaisseur panneaux / chants",
-        "9–60 mm / 0,4 – 3 mm"
+        {
+          "fr": "Épaisseur panneaux / chants",
+          "ar": "سمك الألواح / شريط الحافة",
+          "en": "Panel / edge thickness"
+        },
+        {
+          "fr": "9–60 mm / 0,4 – 3 mm",
+          "ar": "9–60 mm / 0.4 – 3 mm",
+          "en": "9–60 mm / 0.4 – 3 mm"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "43,6 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "43,6 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "43.6 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "43.6 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "10 400 × 900 × 1 900 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "10 400 × 900 × 1 900 mm",
+          "ar": "10 400 × 900 × 1 900 mm",
+          "en": "10 400 × 900 × 1 900 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot2_fiches_techniques_plaquage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nb871d.pdf",
     "images": [
       {
         "src": "assets/images/machines/nb871d_main.jpg",
@@ -6800,7 +9750,11 @@ const MACHINES = [
           "ar": "السرعة",
           "en": "Speed"
         },
-        "v": "20 / 25 / 32 m/min"
+        "v": {
+          "fr": "20 / 25 / 32 m/min",
+          "ar": "20 / 25 / 32 m/min",
+          "en": "20 / 25 / 32 m/min"
+        }
       },
       {
         "k": {
@@ -6808,7 +9762,11 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "32 m/min · 8,6 m"
+        "v": {
+          "fr": "32 m/min · 8,6 m",
+          "ar": "32 m/min · 8.6 m",
+          "en": "32 m/min · 8.6 m"
+        }
       },
       {
         "k": {
@@ -6816,28 +9774,64 @@ const MACHINES = [
           "ar": "القدرة / الطول",
           "en": "Power / Len."
         },
-        "v": "40 kW · 8 600 mm"
+        "v": {
+          "fr": "40 kW · 8 600 mm",
+          "ar": "40 kW · 8 600 mm",
+          "en": "40 kW · 8 600 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Vitesse d'avance",
-        "20 / 25 / 32 m/min"
+        {
+          "fr": "Vitesse d'avance",
+          "ar": "سرعة التغذية",
+          "en": "Feed speed"
+        },
+        {
+          "fr": "20 / 25 / 32 m/min",
+          "ar": "20 / 25 / 32 m/min",
+          "en": "20 / 25 / 32 m/min"
+        }
       ],
       [
-        "Épaisseur panneaux / chants",
-        "9–60 mm / 0,4 – 3 mm"
+        {
+          "fr": "Épaisseur panneaux / chants",
+          "ar": "سمك الألواح / شريط الحافة",
+          "en": "Panel / edge thickness"
+        },
+        {
+          "fr": "9–60 mm / 0,4 – 3 mm",
+          "ar": "9–60 mm / 0.4 – 3 mm",
+          "en": "9–60 mm / 0.4 – 3 mm"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "40 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "40 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "40 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "40 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "8 600 × 900 × 1 900 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "8 600 × 900 × 1 900 mm",
+          "ar": "8 600 × 900 × 1 900 mm",
+          "en": "8 600 × 900 × 1 900 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot2_fiches_techniques_plaquage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nb861d.pdf",
     "images": [
       {
         "src": "assets/images/machines/nb861d_main.jpg",
@@ -6931,7 +9925,11 @@ const MACHINES = [
           "ar": "السرعة",
           "en": "Speed"
         },
-        "v": "20 / 32 m/min"
+        "v": {
+          "fr": "20 / 32 m/min",
+          "ar": "20 / 32 m/min",
+          "en": "20 / 32 m/min"
+        }
       },
       {
         "k": {
@@ -6939,7 +9937,11 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "Laser + PUR + 35°"
+        "v": {
+          "fr": "Laser + PUR + 35°",
+          "ar": "Laser + PUR + 35°",
+          "en": "Laser + PUR + 35°"
+        }
       },
       {
         "k": {
@@ -6947,28 +9949,64 @@ const MACHINES = [
           "ar": "القدرة / الطول",
           "en": "Power / Len."
         },
-        "v": "42 kW · 12 700 mm"
+        "v": {
+          "fr": "42 kW · 12 700 mm",
+          "ar": "42 kW · 12 700 mm",
+          "en": "42 kW · 12 700 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Vitesse d'avance",
-        "20 / 32 m/min"
+        {
+          "fr": "Vitesse d'avance",
+          "ar": "سرعة التغذية",
+          "en": "Feed speed"
+        },
+        {
+          "fr": "20 / 32 m/min",
+          "ar": "20 / 32 m/min",
+          "en": "20 / 32 m/min"
+        }
       ],
       [
-        "Épaisseur panneaux / chants",
-        "8–60 mm / 0,4 – 3 mm"
+        {
+          "fr": "Épaisseur panneaux / chants",
+          "ar": "سمك الألواح / شريط الحافة",
+          "en": "Panel / edge thickness"
+        },
+        {
+          "fr": "8–60 mm / 0,4 – 3 mm",
+          "ar": "8–60 mm / 0.4 – 3 mm",
+          "en": "8–60 mm / 0.4 – 3 mm"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "42 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "42 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "42 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "42 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "12 700 × 910 × 1 930 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "12 700 × 910 × 1 930 mm",
+          "ar": "12 700 × 910 × 1 930 mm",
+          "en": "12 700 × 910 × 1 930 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot2_fiches_techniques_plaquage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nb783d.pdf",
     "images": [
       {
         "src": "assets/images/machines/nb783d_main.jpg",
@@ -7062,7 +10100,11 @@ const MACHINES = [
           "ar": "السرعة",
           "en": "Speed"
         },
-        "v": "18–26 m/min"
+        "v": {
+          "fr": "18–26 m/min",
+          "ar": "18–26 m/min",
+          "en": "18–26 m/min"
+        }
       },
       {
         "k": {
@@ -7070,7 +10112,11 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "Laser + PUR · V-belt"
+        "v": {
+          "fr": "Laser + PUR · V-belt",
+          "ar": "Laser + PUR · V-belt",
+          "en": "Laser + PUR · V-belt"
+        }
       },
       {
         "k": {
@@ -7078,28 +10124,64 @@ const MACHINES = [
           "ar": "القدرة / الطول",
           "en": "Power / Len."
         },
-        "v": "38,5 kW · 10 100 mm"
+        "v": {
+          "fr": "38,5 kW · 10 100 mm",
+          "ar": "38.5 kW · 10 100 mm",
+          "en": "38.5 kW · 10 100 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Vitesse d'avance",
-        "18–26 m/min"
+        {
+          "fr": "Vitesse d'avance",
+          "ar": "سرعة التغذية",
+          "en": "Feed speed"
+        },
+        {
+          "fr": "18–26 m/min",
+          "ar": "18–26 m/min",
+          "en": "18–26 m/min"
+        }
       ],
       [
-        "Épaisseur panneaux / chants",
-        "8–60 mm / 0,4 – 3 mm"
+        {
+          "fr": "Épaisseur panneaux / chants",
+          "ar": "سمك الألواح / شريط الحافة",
+          "en": "Panel / edge thickness"
+        },
+        {
+          "fr": "8–60 mm / 0,4 – 3 mm",
+          "ar": "8–60 mm / 0.4 – 3 mm",
+          "en": "8–60 mm / 0.4 – 3 mm"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "38,5 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "38,5 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "38.5 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "38.5 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "10 100 × 910 × 1 930 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "10 100 × 910 × 1 930 mm",
+          "ar": "10 100 × 910 × 1 930 mm",
+          "en": "10 100 × 910 × 1 930 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot2_fiches_techniques_plaquage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nb773d.pdf",
     "images": [
       {
         "src": "assets/images/machines/nb773d_main.jpg",
@@ -7175,13 +10257,13 @@ const MACHINES = [
       ],
       "ar": [
         "سرعة التغذية: 18–26 m/min لألواح بسمك 8–60 mm.",
-        "الميزة الرئيسية: Laser + PUR · Étroit.",
+        "الميزة الرئيسية: ليزر + PUR · قطع ضيقة.",
         "وحدات تشطيب متكاملة عالية الدقة.",
         "البطاقة التقنية والفاتورة الأولية PPI عند الطلب."
       ],
       "en": [
         "Feed speed: 18–26 m/min for 8–60 mm panels.",
-        "Key configuration: Laser + PUR · Étroit.",
+        "Key configuration: Laser + PUR · Narrow parts.",
         "Full precision finishing units (pre-milling, scraping, buffing).",
         "Official PDF datasheet & PPI proforma invoice available on request."
       ]
@@ -7193,7 +10275,11 @@ const MACHINES = [
           "ar": "السرعة",
           "en": "Speed"
         },
-        "v": "18–26 m/min"
+        "v": {
+          "fr": "18–26 m/min",
+          "ar": "18–26 m/min",
+          "en": "18–26 m/min"
+        }
       },
       {
         "k": {
@@ -7201,7 +10287,11 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "Laser + PUR · Étroit"
+        "v": {
+          "fr": "Laser + PUR · Étroit",
+          "ar": "ليزر + PUR · قطع ضيقة",
+          "en": "Laser + PUR · Narrow parts"
+        }
       },
       {
         "k": {
@@ -7209,28 +10299,64 @@ const MACHINES = [
           "ar": "القدرة / الطول",
           "en": "Power / Len."
         },
-        "v": "37,5 kW · 10 000 mm"
+        "v": {
+          "fr": "37,5 kW · 10 000 mm",
+          "ar": "37.5 kW · 10 000 mm",
+          "en": "37.5 kW · 10 000 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Vitesse d'avance",
-        "18–26 m/min"
+        {
+          "fr": "Vitesse d'avance",
+          "ar": "سرعة التغذية",
+          "en": "Feed speed"
+        },
+        {
+          "fr": "18–26 m/min",
+          "ar": "18–26 m/min",
+          "en": "18–26 m/min"
+        }
       ],
       [
-        "Épaisseur panneaux / chants",
-        "8–60 mm / 0,4 – 3 mm"
+        {
+          "fr": "Épaisseur panneaux / chants",
+          "ar": "سمك الألواح / شريط الحافة",
+          "en": "Panel / edge thickness"
+        },
+        {
+          "fr": "8–60 mm / 0,4 – 3 mm",
+          "ar": "8–60 mm / 0.4 – 3 mm",
+          "en": "8–60 mm / 0.4 – 3 mm"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "37,5 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "37,5 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "37.5 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "37.5 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "10 000 × 910 × 1 930 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "10 000 × 910 × 1 930 mm",
+          "ar": "10 000 × 910 × 1 930 mm",
+          "en": "10 000 × 910 × 1 930 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot2_fiches_techniques_plaquage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nb673dnc.pdf",
     "images": [
       {
         "src": "assets/images/machines/nb673dnc_main.jpg",
@@ -7298,13 +10424,13 @@ const MACHINES = [
       ],
       "ar": [
         "سرعة التغذية: 18 / 22 / 26 m/min لألواح بسمك 8–60 mm.",
-        "الميزة الرئيسية: V-belt · Double colle.",
+        "الميزة الرئيسية: حزام V-belt · محطتا تغرية.",
         "وحدات تشطيب متكاملة عالية الدقة.",
         "البطاقة التقنية والفاتورة الأولية PPI عند الطلب."
       ],
       "en": [
         "Feed speed: 18 / 22 / 26 m/min for 8–60 mm panels.",
-        "Key configuration: V-belt · Double colle.",
+        "Key configuration: V-belt · Dual gluing.",
         "Full precision finishing units (pre-milling, scraping, buffing).",
         "Official PDF datasheet & PPI proforma invoice available on request."
       ]
@@ -7316,7 +10442,11 @@ const MACHINES = [
           "ar": "السرعة",
           "en": "Speed"
         },
-        "v": "18 / 22 / 26 m/min"
+        "v": {
+          "fr": "18 / 22 / 26 m/min",
+          "ar": "18 / 22 / 26 m/min",
+          "en": "18 / 22 / 26 m/min"
+        }
       },
       {
         "k": {
@@ -7324,7 +10454,11 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "V-belt · Double colle"
+        "v": {
+          "fr": "V-belt · Double colle",
+          "ar": "حزام V-belt · محطتا تغرية",
+          "en": "V-belt · Dual gluing"
+        }
       },
       {
         "k": {
@@ -7332,28 +10466,64 @@ const MACHINES = [
           "ar": "القدرة / الطول",
           "en": "Power / Len."
         },
-        "v": "34,5 kW · 8 990 mm"
+        "v": {
+          "fr": "34,5 kW · 8 990 mm",
+          "ar": "34.5 kW · 8 990 mm",
+          "en": "34.5 kW · 8 990 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Vitesse d'avance",
-        "18 / 22 / 26 m/min"
+        {
+          "fr": "Vitesse d'avance",
+          "ar": "سرعة التغذية",
+          "en": "Feed speed"
+        },
+        {
+          "fr": "18 / 22 / 26 m/min",
+          "ar": "18 / 22 / 26 m/min",
+          "en": "18 / 22 / 26 m/min"
+        }
       ],
       [
-        "Épaisseur panneaux / chants",
-        "8–60 mm / 0,4 – 3 mm"
+        {
+          "fr": "Épaisseur panneaux / chants",
+          "ar": "سمك الألواح / شريط الحافة",
+          "en": "Panel / edge thickness"
+        },
+        {
+          "fr": "8–60 mm / 0,4 – 3 mm",
+          "ar": "8–60 mm / 0.4 – 3 mm",
+          "en": "8–60 mm / 0.4 – 3 mm"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "34,5 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "34,5 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "34.5 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "34.5 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "8 990 × 910 × 1 930 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "8 990 × 910 × 1 930 mm",
+          "ar": "8 990 × 910 × 1 930 mm",
+          "en": "8 990 × 910 × 1 930 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot2_fiches_techniques_plaquage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nb761m.pdf",
     "images": [
       {
         "src": "assets/images/machines/nb761m_main.jpg",
@@ -7429,13 +10599,13 @@ const MACHINES = [
       ],
       "ar": [
         "سرعة التغذية: 18 / 22 / 26 m/min لألواح بسمك 8–60 mm.",
-        "الميزة الرئيسية: V-belt · PC · 4 fraises.",
+        "الميزة الرئيسية: حزام V-belt · PC · 4 محركات زوايا.",
         "وحدات تشطيب متكاملة عالية الدقة.",
         "البطاقة التقنية والفاتورة الأولية PPI عند الطلب."
       ],
       "en": [
         "Feed speed: 18 / 22 / 26 m/min for 8–60 mm panels.",
-        "Key configuration: V-belt · PC · 4 fraises.",
+        "Key configuration: V-belt · PC · 4-motor rounding.",
         "Full precision finishing units (pre-milling, scraping, buffing).",
         "Official PDF datasheet & PPI proforma invoice available on request."
       ]
@@ -7447,7 +10617,11 @@ const MACHINES = [
           "ar": "السرعة",
           "en": "Speed"
         },
-        "v": "18 / 22 / 26 m/min"
+        "v": {
+          "fr": "18 / 22 / 26 m/min",
+          "ar": "18 / 22 / 26 m/min",
+          "en": "18 / 22 / 26 m/min"
+        }
       },
       {
         "k": {
@@ -7455,7 +10629,11 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "V-belt · PC · 4 fraises"
+        "v": {
+          "fr": "V-belt · PC · 4 fraises",
+          "ar": "حزام V-belt · PC · 4 محركات زوايا",
+          "en": "V-belt · PC · 4-motor rounding"
+        }
       },
       {
         "k": {
@@ -7463,28 +10641,64 @@ const MACHINES = [
           "ar": "القدرة / الطول",
           "en": "Power / Len."
         },
-        "v": "28 kW · 10 100 mm"
+        "v": {
+          "fr": "28 kW · 10 100 mm",
+          "ar": "28 kW · 10 100 mm",
+          "en": "28 kW · 10 100 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Vitesse d'avance",
-        "18 / 22 / 26 m/min"
+        {
+          "fr": "Vitesse d'avance",
+          "ar": "سرعة التغذية",
+          "en": "Feed speed"
+        },
+        {
+          "fr": "18 / 22 / 26 m/min",
+          "ar": "18 / 22 / 26 m/min",
+          "en": "18 / 22 / 26 m/min"
+        }
       ],
       [
-        "Épaisseur panneaux / chants",
-        "8–60 mm / 0,4 – 3 mm"
+        {
+          "fr": "Épaisseur panneaux / chants",
+          "ar": "سمك الألواح / شريط الحافة",
+          "en": "Panel / edge thickness"
+        },
+        {
+          "fr": "8–60 mm / 0,4 – 3 mm",
+          "ar": "8–60 mm / 0.4 – 3 mm",
+          "en": "8–60 mm / 0.4 – 3 mm"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "28 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "28 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "28 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "28 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "10 100 × 910 × 1 930 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "10 100 × 910 × 1 930 mm",
+          "ar": "10 100 × 910 × 1 930 mm",
+          "en": "10 100 × 910 × 1 930 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot2_fiches_techniques_plaquage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nb771.pdf",
     "images": [
       {
         "src": "assets/images/machines/nb771_main.jpg",
@@ -7578,7 +10792,11 @@ const MACHINES = [
           "ar": "السرعة",
           "en": "Speed"
         },
-        "v": "18 / 22 / 26 m/min"
+        "v": {
+          "fr": "18 / 22 / 26 m/min",
+          "ar": "18 / 22 / 26 m/min",
+          "en": "18 / 22 / 26 m/min"
+        }
       },
       {
         "k": {
@@ -7586,7 +10804,11 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "V-belt · 22 kW"
+        "v": {
+          "fr": "V-belt · 22 kW",
+          "ar": "V-belt · 22 kW",
+          "en": "V-belt · 22 kW"
+        }
       },
       {
         "k": {
@@ -7594,28 +10816,64 @@ const MACHINES = [
           "ar": "القدرة / الطول",
           "en": "Power / Len."
         },
-        "v": "22 kW · 8 100 mm"
+        "v": {
+          "fr": "22 kW · 8 100 mm",
+          "ar": "22 kW · 8 100 mm",
+          "en": "22 kW · 8 100 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Vitesse d'avance",
-        "18 / 22 / 26 m/min"
+        {
+          "fr": "Vitesse d'avance",
+          "ar": "سرعة التغذية",
+          "en": "Feed speed"
+        },
+        {
+          "fr": "18 / 22 / 26 m/min",
+          "ar": "18 / 22 / 26 m/min",
+          "en": "18 / 22 / 26 m/min"
+        }
       ],
       [
-        "Épaisseur panneaux / chants",
-        "8–60 mm / 0,4 – 3 mm"
+        {
+          "fr": "Épaisseur panneaux / chants",
+          "ar": "سمك الألواح / شريط الحافة",
+          "en": "Panel / edge thickness"
+        },
+        {
+          "fr": "8–60 mm / 0,4 – 3 mm",
+          "ar": "8–60 mm / 0.4 – 3 mm",
+          "en": "8–60 mm / 0.4 – 3 mm"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "22 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "22 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "22 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "22 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "8 100 × 910 × 1 930 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "8 100 × 910 × 1 930 mm",
+          "ar": "8 100 × 910 × 1 930 mm",
+          "en": "8 100 × 910 × 1 930 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot2_fiches_techniques_plaquage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nb761e.pdf",
     "images": [
       {
         "src": "assets/images/machines/nb761e_main.jpg",
@@ -7691,13 +10949,13 @@ const MACHINES = [
       ],
       "ar": [
         "سرعة التغذية: 18 / 22 / 26 m/min لألواح بسمك 8–60 mm.",
-        "الميزة الرئيسية: V-belt · 4 fraises.",
+        "الميزة الرئيسية: حزام V-belt · 4 محركات زوايا.",
         "وحدات تشطيب متكاملة عالية الدقة.",
         "البطاقة التقنية والفاتورة الأولية PPI عند الطلب."
       ],
       "en": [
         "Feed speed: 18 / 22 / 26 m/min for 8–60 mm panels.",
-        "Key configuration: V-belt · 4 fraises.",
+        "Key configuration: V-belt · 4-motor rounding.",
         "Full precision finishing units (pre-milling, scraping, buffing).",
         "Official PDF datasheet & PPI proforma invoice available on request."
       ]
@@ -7709,7 +10967,11 @@ const MACHINES = [
           "ar": "السرعة",
           "en": "Speed"
         },
-        "v": "18 / 22 / 26 m/min"
+        "v": {
+          "fr": "18 / 22 / 26 m/min",
+          "ar": "18 / 22 / 26 m/min",
+          "en": "18 / 22 / 26 m/min"
+        }
       },
       {
         "k": {
@@ -7717,7 +10979,11 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "V-belt · 4 fraises"
+        "v": {
+          "fr": "V-belt · 4 fraises",
+          "ar": "حزام V-belt · 4 محركات زوايا",
+          "en": "V-belt · 4-motor rounding"
+        }
       },
       {
         "k": {
@@ -7725,28 +10991,64 @@ const MACHINES = [
           "ar": "القدرة / الطول",
           "en": "Power / Len."
         },
-        "v": "23 kW · 10 100 mm"
+        "v": {
+          "fr": "23 kW · 10 100 mm",
+          "ar": "23 kW · 10 100 mm",
+          "en": "23 kW · 10 100 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Vitesse d'avance",
-        "18 / 22 / 26 m/min"
+        {
+          "fr": "Vitesse d'avance",
+          "ar": "سرعة التغذية",
+          "en": "Feed speed"
+        },
+        {
+          "fr": "18 / 22 / 26 m/min",
+          "ar": "18 / 22 / 26 m/min",
+          "en": "18 / 22 / 26 m/min"
+        }
       ],
       [
-        "Épaisseur panneaux / chants",
-        "8–60 mm / 0,4 – 3 mm"
+        {
+          "fr": "Épaisseur panneaux / chants",
+          "ar": "سمك الألواح / شريط الحافة",
+          "en": "Panel / edge thickness"
+        },
+        {
+          "fr": "8–60 mm / 0,4 – 3 mm",
+          "ar": "8–60 mm / 0.4 – 3 mm",
+          "en": "8–60 mm / 0.4 – 3 mm"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "23 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "23 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "23 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "23 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "10 100 × 910 × 1 930 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "10 100 × 910 × 1 930 mm",
+          "ar": "10 100 × 910 × 1 930 mm",
+          "en": "10 100 × 910 × 1 930 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot2_fiches_techniques_plaquage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nb771e.pdf",
     "images": [
       {
         "src": "assets/images/machines/nb771e_main.jpg",
@@ -7822,13 +11124,13 @@ const MACHINES = [
       ],
       "ar": [
         "سرعة التغذية: 18 / 22 / 26 m/min لألواح بسمك 8–60 mm.",
-        "الميزة الرئيسية: V-belt · Double colle.",
+        "الميزة الرئيسية: حزام V-belt · محطتا تغرية.",
         "وحدات تشطيب متكاملة عالية الدقة.",
         "البطاقة التقنية والفاتورة الأولية PPI عند الطلب."
       ],
       "en": [
         "Feed speed: 18 / 22 / 26 m/min for 8–60 mm panels.",
-        "Key configuration: V-belt · Double colle.",
+        "Key configuration: V-belt · Dual gluing.",
         "Full precision finishing units (pre-milling, scraping, buffing).",
         "Official PDF datasheet & PPI proforma invoice available on request."
       ]
@@ -7840,7 +11142,11 @@ const MACHINES = [
           "ar": "السرعة",
           "en": "Speed"
         },
-        "v": "18 / 22 / 26 m/min"
+        "v": {
+          "fr": "18 / 22 / 26 m/min",
+          "ar": "18 / 22 / 26 m/min",
+          "en": "18 / 22 / 26 m/min"
+        }
       },
       {
         "k": {
@@ -7848,7 +11154,11 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "V-belt · Double colle"
+        "v": {
+          "fr": "V-belt · Double colle",
+          "ar": "حزام V-belt · محطتا تغرية",
+          "en": "V-belt · Dual gluing"
+        }
       },
       {
         "k": {
@@ -7856,28 +11166,64 @@ const MACHINES = [
           "ar": "القدرة / الطول",
           "en": "Power / Len."
         },
-        "v": "28,5 kW · 8 990 mm"
+        "v": {
+          "fr": "28,5 kW · 8 990 mm",
+          "ar": "28.5 kW · 8 990 mm",
+          "en": "28.5 kW · 8 990 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Vitesse d'avance",
-        "18 / 22 / 26 m/min"
+        {
+          "fr": "Vitesse d'avance",
+          "ar": "سرعة التغذية",
+          "en": "Feed speed"
+        },
+        {
+          "fr": "18 / 22 / 26 m/min",
+          "ar": "18 / 22 / 26 m/min",
+          "en": "18 / 22 / 26 m/min"
+        }
       ],
       [
-        "Épaisseur panneaux / chants",
-        "8–60 mm / 0,4 – 3 mm"
+        {
+          "fr": "Épaisseur panneaux / chants",
+          "ar": "سمك الألواح / شريط الحافة",
+          "en": "Panel / edge thickness"
+        },
+        {
+          "fr": "8–60 mm / 0,4 – 3 mm",
+          "ar": "8–60 mm / 0.4 – 3 mm",
+          "en": "8–60 mm / 0.4 – 3 mm"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "28,5 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "28,5 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "28.5 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "28.5 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "8 990 × 910 × 1 930 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "8 990 × 910 × 1 930 mm",
+          "ar": "8 990 × 910 × 1 930 mm",
+          "en": "8 990 × 910 × 1 930 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot2_fiches_techniques_plaquage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nb761em.pdf",
     "images": [
       {
         "src": "assets/images/machines/nb761em_main.jpg",
@@ -7971,7 +11317,11 @@ const MACHINES = [
           "ar": "السرعة",
           "en": "Speed"
         },
-        "v": "18 / 22 / 26 m/min"
+        "v": {
+          "fr": "18 / 22 / 26 m/min",
+          "ar": "18 / 22 / 26 m/min",
+          "en": "18 / 22 / 26 m/min"
+        }
       },
       {
         "k": {
@@ -7979,7 +11329,11 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "V-belt · 10,96 m"
+        "v": {
+          "fr": "V-belt · 10,96 m",
+          "ar": "V-belt · 10.96 m",
+          "en": "V-belt · 10.96 m"
+        }
       },
       {
         "k": {
@@ -7987,28 +11341,64 @@ const MACHINES = [
           "ar": "القدرة / الطول",
           "en": "Power / Len."
         },
-        "v": "29,5 kW · 10 960 mm"
+        "v": {
+          "fr": "29,5 kW · 10 960 mm",
+          "ar": "29.5 kW · 10 960 mm",
+          "en": "29.5 kW · 10 960 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Vitesse d'avance",
-        "18 / 22 / 26 m/min"
+        {
+          "fr": "Vitesse d'avance",
+          "ar": "سرعة التغذية",
+          "en": "Feed speed"
+        },
+        {
+          "fr": "18 / 22 / 26 m/min",
+          "ar": "18 / 22 / 26 m/min",
+          "en": "18 / 22 / 26 m/min"
+        }
       ],
       [
-        "Épaisseur panneaux / chants",
-        "8–60 mm / 0,4 – 3 mm"
+        {
+          "fr": "Épaisseur panneaux / chants",
+          "ar": "سمك الألواح / شريط الحافة",
+          "en": "Panel / edge thickness"
+        },
+        {
+          "fr": "8–60 mm / 0,4 – 3 mm",
+          "ar": "8–60 mm / 0.4 – 3 mm",
+          "en": "8–60 mm / 0.4 – 3 mm"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "29,5 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "29,5 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "29.5 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "29.5 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "10 960 × 910 × 1 930 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "10 960 × 910 × 1 930 mm",
+          "ar": "10 960 × 910 × 1 930 mm",
+          "en": "10 960 × 910 × 1 930 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot2_fiches_techniques_plaquage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nb771em.pdf",
     "images": [
       {
         "src": "assets/images/machines/nb771em_main.jpg",
@@ -8102,7 +11492,11 @@ const MACHINES = [
           "ar": "السرعة",
           "en": "Speed"
         },
-        "v": "18 / 22 / 26 m/min"
+        "v": {
+          "fr": "18 / 22 / 26 m/min",
+          "ar": "18 / 22 / 26 m/min",
+          "en": "18 / 22 / 26 m/min"
+        }
       },
       {
         "k": {
@@ -8110,7 +11504,11 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "Min. 35 mm · PC"
+        "v": {
+          "fr": "Min. 35 mm · PC",
+          "ar": "عرض من 35 مم · PC",
+          "en": "Min. 35 mm · PC"
+        }
       },
       {
         "k": {
@@ -8118,28 +11516,64 @@ const MACHINES = [
           "ar": "القدرة / الطول",
           "en": "Power / Len."
         },
-        "v": "25,8 kW · 8 000 mm"
+        "v": {
+          "fr": "25,8 kW · 8 000 mm",
+          "ar": "25.8 kW · 8 000 mm",
+          "en": "25.8 kW · 8 000 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Vitesse d'avance",
-        "18 / 22 / 26 m/min"
+        {
+          "fr": "Vitesse d'avance",
+          "ar": "سرعة التغذية",
+          "en": "Feed speed"
+        },
+        {
+          "fr": "18 / 22 / 26 m/min",
+          "ar": "18 / 22 / 26 m/min",
+          "en": "18 / 22 / 26 m/min"
+        }
       ],
       [
-        "Épaisseur panneaux / chants",
-        "8–60 mm / 0,4 – 3 mm"
+        {
+          "fr": "Épaisseur panneaux / chants",
+          "ar": "سمك الألواح / شريط الحافة",
+          "en": "Panel / edge thickness"
+        },
+        {
+          "fr": "8–60 mm / 0,4 – 3 mm",
+          "ar": "8–60 mm / 0.4 – 3 mm",
+          "en": "8–60 mm / 0.4 – 3 mm"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "25,8 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "25,8 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "25.8 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "25.8 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "8 000 × 910 × 1 930 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "8 000 × 910 × 1 930 mm",
+          "ar": "8 000 × 910 × 1 930 mm",
+          "en": "8 000 × 910 × 1 930 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot2_fiches_techniques_plaquage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nb661nc.pdf",
     "images": [
       {
         "src": "assets/images/machines/nb661nc_main.jpg",
@@ -8207,13 +11641,13 @@ const MACHINES = [
       ],
       "ar": [
         "سرعة التغذية: 18 / 22 / 26 m/min لألواح بسمك 8–60 mm.",
-        "الميزة الرئيسية: Min. 35 mm · 2 colles.",
+        "الميزة الرئيسية: عرض من 35 مم · محطتا تغرية.",
         "وحدات تشطيب متكاملة عالية الدقة.",
         "البطاقة التقنية والفاتورة الأولية PPI عند الطلب."
       ],
       "en": [
         "Feed speed: 18 / 22 / 26 m/min for 8–60 mm panels.",
-        "Key configuration: Min. 35 mm · 2 colles.",
+        "Key configuration: Min. 35 mm · Dual glue.",
         "Full precision finishing units (pre-milling, scraping, buffing).",
         "Official PDF datasheet & PPI proforma invoice available on request."
       ]
@@ -8225,7 +11659,11 @@ const MACHINES = [
           "ar": "السرعة",
           "en": "Speed"
         },
-        "v": "18 / 22 / 26 m/min"
+        "v": {
+          "fr": "18 / 22 / 26 m/min",
+          "ar": "18 / 22 / 26 m/min",
+          "en": "18 / 22 / 26 m/min"
+        }
       },
       {
         "k": {
@@ -8233,7 +11671,11 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "Min. 35 mm · 2 colles"
+        "v": {
+          "fr": "Min. 35 mm · 2 colles",
+          "ar": "عرض من 35 مم · محطتا تغرية",
+          "en": "Min. 35 mm · Dual glue"
+        }
       },
       {
         "k": {
@@ -8241,28 +11683,64 @@ const MACHINES = [
           "ar": "القدرة / الطول",
           "en": "Power / Len."
         },
-        "v": "32,8 kW · 9 000 mm"
+        "v": {
+          "fr": "32,8 kW · 9 000 mm",
+          "ar": "32.8 kW · 9 000 mm",
+          "en": "32.8 kW · 9 000 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Vitesse d'avance",
-        "18 / 22 / 26 m/min"
+        {
+          "fr": "Vitesse d'avance",
+          "ar": "سرعة التغذية",
+          "en": "Feed speed"
+        },
+        {
+          "fr": "18 / 22 / 26 m/min",
+          "ar": "18 / 22 / 26 m/min",
+          "en": "18 / 22 / 26 m/min"
+        }
       ],
       [
-        "Épaisseur panneaux / chants",
-        "8–60 mm / 0,4 – 3 mm"
+        {
+          "fr": "Épaisseur panneaux / chants",
+          "ar": "سمك الألواح / شريط الحافة",
+          "en": "Panel / edge thickness"
+        },
+        {
+          "fr": "8–60 mm / 0,4 – 3 mm",
+          "ar": "8–60 mm / 0.4 – 3 mm",
+          "en": "8–60 mm / 0.4 – 3 mm"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "32,8 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "32,8 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "32.8 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "32.8 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "9 000 × 910 × 1 930 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "9 000 × 910 × 1 930 mm",
+          "ar": "9 000 × 910 × 1 930 mm",
+          "en": "9 000 × 910 × 1 930 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot2_fiches_techniques_plaquage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nb661mnc.pdf",
     "images": [
       {
         "src": "assets/images/machines/nb661mnc_main.jpg",
@@ -8330,13 +11808,13 @@ const MACHINES = [
       ],
       "ar": [
         "سرعة التغذية: 18 / 22 / 26 m/min لألواح بسمك 8–60 mm.",
-        "الميزة الرئيسية: Min. 35 mm · 4 fraises.",
+        "الميزة الرئيسية: عرض من 35 مم · 4 محركات زوايا.",
         "وحدات تشطيب متكاملة عالية الدقة.",
         "البطاقة التقنية والفاتورة الأولية PPI عند الطلب."
       ],
       "en": [
         "Feed speed: 18 / 22 / 26 m/min for 8–60 mm panels.",
-        "Key configuration: Min. 35 mm · 4 fraises.",
+        "Key configuration: Min. 35 mm · 4-motor rounding.",
         "Full precision finishing units (pre-milling, scraping, buffing).",
         "Official PDF datasheet & PPI proforma invoice available on request."
       ]
@@ -8348,7 +11826,11 @@ const MACHINES = [
           "ar": "السرعة",
           "en": "Speed"
         },
-        "v": "18 / 22 / 26 m/min"
+        "v": {
+          "fr": "18 / 22 / 26 m/min",
+          "ar": "18 / 22 / 26 m/min",
+          "en": "18 / 22 / 26 m/min"
+        }
       },
       {
         "k": {
@@ -8356,7 +11838,11 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "Min. 35 mm · 4 fraises"
+        "v": {
+          "fr": "Min. 35 mm · 4 fraises",
+          "ar": "عرض من 35 مم · 4 محركات زوايا",
+          "en": "Min. 35 mm · 4-motor rounding"
+        }
       },
       {
         "k": {
@@ -8364,28 +11850,64 @@ const MACHINES = [
           "ar": "القدرة / الطول",
           "en": "Power / Len."
         },
-        "v": "27 kW · 10 000 mm"
+        "v": {
+          "fr": "27 kW · 10 000 mm",
+          "ar": "27 kW · 10 000 mm",
+          "en": "27 kW · 10 000 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Vitesse d'avance",
-        "18 / 22 / 26 m/min"
+        {
+          "fr": "Vitesse d'avance",
+          "ar": "سرعة التغذية",
+          "en": "Feed speed"
+        },
+        {
+          "fr": "18 / 22 / 26 m/min",
+          "ar": "18 / 22 / 26 m/min",
+          "en": "18 / 22 / 26 m/min"
+        }
       ],
       [
-        "Épaisseur panneaux / chants",
-        "8–60 mm / 0,4 – 3 mm"
+        {
+          "fr": "Épaisseur panneaux / chants",
+          "ar": "سمك الألواح / شريط الحافة",
+          "en": "Panel / edge thickness"
+        },
+        {
+          "fr": "8–60 mm / 0,4 – 3 mm",
+          "ar": "8–60 mm / 0.4 – 3 mm",
+          "en": "8–60 mm / 0.4 – 3 mm"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "27 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "27 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "27 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "27 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "10 000 × 910 × 1 930 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "10 000 × 910 × 1 930 mm",
+          "ar": "10 000 × 910 × 1 930 mm",
+          "en": "10 000 × 910 × 1 930 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot2_fiches_techniques_plaquage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nb671nc.pdf",
     "images": [
       {
         "src": "assets/images/machines/nb671nc_main.jpg",
@@ -8471,7 +11993,11 @@ const MACHINES = [
           "ar": "السرعة",
           "en": "Speed"
         },
-        "v": "18 / 22 / 26 m/min"
+        "v": {
+          "fr": "18 / 22 / 26 m/min",
+          "ar": "18 / 22 / 26 m/min",
+          "en": "18 / 22 / 26 m/min"
+        }
       },
       {
         "k": {
@@ -8479,7 +12005,11 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "Min. 35 mm · Full"
+        "v": {
+          "fr": "Min. 35 mm · Full",
+          "ar": "عرض من 35 مم · متكاملة",
+          "en": "Min. 35 mm · Full config"
+        }
       },
       {
         "k": {
@@ -8487,28 +12017,64 @@ const MACHINES = [
           "ar": "القدرة / الطول",
           "en": "Power / Len."
         },
-        "v": "34 kW · 11 000 mm"
+        "v": {
+          "fr": "34 kW · 11 000 mm",
+          "ar": "34 kW · 11 000 mm",
+          "en": "34 kW · 11 000 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Vitesse d'avance",
-        "18 / 22 / 26 m/min"
+        {
+          "fr": "Vitesse d'avance",
+          "ar": "سرعة التغذية",
+          "en": "Feed speed"
+        },
+        {
+          "fr": "18 / 22 / 26 m/min",
+          "ar": "18 / 22 / 26 m/min",
+          "en": "18 / 22 / 26 m/min"
+        }
       ],
       [
-        "Épaisseur panneaux / chants",
-        "8–60 mm / 0,4 – 3 mm"
+        {
+          "fr": "Épaisseur panneaux / chants",
+          "ar": "سمك الألواح / شريط الحافة",
+          "en": "Panel / edge thickness"
+        },
+        {
+          "fr": "8–60 mm / 0,4 – 3 mm",
+          "ar": "8–60 mm / 0.4 – 3 mm",
+          "en": "8–60 mm / 0.4 – 3 mm"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "34 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "34 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "34 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "34 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "11 000 × 910 × 1 930 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "11 000 × 910 × 1 930 mm",
+          "ar": "11 000 × 910 × 1 930 mm",
+          "en": "11 000 × 910 × 1 930 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot2_fiches_techniques_plaquage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nb671mnc.pdf",
     "images": [
       {
         "src": "assets/images/machines/nb671mnc_main.jpg",
@@ -8594,7 +12160,11 @@ const MACHINES = [
           "ar": "السرعة",
           "en": "Speed"
         },
-        "v": "18 / 22 / 26 m/min"
+        "v": {
+          "fr": "18 / 22 / 26 m/min",
+          "ar": "18 / 22 / 26 m/min",
+          "en": "18 / 22 / 26 m/min"
+        }
       },
       {
         "k": {
@@ -8602,7 +12172,11 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "Min. 35 mm · 21,8 kW"
+        "v": {
+          "fr": "Min. 35 mm · 21,8 kW",
+          "ar": "عرض من 35 مم · 21.8 كيلوواط",
+          "en": "Min. 35 mm · 21.8 kW"
+        }
       },
       {
         "k": {
@@ -8610,28 +12184,64 @@ const MACHINES = [
           "ar": "القدرة / الطول",
           "en": "Power / Len."
         },
-        "v": "21,8 kW · 8 000 mm"
+        "v": {
+          "fr": "21,8 kW · 8 000 mm",
+          "ar": "21.8 kW · 8 000 mm",
+          "en": "21.8 kW · 8 000 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Vitesse d'avance",
-        "18 / 22 / 26 m/min"
+        {
+          "fr": "Vitesse d'avance",
+          "ar": "سرعة التغذية",
+          "en": "Feed speed"
+        },
+        {
+          "fr": "18 / 22 / 26 m/min",
+          "ar": "18 / 22 / 26 m/min",
+          "en": "18 / 22 / 26 m/min"
+        }
       ],
       [
-        "Épaisseur panneaux / chants",
-        "8–60 mm / 0,4 – 3 mm"
+        {
+          "fr": "Épaisseur panneaux / chants",
+          "ar": "سمك الألواح / شريط الحافة",
+          "en": "Panel / edge thickness"
+        },
+        {
+          "fr": "8–60 mm / 0,4 – 3 mm",
+          "ar": "8–60 mm / 0.4 – 3 mm",
+          "en": "8–60 mm / 0.4 – 3 mm"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "21,8 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "21,8 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "21.8 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "21.8 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "8 000 × 910 × 1 930 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "8 000 × 910 × 1 930 mm",
+          "ar": "8 000 × 910 × 1 930 mm",
+          "en": "8 000 × 910 × 1 930 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot2_fiches_techniques_plaquage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nb661ne.pdf",
     "images": [
       {
         "src": "assets/images/machines/nb661ne_main.jpg",
@@ -8699,13 +12309,13 @@ const MACHINES = [
       ],
       "ar": [
         "سرعة التغذية: 18 / 22 / 26 m/min لألواح بسمك 8–60 mm.",
-        "الميزة الرئيسية: Min. 35 mm · 2 colles.",
+        "الميزة الرئيسية: عرض من 35 مم · محطتا تغرية.",
         "وحدات تشطيب متكاملة عالية الدقة.",
         "البطاقة التقنية والفاتورة الأولية PPI عند الطلب."
       ],
       "en": [
         "Feed speed: 18 / 22 / 26 m/min for 8–60 mm panels.",
-        "Key configuration: Min. 35 mm · 2 colles.",
+        "Key configuration: Min. 35 mm · Dual glue.",
         "Full precision finishing units (pre-milling, scraping, buffing).",
         "Official PDF datasheet & PPI proforma invoice available on request."
       ]
@@ -8717,7 +12327,11 @@ const MACHINES = [
           "ar": "السرعة",
           "en": "Speed"
         },
-        "v": "18 / 22 / 26 m/min"
+        "v": {
+          "fr": "18 / 22 / 26 m/min",
+          "ar": "18 / 22 / 26 m/min",
+          "en": "18 / 22 / 26 m/min"
+        }
       },
       {
         "k": {
@@ -8725,7 +12339,11 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "Min. 35 mm · 2 colles"
+        "v": {
+          "fr": "Min. 35 mm · 2 colles",
+          "ar": "عرض من 35 مم · محطتا تغرية",
+          "en": "Min. 35 mm · Dual glue"
+        }
       },
       {
         "k": {
@@ -8733,28 +12351,64 @@ const MACHINES = [
           "ar": "القدرة / الطول",
           "en": "Power / Len."
         },
-        "v": "28,8 kW · 9 000 mm"
+        "v": {
+          "fr": "28,8 kW · 9 000 mm",
+          "ar": "28.8 kW · 9 000 mm",
+          "en": "28.8 kW · 9 000 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Vitesse d'avance",
-        "18 / 22 / 26 m/min"
+        {
+          "fr": "Vitesse d'avance",
+          "ar": "سرعة التغذية",
+          "en": "Feed speed"
+        },
+        {
+          "fr": "18 / 22 / 26 m/min",
+          "ar": "18 / 22 / 26 m/min",
+          "en": "18 / 22 / 26 m/min"
+        }
       ],
       [
-        "Épaisseur panneaux / chants",
-        "8–60 mm / 0,4 – 3 mm"
+        {
+          "fr": "Épaisseur panneaux / chants",
+          "ar": "سمك الألواح / شريط الحافة",
+          "en": "Panel / edge thickness"
+        },
+        {
+          "fr": "8–60 mm / 0,4 – 3 mm",
+          "ar": "8–60 mm / 0.4 – 3 mm",
+          "en": "8–60 mm / 0.4 – 3 mm"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "28,8 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "28,8 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "28.8 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "28.8 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "9 000 × 910 × 1 930 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "9 000 × 910 × 1 930 mm",
+          "ar": "9 000 × 910 × 1 930 mm",
+          "en": "9 000 × 910 × 1 930 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot2_fiches_techniques_plaquage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nb661mne.pdf",
     "images": [
       {
         "src": "assets/images/machines/nb661mne_main.jpg",
@@ -8840,7 +12494,11 @@ const MACHINES = [
           "ar": "السرعة",
           "en": "Speed"
         },
-        "v": "18 / 22 / 26 m/min"
+        "v": {
+          "fr": "18 / 22 / 26 m/min",
+          "ar": "18 / 22 / 26 m/min",
+          "en": "18 / 22 / 26 m/min"
+        }
       },
       {
         "k": {
@@ -8848,7 +12506,11 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "Min. 35 mm · 11 m"
+        "v": {
+          "fr": "Min. 35 mm · 11 m",
+          "ar": "عرض من 35 مم · 11 م",
+          "en": "Min. 35 mm · 11 m"
+        }
       },
       {
         "k": {
@@ -8856,28 +12518,64 @@ const MACHINES = [
           "ar": "القدرة / الطول",
           "en": "Power / Len."
         },
-        "v": "30 kW · 11 000 mm"
+        "v": {
+          "fr": "30 kW · 11 000 mm",
+          "ar": "30 kW · 11 000 mm",
+          "en": "30 kW · 11 000 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Vitesse d'avance",
-        "18 / 22 / 26 m/min"
+        {
+          "fr": "Vitesse d'avance",
+          "ar": "سرعة التغذية",
+          "en": "Feed speed"
+        },
+        {
+          "fr": "18 / 22 / 26 m/min",
+          "ar": "18 / 22 / 26 m/min",
+          "en": "18 / 22 / 26 m/min"
+        }
       ],
       [
-        "Épaisseur panneaux / chants",
-        "8–60 mm / 0,4 – 3 mm"
+        {
+          "fr": "Épaisseur panneaux / chants",
+          "ar": "سمك الألواح / شريط الحافة",
+          "en": "Panel / edge thickness"
+        },
+        {
+          "fr": "8–60 mm / 0,4 – 3 mm",
+          "ar": "8–60 mm / 0.4 – 3 mm",
+          "en": "8–60 mm / 0.4 – 3 mm"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "30 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "30 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "30 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "30 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "11 000 × 910 × 1 930 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "11 000 × 910 × 1 930 mm",
+          "ar": "11 000 × 910 × 1 930 mm",
+          "en": "11 000 × 910 × 1 930 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot2_fiches_techniques_plaquage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nb671mne.pdf",
     "images": [
       {
         "src": "assets/images/machines/nb671mne_main.jpg",
@@ -8945,13 +12643,13 @@ const MACHINES = [
       ],
       "ar": [
         "سرعة التغذية: 18 / 22 / 26 m/min لألواح بسمك 8–60 mm.",
-        "الميزة الرئيسية: Compacte 5,4 m.",
+        "الميزة الرئيسية: مدمجة 5.4 م.",
         "وحدات تشطيب متكاملة عالية الدقة.",
         "البطاقة التقنية والفاتورة الأولية PPI عند الطلب."
       ],
       "en": [
         "Feed speed: 18 / 22 / 26 m/min for 8–60 mm panels.",
-        "Key configuration: Compacte 5,4 m.",
+        "Key configuration: Compact 5.4 m.",
         "Full precision finishing units (pre-milling, scraping, buffing).",
         "Official PDF datasheet & PPI proforma invoice available on request."
       ]
@@ -8963,7 +12661,11 @@ const MACHINES = [
           "ar": "السرعة",
           "en": "Speed"
         },
-        "v": "18 / 22 / 26 m/min"
+        "v": {
+          "fr": "18 / 22 / 26 m/min",
+          "ar": "18 / 22 / 26 m/min",
+          "en": "18 / 22 / 26 m/min"
+        }
       },
       {
         "k": {
@@ -8971,7 +12673,11 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "Compacte 5,4 m"
+        "v": {
+          "fr": "Compacte 5,4 m",
+          "ar": "مدمجة 5.4 م",
+          "en": "Compact 5.4 m"
+        }
       },
       {
         "k": {
@@ -8979,28 +12685,64 @@ const MACHINES = [
           "ar": "القدرة / الطول",
           "en": "Power / Len."
         },
-        "v": "23 kW · 5 400 mm"
+        "v": {
+          "fr": "23 kW · 5 400 mm",
+          "ar": "23 kW · 5 400 mm",
+          "en": "23 kW · 5 400 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Vitesse d'avance",
-        "18 / 22 / 26 m/min"
+        {
+          "fr": "Vitesse d'avance",
+          "ar": "سرعة التغذية",
+          "en": "Feed speed"
+        },
+        {
+          "fr": "18 / 22 / 26 m/min",
+          "ar": "18 / 22 / 26 m/min",
+          "en": "18 / 22 / 26 m/min"
+        }
       ],
       [
-        "Épaisseur panneaux / chants",
-        "8–60 mm / 0,4 – 3 mm"
+        {
+          "fr": "Épaisseur panneaux / chants",
+          "ar": "سمك الألواح / شريط الحافة",
+          "en": "Panel / edge thickness"
+        },
+        {
+          "fr": "8–60 mm / 0,4 – 3 mm",
+          "ar": "8–60 mm / 0.4 – 3 mm",
+          "en": "8–60 mm / 0.4 – 3 mm"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "23 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "23 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "23 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "23 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "5 400 × 700 × 1 900 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "5 400 × 700 × 1 900 mm",
+          "ar": "5 400 × 700 × 1 900 mm",
+          "en": "5 400 × 700 × 1 900 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot2_fiches_techniques_plaquage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nb660n.pdf",
     "images": [
       {
         "src": "assets/images/machines/nb660n_main.jpg",
@@ -9068,13 +12810,13 @@ const MACHINES = [
       ],
       "ar": [
         "سرعة التغذية: 18 / 20 / 26 m/min لألواح بسمك 8–60 mm.",
-        "الميزة الرئيسية: Compacte 6,3 m · 2 fraises.",
+        "الميزة الرئيسية: مدمجة 6.3 م · محركا زوايا.",
         "وحدات تشطيب متكاملة عالية الدقة.",
         "البطاقة التقنية والفاتورة الأولية PPI عند الطلب."
       ],
       "en": [
         "Feed speed: 18 / 20 / 26 m/min for 8–60 mm panels.",
-        "Key configuration: Compacte 6,3 m · 2 fraises.",
+        "Key configuration: Compact 6.3 m · 2-motor rounding.",
         "Full precision finishing units (pre-milling, scraping, buffing).",
         "Official PDF datasheet & PPI proforma invoice available on request."
       ]
@@ -9086,7 +12828,11 @@ const MACHINES = [
           "ar": "السرعة",
           "en": "Speed"
         },
-        "v": "18 / 20 / 26 m/min"
+        "v": {
+          "fr": "18 / 20 / 26 m/min",
+          "ar": "18 / 20 / 26 m/min",
+          "en": "18 / 20 / 26 m/min"
+        }
       },
       {
         "k": {
@@ -9094,7 +12840,11 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "Compacte 6,3 m · 2 fraises"
+        "v": {
+          "fr": "Compacte 6,3 m · 2 fraises",
+          "ar": "مدمجة 6.3 م · محركا زوايا",
+          "en": "Compact 6.3 m · 2-motor rounding"
+        }
       },
       {
         "k": {
@@ -9102,28 +12852,64 @@ const MACHINES = [
           "ar": "القدرة / الطول",
           "en": "Power / Len."
         },
-        "v": "23,75 kW · 6 300 mm"
+        "v": {
+          "fr": "23,75 kW · 6 300 mm",
+          "ar": "23.75 kW · 6 300 mm",
+          "en": "23.75 kW · 6 300 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Vitesse d'avance",
-        "18 / 20 / 26 m/min"
+        {
+          "fr": "Vitesse d'avance",
+          "ar": "سرعة التغذية",
+          "en": "Feed speed"
+        },
+        {
+          "fr": "18 / 20 / 26 m/min",
+          "ar": "18 / 20 / 26 m/min",
+          "en": "18 / 20 / 26 m/min"
+        }
       ],
       [
-        "Épaisseur panneaux / chants",
-        "8–60 mm / 0,4 – 3 mm"
+        {
+          "fr": "Épaisseur panneaux / chants",
+          "ar": "سمك الألواح / شريط الحافة",
+          "en": "Panel / edge thickness"
+        },
+        {
+          "fr": "8–60 mm / 0,4 – 3 mm",
+          "ar": "8–60 mm / 0.4 – 3 mm",
+          "en": "8–60 mm / 0.4 – 3 mm"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "23,75 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "23,75 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "23.75 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "23.75 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "6 300 × 700 × 1 900 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "6 300 × 700 × 1 900 mm",
+          "ar": "6 300 × 700 × 1 900 mm",
+          "en": "6 300 × 700 × 1 900 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot2_fiches_techniques_plaquage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nb670n.pdf",
     "images": [
       {
         "src": "assets/images/machines/nb670n_main.jpg",
@@ -9166,40 +12952,40 @@ const MACHINES = [
     "in2026": true,
     "catL1": "edge-bander",
     "catL2": "single-sided-eb",
-    "catL3": "eb-auto",
+    "catL3": "eb-manual",
     "catLabel": {
-      "fr": "Plaqueuses automatiques / manuelles",
-      "ar": "ماكينات لصق الحواف",
-      "en": "Edge Bander"
+      "fr": "Plaqueuse manuelle & courbes",
+      "ar": "ماكينة لصق حواف يدوية ومنحنية",
+      "en": "Manual & Curved Edge Bander"
     },
     "subtitle": {
-      "fr": "Plaqueuse manuelle / courbes – Pièces cintrées, rayons & chants jusqu'à 80 mm",
-      "ar": "ماكينة لصق حواف يدوية للقطع المنحنية والدائرية حتى ارتفاع 80 مم",
-      "en": "Manual curved & straight edge bander – Up to 80 mm tape height"
+      "fr": "Plaqueuse de chants manuelle – Pièces droites, cintrées & rayons jusqu'à 80 mm",
+      "ar": "ماكينة لصق حواف يدوية – للقطع المستقيمة والمنحنية والدائرية حتى ارتفاع 80 مم",
+      "en": "Manual curved & straight edge bander – Straight, arched & radius parts up to 80 mm"
     },
     "summary": {
-      "fr": "Plaqueuse manuelle / courbes – Pièces cintrées, rayons & chants jusqu'à 80 mm. Construction industrielle Nanxing 2026 adaptée à la production continue (1 – 18 m/min, épaisseur panneaux jusqu'à 80 mm, puissance 2,2 kW). Fiche technique complète et facture proforma PPI disponibles sur demande.",
-      "ar": "ماكينة لصق حواف يدوية للقطع المنحنية والدائرية حتى ارتفاع 80 مم. تصميم صناعي متين من Nanxing 2026 للإنتاج المستمر (سرعة 1 – 18 m/min، سمك jusqu'à 80 mm، قدرة 2,2 kW). الفاتورة الأولية لملف PPI متوفرة عند الطلب.",
-      "en": "Manual curved & straight edge bander – Up to 80 mm tape height. Heavy-duty 2026 Nanxing industrial platform built for continuous production (1 – 18 m/min, panel thickness jusqu'à 80 mm, total power 2,2 kW). Compliant PPI proforma issued on request."
+      "fr": "Plaqueuse de chants manuelle compacte (310 kg) spécialement conçue pour les panneaux courbes, arrondis, plateaux de bureaux, angles spéciaux et pièces droites jusqu'à 80 mm de hauteur de chant. Vitesse réglable de 1 à 18 m/min et faible consommation électrique (2,2 kW).",
+      "ar": "ماكينة لصق حواف يدوية مدمجة (310 كغ) مصممة خصيصاً للألواح المنحنية والدائرية وأسطح المكاتب والقطع المستقيمة حتى ارتفاع 80 مم، مع سرعة قابلة للتعديل من 1 إلى 18 م/دقيقة واستهلاك منخفض للطاقة (2.2 كيلوواط).",
+      "en": "Compact manual edge bander (310 kg) purpose-built for curved panels, circles, office tops, special radii, and straight parts up to 80 mm edge height, with adjustable 1–18 m/min feed speed and low 2.2 kW power."
     },
     "highlights": {
       "fr": [
-        "Vitesse d'avance : 1 – 18 m/min pour panneaux jusqu'à 80 mm.",
-        "Configuration clé : Courbes · 310 kg.",
-        "Groupes de finition complets haute précision (pré-fraisage, racleurs, polissage).",
-        "Fiche technique PDF et facture proforma PPI disponibles sur demande."
+        "Plaquage manuel des formes courbes, cercles, rayons intérieurs/extérieurs et panneaux droits.",
+        "Grande hauteur de chant jusqu'à 80 mm (épaisseur de bande 0,3 à 3 mm).",
+        "Vitesse d'avance réglable en continu de 1 à 18 m/min et coupe du chant intégrée.",
+        "Format compact (310 kg, 2,2 kW) simple à prendre en main ; facture proforma PPI sur demande."
       ],
       "ar": [
-        "سرعة التغذية: 1 – 18 m/min لألواح بسمك jusqu'à 80 mm.",
-        "الميزة الرئيسية: Courbes · 310 kg.",
-        "وحدات تشطيب متكاملة عالية الدقة.",
-        "البطاقة التقنية والفاتورة الأولية PPI عند الطلب."
+        "لصق يدوي للأشكال المنحنية والدائرية والأقواس الداخلية والخارجية والألواح المستقيمة.",
+        "ارتفاع شريط حافة كبير يصل إلى 80 مم (سمك الشريط 0.3 إلى 3 مم).",
+        "سرعة تغذية قابلة للتعديل من 1 إلى 18 م/دقيقة مع قص مدمج للشريط.",
+        "تصميم مدمج (310 كغ، 2.2 كيلوواط) سهل الاستخدام؛ الفاتورة الأولية PPI عند الطلب."
       ],
       "en": [
-        "Feed speed: 1 – 18 m/min for jusqu'à 80 mm panels.",
-        "Key configuration: Courbes · 310 kg.",
-        "Full precision finishing units (pre-milling, scraping, buffing).",
-        "Official PDF datasheet & PPI proforma invoice available on request."
+        "Manual edge banding for curved shapes, circles, inner/outer radii, and straight panels.",
+        "Extra edge height capacity up to 80 mm (edge tape thickness 0.3 to 3 mm).",
+        "Continuously adjustable 1–18 m/min feed speed with integrated tape cut-off.",
+        "Compact workshop footprint (310 kg, 2.2 kW); PPI proforma invoice on request."
       ]
     },
     "keyMetrics": [
@@ -9209,75 +12995,119 @@ const MACHINES = [
           "ar": "السرعة",
           "en": "Speed"
         },
-        "v": "1 – 18 m/min"
+        "v": {
+          "fr": "1 – 18 m/min (réglable)",
+          "ar": "1 – 18 م/دقيقة (قابل للتعديل)",
+          "en": "1 – 18 m/min (adjustable)"
+        }
       },
       {
         "k": {
-          "fr": "Atout clé",
-          "ar": "الميزة",
-          "en": "Highlight"
+          "fr": "Type",
+          "ar": "النوع",
+          "en": "Type"
         },
-        "v": "Courbes · 310 kg"
+        "v": {
+          "fr": "Manuelle · Courbes & Droits",
+          "ar": "يدوية · قطع منحنية ومستقيمة",
+          "en": "Manual · Curved & Straight"
+        }
       },
       {
         "k": {
-          "fr": "Puiss. / Long.",
-          "ar": "القدرة / الطول",
-          "en": "Power / Len."
+          "fr": "Poids / Puiss.",
+          "ar": "الوزن / القدرة",
+          "en": "Weight / Power"
         },
-        "v": "2,2 kW · 1 800 mm"
+        "v": {
+          "fr": "310 kg · 2,2 kW",
+          "ar": "310 كغ · 2.2 كيلوواط",
+          "en": "310 kg · 2.2 kW"
+        }
       }
     ],
     "specs": [
       [
-        "Vitesse d'avance",
-        "1 – 18 m/min"
+        {
+          "fr": "Mode de fonctionnement",
+          "ar": "طريقة التشغيل",
+          "en": "Operation mode"
+        },
+        {
+          "fr": "Manuel (pièces courbes, rayons et droites)",
+          "ar": "يدوي (قطع منحنية، دائرية ومستقيمة)",
+          "en": "Manual (curved, radius & straight parts)"
+        }
       ],
       [
-        "Épaisseur panneaux / chants",
-        "jusqu'à 80 mm / 0,4 – 3 mm"
+        {
+          "fr": "Vitesse d'avance",
+          "ar": "سرعة التغذية",
+          "en": "Feed speed"
+        },
+        {
+          "fr": "1 – 18 m/min",
+          "ar": "1 – 18 m/min",
+          "en": "1 – 18 m/min"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "2,2 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Hauteur / Épaisseur des chants",
+          "ar": "ارتفاع / سمك شريط الحافة",
+          "en": "Edge tape height / thickness"
+        },
+        {
+          "fr": "jusqu'à 80 mm / 0,3 – 3 mm",
+          "ar": "حتى 80 مم / 0.3 – 3 مم",
+          "en": "Up to 80 mm / 0.3 – 3 mm"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "1 800 × 1 120 × 1 150 mm"
+        {
+          "fr": "Poids net",
+          "ar": "الوزن الصافي",
+          "en": "Net weight"
+        },
+        {
+          "fr": "310 kg",
+          "ar": "310 kg",
+          "en": "310 kg"
+        }
+      ],
+      [
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "2,2 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "2.2 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "2.2 kW / 380 V – 3 Ph – 50 Hz"
+        }
+      ],
+      [
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "1 800 × 1 120 × 1 150 mm",
+          "ar": "1 800 × 1 120 × 1 150 mm",
+          "en": "1 800 × 1 120 × 1 150 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot2_fiches_techniques_plaquage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_mf80s.pdf",
     "images": [
       {
         "src": "assets/images/machines/mf80s_main.jpg",
         "cap": {
-          "fr": "Vue générale — NANXING MF80S",
-          "ar": "المنظر العام — NANXING MF80S",
-          "en": "Main view — NANXING MF80S"
-        }
-      },
-      {
-        "src": "assets/images/machines/edge_bander_general.jpg",
-        "cap": {
-          "fr": "Chaîne d'entraînement à patins & support à rouleaux",
-          "ar": "سلسلة التغذية وحامل الألواح بالبكر",
-          "en": "Track-pad conveyor & roller support"
-        }
-      },
-      {
-        "src": "assets/images/machines/det_ebauto_1.jpg",
-        "cap": {
-          "fr": "Système d'encollage & pressage multi-galets",
-          "ar": "نظام التغرية والضغط متعدد البكرات",
-          "en": "Gluing unit & multi-roller pressing"
-        }
-      },
-      {
-        "src": "assets/images/machines/det_ebauto_2.jpg",
-        "cap": {
-          "fr": "Groupes de finition : affleurage, racleurs & polissage",
-          "ar": "وحدات التشطيب: التسوية، الكشط والتلميع",
-          "en": "Finishing units: trimming, scraping & buffing"
+          "fr": "Vue générale — Plaqueuse manuelle NANXING MF80S",
+          "ar": "المنظر العام — ماكينة لصق الحواف اليدوية NANXING MF80S",
+          "en": "Main view — Manual Edge Bander NANXING MF80S"
         }
       }
     ]
@@ -9314,13 +13144,13 @@ const MACHINES = [
       ],
       "ar": [
         "سرعة التغذية: 14 / 24 m/min لألواح بسمك 9–50 mm.",
-        "الميزة الرئيسية: 45° + Droit · 3 900 kg.",
+        "الميزة الرئيسية: مائل 45° + مستقيم · 3900 كغ.",
         "وحدات تشطيب متكاملة عالية الدقة.",
         "البطاقة التقنية والفاتورة الأولية PPI عند الطلب."
       ],
       "en": [
         "Feed speed: 14 / 24 m/min for 9–50 mm panels.",
-        "Key configuration: 45° + Droit · 3 900 kg.",
+        "Key configuration: 45° + Straight · 3,900 kg.",
         "Full precision finishing units (pre-milling, scraping, buffing).",
         "Official PDF datasheet & PPI proforma invoice available on request."
       ]
@@ -9332,7 +13162,11 @@ const MACHINES = [
           "ar": "السرعة",
           "en": "Speed"
         },
-        "v": "14 / 24 m/min"
+        "v": {
+          "fr": "14 / 24 m/min",
+          "ar": "14 / 24 m/min",
+          "en": "14 / 24 m/min"
+        }
       },
       {
         "k": {
@@ -9340,7 +13174,11 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "45° + Droit · 3 900 kg"
+        "v": {
+          "fr": "45° + Droit · 3 900 kg",
+          "ar": "مائل 45° + مستقيم · 3900 كغ",
+          "en": "45° + Straight · 3,900 kg"
+        }
       },
       {
         "k": {
@@ -9348,28 +13186,64 @@ const MACHINES = [
           "ar": "القدرة / الطول",
           "en": "Power / Len."
         },
-        "v": "42 kW · 9 800 mm"
+        "v": {
+          "fr": "42 kW · 9 800 mm",
+          "ar": "42 kW · 9 800 mm",
+          "en": "42 kW · 9 800 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Vitesse d'avance",
-        "14 / 24 m/min"
+        {
+          "fr": "Vitesse d'avance",
+          "ar": "سرعة التغذية",
+          "en": "Feed speed"
+        },
+        {
+          "fr": "14 / 24 m/min",
+          "ar": "14 / 24 m/min",
+          "en": "14 / 24 m/min"
+        }
       ],
       [
-        "Épaisseur panneaux / chants",
-        "9–50 mm / 0,4 – 3 mm"
+        {
+          "fr": "Épaisseur panneaux / chants",
+          "ar": "سمك الألواح / شريط الحافة",
+          "en": "Panel / edge thickness"
+        },
+        {
+          "fr": "9–50 mm / 0,4 – 3 mm",
+          "ar": "9–50 mm / 0.4 – 3 mm",
+          "en": "9–50 mm / 0.4 – 3 mm"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "42 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "42 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "42 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "42 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "9 800 × 1 050 × 1 650 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "9 800 × 1 050 × 1 650 mm",
+          "ar": "9 800 × 1 050 × 1 650 mm",
+          "en": "9 800 × 1 050 × 1 650 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot2_fiches_techniques_plaquage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nb370.pdf",
     "images": [
       {
         "src": "assets/images/machines/nb370_main.jpg",
@@ -9437,13 +13311,13 @@ const MACHINES = [
       ],
       "ar": [
         "سرعة التغذية: 14 / 16 m/min لألواح بسمك 15–25 mm.",
-        "الميزة الرئيسية: 45° Biseau · 2 810 kg.",
+        "الميزة الرئيسية: مائل 45° · 2810 كغ.",
         "وحدات تشطيب متكاملة عالية الدقة.",
         "البطاقة التقنية والفاتورة الأولية PPI عند الطلب."
       ],
       "en": [
         "Feed speed: 14 / 16 m/min for 15–25 mm panels.",
-        "Key configuration: 45° Biseau · 2 810 kg.",
+        "Key configuration: 45° Bevel · 2,810 kg.",
         "Full precision finishing units (pre-milling, scraping, buffing).",
         "Official PDF datasheet & PPI proforma invoice available on request."
       ]
@@ -9455,7 +13329,11 @@ const MACHINES = [
           "ar": "السرعة",
           "en": "Speed"
         },
-        "v": "14 / 16 m/min"
+        "v": {
+          "fr": "14 / 16 m/min",
+          "ar": "14 / 16 m/min",
+          "en": "14 / 16 m/min"
+        }
       },
       {
         "k": {
@@ -9463,7 +13341,11 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "45° Biseau · 2 810 kg"
+        "v": {
+          "fr": "45° Biseau · 2 810 kg",
+          "ar": "مائل 45° · 2810 كغ",
+          "en": "45° Bevel · 2,810 kg"
+        }
       },
       {
         "k": {
@@ -9471,28 +13353,64 @@ const MACHINES = [
           "ar": "القدرة / الطول",
           "en": "Power / Len."
         },
-        "v": "33 kW · 7 700 mm"
+        "v": {
+          "fr": "33 kW · 7 700 mm",
+          "ar": "33 kW · 7 700 mm",
+          "en": "33 kW · 7 700 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Vitesse d'avance",
-        "14 / 16 m/min"
+        {
+          "fr": "Vitesse d'avance",
+          "ar": "سرعة التغذية",
+          "en": "Feed speed"
+        },
+        {
+          "fr": "14 / 16 m/min",
+          "ar": "14 / 16 m/min",
+          "en": "14 / 16 m/min"
+        }
       ],
       [
-        "Épaisseur panneaux / chants",
-        "15–25 mm / 0,4 – 3 mm"
+        {
+          "fr": "Épaisseur panneaux / chants",
+          "ar": "سمك الألواح / شريط الحافة",
+          "en": "Panel / edge thickness"
+        },
+        {
+          "fr": "15–25 mm / 0,4 – 3 mm",
+          "ar": "15–25 mm / 0.4 – 3 mm",
+          "en": "15–25 mm / 0.4 – 3 mm"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "33 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "33 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "33 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "33 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "7 700 × 1 050 × 1 650 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "7 700 × 1 050 × 1 650 mm",
+          "ar": "7 700 × 1 050 × 1 650 mm",
+          "en": "7 700 × 1 050 × 1 650 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot2_fiches_techniques_plaquage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nb360.pdf",
     "images": [
       {
         "src": "assets/images/machines/nb360_main.jpg",
@@ -9560,13 +13478,13 @@ const MACHINES = [
       ],
       "ar": [
         "سرعة التغذية: 8 m/min لألواح بسمك 9–50 mm.",
-        "الميزة الرئيسية: Profils J / C · 5 900 kg.",
+        "الميزة الرئيسية: بروفايلات J و C · 5900 كغ.",
         "وحدات تشطيب متكاملة عالية الدقة.",
         "البطاقة التقنية والفاتورة الأولية PPI عند الطلب."
       ],
       "en": [
         "Feed speed: 8 m/min for 9–50 mm panels.",
-        "Key configuration: Profils J / C · 5 900 kg.",
+        "Key configuration: J / C Profiles · 5,900 kg.",
         "Full precision finishing units (pre-milling, scraping, buffing).",
         "Official PDF datasheet & PPI proforma invoice available on request."
       ]
@@ -9578,7 +13496,11 @@ const MACHINES = [
           "ar": "السرعة",
           "en": "Speed"
         },
-        "v": "8 m/min"
+        "v": {
+          "fr": "8 m/min",
+          "ar": "8 m/min",
+          "en": "8 m/min"
+        }
       },
       {
         "k": {
@@ -9586,7 +13508,11 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "Profils J / C · 5 900 kg"
+        "v": {
+          "fr": "Profils J / C · 5 900 kg",
+          "ar": "بروفايلات J و C · 5900 كغ",
+          "en": "J / C Profiles · 5,900 kg"
+        }
       },
       {
         "k": {
@@ -9594,28 +13520,64 @@ const MACHINES = [
           "ar": "القدرة / الطول",
           "en": "Power / Len."
         },
-        "v": "68 kW · 11 000 mm"
+        "v": {
+          "fr": "68 kW · 11 000 mm",
+          "ar": "68 kW · 11 000 mm",
+          "en": "68 kW · 11 000 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Vitesse d'avance",
-        "8 m/min"
+        {
+          "fr": "Vitesse d'avance",
+          "ar": "سرعة التغذية",
+          "en": "Feed speed"
+        },
+        {
+          "fr": "8 m/min",
+          "ar": "8 m/min",
+          "en": "8 m/min"
+        }
       ],
       [
-        "Épaisseur panneaux / chants",
-        "9–50 mm / 0,4 – 3 mm"
+        {
+          "fr": "Épaisseur panneaux / chants",
+          "ar": "سمك الألواح / شريط الحافة",
+          "en": "Panel / edge thickness"
+        },
+        {
+          "fr": "9–50 mm / 0,4 – 3 mm",
+          "ar": "9–50 mm / 0.4 – 3 mm",
+          "en": "9–50 mm / 0.4 – 3 mm"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "68 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "68 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "68 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "68 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "11 000 × 1 000 × 1 940 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "11 000 × 1 000 × 1 940 mm",
+          "ar": "11 000 × 1 000 × 1 940 mm",
+          "en": "11 000 × 1 000 × 1 940 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot2_fiches_techniques_plaquage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nb380.pdf",
     "images": [
       {
         "src": "assets/images/machines/nb380_main.jpg",
@@ -9683,13 +13645,13 @@ const MACHINES = [
       ],
       "ar": [
         "سرعة التغذية: 10 m/min لألواح بسمك 25–60 mm.",
-        "الميزة الرئيسية: 25–60 mm · 1/4 & 1/2 rond.",
+        "الميزة الرئيسية: 25–60 مم · ربع ونصف دائرة.",
         "وحدات تشطيب متكاملة عالية الدقة.",
         "البطاقة التقنية والفاتورة الأولية PPI عند الطلب."
       ],
       "en": [
         "Feed speed: 10 m/min for 25–60 mm panels.",
-        "Key configuration: 25–60 mm · 1/4 & 1/2 rond.",
+        "Key configuration: 25–60 mm · 1/4 & 1/2 round.",
         "Full precision finishing units (pre-milling, scraping, buffing).",
         "Official PDF datasheet & PPI proforma invoice available on request."
       ]
@@ -9701,7 +13663,11 @@ const MACHINES = [
           "ar": "السرعة",
           "en": "Speed"
         },
-        "v": "10 m/min"
+        "v": {
+          "fr": "10 m/min",
+          "ar": "10 m/min",
+          "en": "10 m/min"
+        }
       },
       {
         "k": {
@@ -9709,7 +13675,11 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "25–60 mm · 1/4 & 1/2 rond"
+        "v": {
+          "fr": "25–60 mm · 1/4 & 1/2 rond",
+          "ar": "25–60 مم · ربع ونصف دائرة",
+          "en": "25–60 mm · 1/4 & 1/2 round"
+        }
       },
       {
         "k": {
@@ -9717,28 +13687,64 @@ const MACHINES = [
           "ar": "القدرة / الطول",
           "en": "Power / Len."
         },
-        "v": "31 kW · 7 570 mm"
+        "v": {
+          "fr": "31 kW · 7 570 mm",
+          "ar": "31 kW · 7 570 mm",
+          "en": "31 kW · 7 570 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Vitesse d'avance",
-        "10 m/min"
+        {
+          "fr": "Vitesse d'avance",
+          "ar": "سرعة التغذية",
+          "en": "Feed speed"
+        },
+        {
+          "fr": "10 m/min",
+          "ar": "10 m/min",
+          "en": "10 m/min"
+        }
       ],
       [
-        "Épaisseur panneaux / chants",
-        "25–60 mm / 0,4 – 3 mm"
+        {
+          "fr": "Épaisseur panneaux / chants",
+          "ar": "سمك الألواح / شريط الحافة",
+          "en": "Panel / edge thickness"
+        },
+        {
+          "fr": "25–60 mm / 0,4 – 3 mm",
+          "ar": "25–60 mm / 0.4 – 3 mm",
+          "en": "25–60 mm / 0.4 – 3 mm"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "31 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "31 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "31 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "31 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "7 570 × 1 000 × 1 850 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "7 570 × 1 000 × 1 850 mm",
+          "ar": "7 570 × 1 000 × 1 850 mm",
+          "en": "7 570 × 1 000 × 1 850 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot2_fiches_techniques_plaquage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nb380d.pdf",
     "images": [
       {
         "src": "assets/images/machines/nb380d_main.jpg",
@@ -9806,13 +13812,13 @@ const MACHINES = [
       ],
       "ar": [
         "سرعة التغذية: 14–24 m/min لألواح بسمك 9–60 mm.",
-        "الميزة الرئيسية: Nid d'abeille Alu.",
+        "الميزة الرئيسية: ألواح قرص العسل الألمنيوم.",
         "وحدات تشطيب متكاملة عالية الدقة.",
         "البطاقة التقنية والفاتورة الأولية PPI عند الطلب."
       ],
       "en": [
         "Feed speed: 14–24 m/min for 9–60 mm panels.",
-        "Key configuration: Nid d'abeille Alu.",
+        "Key configuration: Aluminum Honeycomb.",
         "Full precision finishing units (pre-milling, scraping, buffing).",
         "Official PDF datasheet & PPI proforma invoice available on request."
       ]
@@ -9824,7 +13830,11 @@ const MACHINES = [
           "ar": "السرعة",
           "en": "Speed"
         },
-        "v": "14–24 m/min"
+        "v": {
+          "fr": "14–24 m/min",
+          "ar": "14–24 m/min",
+          "en": "14–24 m/min"
+        }
       },
       {
         "k": {
@@ -9832,7 +13842,11 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "Nid d'abeille Alu"
+        "v": {
+          "fr": "Nid d'abeille Alu",
+          "ar": "ألواح قرص العسل الألمنيوم",
+          "en": "Aluminum Honeycomb"
+        }
       },
       {
         "k": {
@@ -9840,28 +13854,64 @@ const MACHINES = [
           "ar": "القدرة / الطول",
           "en": "Power / Len."
         },
-        "v": "37,5 + 10 kW · 8 950 mm"
+        "v": {
+          "fr": "37,5 + 10 kW · 8 950 mm",
+          "ar": "37.5 + 10 kW · 8 950 mm",
+          "en": "37.5 + 10 kW · 8 950 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Vitesse d'avance",
-        "14–24 m/min"
+        {
+          "fr": "Vitesse d'avance",
+          "ar": "سرعة التغذية",
+          "en": "Feed speed"
+        },
+        {
+          "fr": "14–24 m/min",
+          "ar": "14–24 m/min",
+          "en": "14–24 m/min"
+        }
       ],
       [
-        "Épaisseur panneaux / chants",
-        "9–60 mm / 0,4 – 3 mm"
+        {
+          "fr": "Épaisseur panneaux / chants",
+          "ar": "سمك الألواح / شريط الحافة",
+          "en": "Panel / edge thickness"
+        },
+        {
+          "fr": "9–60 mm / 0,4 – 3 mm",
+          "ar": "9–60 mm / 0.4 – 3 mm",
+          "en": "9–60 mm / 0.4 – 3 mm"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "37,5 + 10 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "37,5 + 10 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "37.5 + 10 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "37.5 + 10 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "8 950 × 850 × 1 850 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "8 950 × 850 × 1 850 mm",
+          "ar": "8 950 × 850 × 1 850 mm",
+          "en": "8 950 × 850 × 1 850 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot2_fiches_techniques_plaquage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nbf371.pdf",
     "images": [
       {
         "src": "assets/images/machines/nbf371_main.jpg",
@@ -9917,8 +13967,8 @@ const MACHINES = [
     },
     "summary": {
       "fr": "Plaqueuse spécialisée pour portes à feuillure / deux vantaux (profil en L). Construction industrielle Nanxing 2026 adaptée à la production continue (12 / 16 / 20 m/min, épaisseur panneaux Portes en L, puissance 52 kW). Fiche technique complète et facture proforma PPI disponibles sur demande.",
-      "ar": "ماكينة لصق حواف مخصصة للأبواب ذات الإفريز (شكل L). تصميم صناعي متين من Nanxing 2026 للإنتاج المستمر (سرعة 12 / 16 / 20 m/min، سمك Portes en L، قدرة 52 kW). الفاتورة الأولية لملف PPI متوفرة عند الطلب.",
-      "en": "Dedicated edge bander for rebated / L-shape doors. Heavy-duty 2026 Nanxing industrial platform built for continuous production (12 / 16 / 20 m/min, panel thickness Portes en L, total power 52 kW). Compliant PPI proforma issued on request."
+      "ar": "ماكينة لصق حواف مخصصة للأبواب ذات الإفريز (شكل L). تصميم صناعي متين من Nanxing 2026 للإنتاج المستمر (سرعة 12 / 16 / 20 m/min، سمك أبواب بشكل L، قدرة 52 kW). الفاتورة الأولية لملف PPI متوفرة عند الطلب.",
+      "en": "Dedicated edge bander for rebated / L-shape doors. Heavy-duty 2026 Nanxing industrial platform built for continuous production (12 / 16 / 20 m/min, panel thickness L-shape doors, total power 52 kW). Compliant PPI proforma issued on request."
     },
     "highlights": {
       "fr": [
@@ -9928,14 +13978,14 @@ const MACHINES = [
         "Fiche technique PDF et facture proforma PPI disponibles sur demande."
       ],
       "ar": [
-        "سرعة التغذية: 12 / 16 / 20 m/min لألواح بسمك Portes en L.",
-        "الميزة الرئيسية: Portes en L · 6 480 kg.",
+        "سرعة التغذية: 12 / 16 / 20 m/min لألواح بسمك أبواب بشكل L.",
+        "الميزة الرئيسية: أبواب بشكل L · 6480 كغ.",
         "وحدات تشطيب متكاملة عالية الدقة.",
         "البطاقة التقنية والفاتورة الأولية PPI عند الطلب."
       ],
       "en": [
-        "Feed speed: 12 / 16 / 20 m/min for Portes en L panels.",
-        "Key configuration: Portes en L · 6 480 kg.",
+        "Feed speed: 12 / 16 / 20 m/min for L-shape doors panels.",
+        "Key configuration: L-shape doors · 6,480 kg.",
         "Full precision finishing units (pre-milling, scraping, buffing).",
         "Official PDF datasheet & PPI proforma invoice available on request."
       ]
@@ -9947,7 +13997,11 @@ const MACHINES = [
           "ar": "السرعة",
           "en": "Speed"
         },
-        "v": "12 / 16 / 20 m/min"
+        "v": {
+          "fr": "12 / 16 / 20 m/min",
+          "ar": "12 / 16 / 20 m/min",
+          "en": "12 / 16 / 20 m/min"
+        }
       },
       {
         "k": {
@@ -9955,7 +14009,11 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "Portes en L · 6 480 kg"
+        "v": {
+          "fr": "Portes en L · 6 480 kg",
+          "ar": "أبواب بشكل L · 6480 كغ",
+          "en": "L-shape doors · 6,480 kg"
+        }
       },
       {
         "k": {
@@ -9963,28 +14021,64 @@ const MACHINES = [
           "ar": "القدرة / الطول",
           "en": "Power / Len."
         },
-        "v": "52 kW · 11 200 mm"
+        "v": {
+          "fr": "52 kW · 11 200 mm",
+          "ar": "52 kW · 11 200 mm",
+          "en": "52 kW · 11 200 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Vitesse d'avance",
-        "12 / 16 / 20 m/min"
+        {
+          "fr": "Vitesse d'avance",
+          "ar": "سرعة التغذية",
+          "en": "Feed speed"
+        },
+        {
+          "fr": "12 / 16 / 20 m/min",
+          "ar": "12 / 16 / 20 m/min",
+          "en": "12 / 16 / 20 m/min"
+        }
       ],
       [
-        "Épaisseur panneaux / chants",
-        "Portes en L / 0,4 – 3 mm"
+        {
+          "fr": "Épaisseur panneaux / chants",
+          "ar": "سمك الألواح / شريط الحافة",
+          "en": "Panel / edge thickness"
+        },
+        {
+          "fr": "Portes en L / 0,4 – 3 mm",
+          "ar": "أبواب بشكل L / 0.4 – 3 مم",
+          "en": "L-shape doors / 0.4 – 3 mm"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "52 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "52 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "52 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "52 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "11 200 × 1 050 × 1 850 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "11 200 × 1 050 × 1 850 mm",
+          "ar": "11 200 × 1 050 × 1 850 mm",
+          "en": "11 200 × 1 050 × 1 850 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot2_fiches_techniques_plaquage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nbm360.pdf",
     "images": [
       {
         "src": "assets/images/machines/nbm360_main.jpg",
@@ -10052,13 +14146,13 @@ const MACHINES = [
       ],
       "ar": [
         "سرعة التغذية: 20 – 50 m/min لألواح بسمك 9–60 mm.",
-        "الميزة الرئيسية: Double Face · 50 m/min.",
+        "الميزة الرئيسية: ثنائي الجانب · 50 م/دقيقة.",
         "وحدات تشطيب متكاملة عالية الدقة.",
         "البطاقة التقنية والفاتورة الأولية PPI عند الطلب."
       ],
       "en": [
         "Feed speed: 20 – 50 m/min for 9–60 mm panels.",
-        "Key configuration: Double Face · 50 m/min.",
+        "Key configuration: Double-Sided · 50 m/min.",
         "Full precision finishing units (pre-milling, scraping, buffing).",
         "Official PDF datasheet & PPI proforma invoice available on request."
       ]
@@ -10070,7 +14164,11 @@ const MACHINES = [
           "ar": "السرعة",
           "en": "Speed"
         },
-        "v": "20 – 50 m/min"
+        "v": {
+          "fr": "20 – 50 m/min",
+          "ar": "20 – 50 m/min",
+          "en": "20 – 50 m/min"
+        }
       },
       {
         "k": {
@@ -10078,7 +14176,11 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "Double Face · 50 m/min"
+        "v": {
+          "fr": "Double Face · 50 m/min",
+          "ar": "ثنائي الجانب · 50 م/دقيقة",
+          "en": "Double-Sided · 50 m/min"
+        }
       },
       {
         "k": {
@@ -10086,28 +14188,64 @@ const MACHINES = [
           "ar": "القدرة / الطول",
           "en": "Power / Len."
         },
-        "v": "167 kW · 13 265 mm"
+        "v": {
+          "fr": "167 kW · 13 265 mm",
+          "ar": "167 kW · 13 265 mm",
+          "en": "167 kW · 13 265 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Vitesse d'avance",
-        "20 – 50 m/min"
+        {
+          "fr": "Vitesse d'avance",
+          "ar": "سرعة التغذية",
+          "en": "Feed speed"
+        },
+        {
+          "fr": "20 – 50 m/min",
+          "ar": "20 – 50 m/min",
+          "en": "20 – 50 m/min"
+        }
       ],
       [
-        "Épaisseur panneaux / chants",
-        "9–60 mm / 0,4 – 3 mm"
+        {
+          "fr": "Épaisseur panneaux / chants",
+          "ar": "سمك الألواح / شريط الحافة",
+          "en": "Panel / edge thickness"
+        },
+        {
+          "fr": "9–60 mm / 0,4 – 3 mm",
+          "ar": "9–60 mm / 0.4 – 3 mm",
+          "en": "9–60 mm / 0.4 – 3 mm"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "167 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "167 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "167 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "167 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "13 265 × 4 960 × 1 950 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "13 265 × 4 960 × 1 950 mm",
+          "ar": "13 265 × 4 960 × 1 950 mm",
+          "en": "13 265 × 4 960 × 1 950 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot2_fiches_techniques_plaquage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nbg980hls.pdf",
     "images": [
       {
         "src": "assets/images/machines/nbg980hls_main.jpg",
@@ -10175,13 +14313,13 @@ const MACHINES = [
       ],
       "ar": [
         "سرعة التغذية: 20 / 22 / 24 m/min لألواح بسمك 9–60 mm.",
-        "الميزة الرئيسية: Double Face · 12 350 kg.",
+        "الميزة الرئيسية: ثنائي الجانب · 12350 كغ.",
         "وحدات تشطيب متكاملة عالية الدقة.",
         "البطاقة التقنية والفاتورة الأولية PPI عند الطلب."
       ],
       "en": [
         "Feed speed: 20 / 22 / 24 m/min for 9–60 mm panels.",
-        "Key configuration: Double Face · 12 350 kg.",
+        "Key configuration: Double-Sided · 12,350 kg.",
         "Full precision finishing units (pre-milling, scraping, buffing).",
         "Official PDF datasheet & PPI proforma invoice available on request."
       ]
@@ -10193,7 +14331,11 @@ const MACHINES = [
           "ar": "السرعة",
           "en": "Speed"
         },
-        "v": "20 / 22 / 24 m/min"
+        "v": {
+          "fr": "20 / 22 / 24 m/min",
+          "ar": "20 / 22 / 24 m/min",
+          "en": "20 / 22 / 24 m/min"
+        }
       },
       {
         "k": {
@@ -10201,7 +14343,11 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "Double Face · 12 350 kg"
+        "v": {
+          "fr": "Double Face · 12 350 kg",
+          "ar": "ثنائي الجانب · 12350 كغ",
+          "en": "Double-Sided · 12,350 kg"
+        }
       },
       {
         "k": {
@@ -10209,28 +14355,64 @@ const MACHINES = [
           "ar": "القدرة / الطول",
           "en": "Power / Len."
         },
-        "v": "55 kW · 9 500 mm"
+        "v": {
+          "fr": "55 kW · 9 500 mm",
+          "ar": "55 kW · 9 500 mm",
+          "en": "55 kW · 9 500 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Vitesse d'avance",
-        "20 / 22 / 24 m/min"
+        {
+          "fr": "Vitesse d'avance",
+          "ar": "سرعة التغذية",
+          "en": "Feed speed"
+        },
+        {
+          "fr": "20 / 22 / 24 m/min",
+          "ar": "20 / 22 / 24 m/min",
+          "en": "20 / 22 / 24 m/min"
+        }
       ],
       [
-        "Épaisseur panneaux / chants",
-        "9–60 mm / 0,4 – 3 mm"
+        {
+          "fr": "Épaisseur panneaux / chants",
+          "ar": "سمك الألواح / شريط الحافة",
+          "en": "Panel / edge thickness"
+        },
+        {
+          "fr": "9–60 mm / 0,4 – 3 mm",
+          "ar": "9–60 mm / 0.4 – 3 mm",
+          "en": "9–60 mm / 0.4 – 3 mm"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "55 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "55 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "55 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "55 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Dimensions hors tout",
-        "9 500 × 4 400 × 1 950 mm"
+        {
+          "fr": "Dimensions hors tout",
+          "ar": "الأبعاد الخارجية (طول × عرض × ارتفاع)",
+          "en": "Overall dimensions"
+        },
+        {
+          "fr": "9 500 × 4 400 × 1 950 mm",
+          "ar": "9 500 × 4 400 × 1 950 mm",
+          "en": "9 500 × 4 400 × 1 950 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot2_fiches_techniques_plaquage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nb960l.pdf",
     "images": [
       {
         "src": "assets/images/machines/nb960l_main.jpg",
@@ -10297,13 +14479,13 @@ const MACHINES = [
         "Facture proforma PPI et étude technique fournies sur demande."
       ],
       "ar": [
-        "التكوين الرئيسي: 2 blocs sup. + 1 inf. (compact 3,96 m).",
+        "التكوين الرئيسي: وحدتان علويتان + سفلية (مدمجة 3.96 م).",
         "توافق كامل مع معايير صناعة الأثاث (مسافة 32 مم وصيغ CNC).",
         "صلابة ميكانيكية عالية وسهولة في الصيانة.",
         "فاتورة أولية PPI ودراسة تقنية عند الطلب."
       ],
       "en": [
-        "Key configuration: 2 blocs sup. + 1 inf. (compact 3,96 m).",
+        "Key configuration: 2 top + 1 bottom block (compact 3.96 m).",
         "Full furniture industry compatibility (32 mm pitch; open CAD/CAM formats on CNC models).",
         "Heavy-duty frame rigidity and low maintenance.",
         "Official PPI proforma invoice and workshop sizing on request."
@@ -10316,7 +14498,11 @@ const MACHINES = [
           "ar": "التكوين",
           "en": "Config"
         },
-        "v": "2 blocs sup. + 1 inf. (compact 3,96 m)"
+        "v": {
+          "fr": "2 blocs sup. + 1 inf. (compact 3,96 m)",
+          "ar": "وحدتان علويتان + سفلية (مدمجة 3.96 م)",
+          "en": "2 top + 1 bottom block (compact 3.96 m)"
+        }
       },
       {
         "k": {
@@ -10324,7 +14510,11 @@ const MACHINES = [
           "ar": "القدرة",
           "en": "Power"
         },
-        "v": "23,68 kW"
+        "v": {
+          "fr": "23,68 kW",
+          "ar": "23.68 kW",
+          "en": "23.68 kW"
+        }
       },
       {
         "k": {
@@ -10332,24 +14522,52 @@ const MACHINES = [
           "ar": "الأبعاد",
           "en": "Size"
         },
-        "v": "3 962 × 3 010 mm"
+        "v": {
+          "fr": "3 962 × 3 010 mm",
+          "ar": "3 962 × 3 010 mm",
+          "en": "3 962 × 3 010 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Configuration clé",
-        "2 blocs sup. + 1 inf. (compact 3,96 m)"
+        {
+          "fr": "Configuration clé",
+          "ar": "التكوين الرئيسي",
+          "en": "Key configuration"
+        },
+        {
+          "fr": "2 blocs sup. + 1 inf. (compact 3,96 m)",
+          "ar": "وحدتان علويتان + سفلية (مدمجة 3.96 م)",
+          "en": "2 top + 1 bottom block (compact 3.96 m)"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "23,68 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "23,68 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "23.68 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "23.68 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Encombrement indicatif",
-        "3 962 × 3 010 mm"
+        {
+          "fr": "Encombrement indicatif",
+          "ar": "الأبعاد التقريبية",
+          "en": "Approx. footprint"
+        },
+        {
+          "fr": "3 962 × 3 010 mm",
+          "ar": "3 962 × 3 010 mm",
+          "en": "3 962 × 3 010 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot3_fiches_techniques_percage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nd612ed.pdf",
     "images": [
       {
         "src": "assets/images/machines/nd612ed_main.jpg",
@@ -10408,13 +14626,13 @@ const MACHINES = [
         "Facture proforma PPI et étude technique fournies sur demande."
       ],
       "ar": [
-        "التكوين الرئيسي: 19V sup. + 9V inf. + 2×3,5 kW.",
+        "التكوين الرئيسي: 19 ريشة علوية + 9 سفلية + 2×3.5 كيلوواط.",
         "توافق كامل مع معايير صناعة الأثاث (مسافة 32 مم وصيغ CNC).",
         "صلابة ميكانيكية عالية وسهولة في الصيانة.",
         "فاتورة أولية PPI ودراسة تقنية عند الطلب."
       ],
       "en": [
-        "Key configuration: 19V sup. + 9V inf. + 2×3,5 kW.",
+        "Key configuration: 19V top + 9V bottom + 2×3.5 kW.",
         "Full furniture industry compatibility (32 mm pitch; open CAD/CAM formats on CNC models).",
         "Heavy-duty frame rigidity and low maintenance.",
         "Official PPI proforma invoice and workshop sizing on request."
@@ -10427,7 +14645,11 @@ const MACHINES = [
           "ar": "التكوين",
           "en": "Config"
         },
-        "v": "19V sup. + 9V inf. + 2×3,5 kW"
+        "v": {
+          "fr": "19V sup. + 9V inf. + 2×3,5 kW",
+          "ar": "19 ريشة علوية + 9 سفلية + 2×3.5 كيلوواط",
+          "en": "19V top + 9V bottom + 2×3.5 kW"
+        }
       },
       {
         "k": {
@@ -10435,7 +14657,11 @@ const MACHINES = [
           "ar": "القدرة",
           "en": "Power"
         },
-        "v": "18,03 kW"
+        "v": {
+          "fr": "18,03 kW",
+          "ar": "18.03 kW",
+          "en": "18.03 kW"
+        }
       },
       {
         "k": {
@@ -10443,24 +14669,52 @@ const MACHINES = [
           "ar": "الأبعاد",
           "en": "Size"
         },
-        "v": "6 150 × 2 275 mm"
+        "v": {
+          "fr": "6 150 × 2 275 mm",
+          "ar": "6 150 × 2 275 mm",
+          "en": "6 150 × 2 275 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Configuration clé",
-        "19V sup. + 9V inf. + 2×3,5 kW"
+        {
+          "fr": "Configuration clé",
+          "ar": "التكوين الرئيسي",
+          "en": "Key configuration"
+        },
+        {
+          "fr": "19V sup. + 9V inf. + 2×3,5 kW",
+          "ar": "19 ريشة علوية + 9 سفلية + 2×3.5 كيلوواط",
+          "en": "19V top + 9V bottom + 2×3.5 kW"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "18,03 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "18,03 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "18.03 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "18.03 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Encombrement indicatif",
-        "6 150 × 2 275 mm"
+        {
+          "fr": "Encombrement indicatif",
+          "ar": "الأبعاد التقريبية",
+          "en": "Approx. footprint"
+        },
+        {
+          "fr": "6 150 × 2 275 mm",
+          "ar": "6 150 × 2 275 mm",
+          "en": "6 150 × 2 275 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot3_fiches_techniques_percage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nd612.pdf",
     "images": [
       {
         "src": "assets/images/machines/nd612_main.jpg",
@@ -10519,13 +14773,13 @@ const MACHINES = [
         "Facture proforma PPI et étude technique fournies sur demande."
       ],
       "ar": [
-        "التكوين الرئيسي: 19×2 V sup. + 9V inf..",
+        "التكوين الرئيسي: 19×2 ريشة علوية + 9 سفلية.",
         "توافق كامل مع معايير صناعة الأثاث (مسافة 32 مم وصيغ CNC).",
         "صلابة ميكانيكية عالية وسهولة في الصيانة.",
         "فاتورة أولية PPI ودراسة تقنية عند الطلب."
       ],
       "en": [
-        "Key configuration: 19×2 V sup. + 9V inf..",
+        "Key configuration: 19×2 V top + 9V bottom.",
         "Full furniture industry compatibility (32 mm pitch; open CAD/CAM formats on CNC models).",
         "Heavy-duty frame rigidity and low maintenance.",
         "Official PPI proforma invoice and workshop sizing on request."
@@ -10538,7 +14792,11 @@ const MACHINES = [
           "ar": "التكوين",
           "en": "Config"
         },
-        "v": "19×2 V sup. + 9V inf."
+        "v": {
+          "fr": "19×2 V sup. + 9V inf.",
+          "ar": "19×2 ريشة علوية + 9 سفلية",
+          "en": "19×2 V top + 9V bottom"
+        }
       },
       {
         "k": {
@@ -10546,7 +14804,11 @@ const MACHINES = [
           "ar": "القدرة",
           "en": "Power"
         },
-        "v": "21,93 kW"
+        "v": {
+          "fr": "21,93 kW",
+          "ar": "21.93 kW",
+          "en": "21.93 kW"
+        }
       },
       {
         "k": {
@@ -10554,24 +14816,52 @@ const MACHINES = [
           "ar": "الأبعاد",
           "en": "Size"
         },
-        "v": "6 150 × 3 010 mm"
+        "v": {
+          "fr": "6 150 × 3 010 mm",
+          "ar": "6 150 × 3 010 mm",
+          "en": "6 150 × 3 010 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Configuration clé",
-        "19×2 V sup. + 9V inf."
+        {
+          "fr": "Configuration clé",
+          "ar": "التكوين الرئيسي",
+          "en": "Key configuration"
+        },
+        {
+          "fr": "19×2 V sup. + 9V inf.",
+          "ar": "19×2 ريشة علوية + 9 سفلية",
+          "en": "19×2 V top + 9V bottom"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "21,93 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "21,93 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "21.93 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "21.93 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Encombrement indicatif",
-        "6 150 × 3 010 mm"
+        {
+          "fr": "Encombrement indicatif",
+          "ar": "الأبعاد التقريبية",
+          "en": "Approx. footprint"
+        },
+        {
+          "fr": "6 150 × 3 010 mm",
+          "ar": "6 150 × 3 010 mm",
+          "en": "6 150 × 3 010 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot3_fiches_techniques_percage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nd612d.pdf",
     "images": [
       {
         "src": "assets/images/machines/nd612d_main.jpg",
@@ -10630,13 +14920,13 @@ const MACHINES = [
         "Facture proforma PPI et étude technique fournies sur demande."
       ],
       "ar": [
-        "التكوين الرئيسي: Traversant · 19×2 V + 9V.",
+        "التكوين الرئيسي: تمرير مستمر · 19×2 علوية + 9 سفلية.",
         "توافق كامل مع معايير صناعة الأثاث (مسافة 32 مم وصيغ CNC).",
         "صلابة ميكانيكية عالية وسهولة في الصيانة.",
         "فاتورة أولية PPI ودراسة تقنية عند الطلب."
       ],
       "en": [
-        "Key configuration: Traversant · 19×2 V + 9V.",
+        "Key configuration: Throughfeed · 19×2 V + 9V.",
         "Full furniture industry compatibility (32 mm pitch; open CAD/CAM formats on CNC models).",
         "Heavy-duty frame rigidity and low maintenance.",
         "Official PPI proforma invoice and workshop sizing on request."
@@ -10649,7 +14939,11 @@ const MACHINES = [
           "ar": "التكوين",
           "en": "Config"
         },
-        "v": "Traversant · 19×2 V + 9V"
+        "v": {
+          "fr": "Traversant · 19×2 V + 9V",
+          "ar": "تمرير مستمر · 19×2 علوية + 9 سفلية",
+          "en": "Throughfeed · 19×2 V + 9V"
+        }
       },
       {
         "k": {
@@ -10657,7 +14951,11 @@ const MACHINES = [
           "ar": "القدرة",
           "en": "Power"
         },
-        "v": "24,18 kW"
+        "v": {
+          "fr": "24,18 kW",
+          "ar": "24.18 kW",
+          "en": "24.18 kW"
+        }
       },
       {
         "k": {
@@ -10665,24 +14963,52 @@ const MACHINES = [
           "ar": "الأبعاد",
           "en": "Size"
         },
-        "v": "7 440 × 3 010 mm"
+        "v": {
+          "fr": "7 440 × 3 010 mm",
+          "ar": "7 440 × 3 010 mm",
+          "en": "7 440 × 3 010 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Configuration clé",
-        "Traversant · 19×2 V + 9V"
+        {
+          "fr": "Configuration clé",
+          "ar": "التكوين الرئيسي",
+          "en": "Key configuration"
+        },
+        {
+          "fr": "Traversant · 19×2 V + 9V",
+          "ar": "تمرير مستمر · 19×2 علوية + 9 سفلية",
+          "en": "Throughfeed · 19×2 V + 9V"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "24,18 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "24,18 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "24.18 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "24.18 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Encombrement indicatif",
-        "7 440 × 3 010 mm"
+        {
+          "fr": "Encombrement indicatif",
+          "ar": "الأبعاد التقريبية",
+          "en": "Approx. footprint"
+        },
+        {
+          "fr": "7 440 × 3 010 mm",
+          "ar": "7 440 × 3 010 mm",
+          "en": "7 440 × 3 010 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot3_fiches_techniques_percage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nd612dl.pdf",
     "images": [
       {
         "src": "assets/images/machines/nd612dl_main.jpg",
@@ -10741,13 +15067,13 @@ const MACHINES = [
         "Facture proforma PPI et étude technique fournies sur demande."
       ],
       "ar": [
-        "التكوين الرئيسي: Traversant · Axe C + ATC 8+2.",
+        "التكوين الرئيسي: تمرير مستمر · محور C + ATC 8+2.",
         "توافق كامل مع معايير صناعة الأثاث (مسافة 32 مم وصيغ CNC).",
         "صلابة ميكانيكية عالية وسهولة في الصيانة.",
         "فاتورة أولية PPI ودراسة تقنية عند الطلب."
       ],
       "en": [
-        "Key configuration: Traversant · Axe C + ATC 8+2.",
+        "Key configuration: Throughfeed · C-Axis + ATC 8+2.",
         "Full furniture industry compatibility (32 mm pitch; open CAD/CAM formats on CNC models).",
         "Heavy-duty frame rigidity and low maintenance.",
         "Official PPI proforma invoice and workshop sizing on request."
@@ -10760,7 +15086,11 @@ const MACHINES = [
           "ar": "التكوين",
           "en": "Config"
         },
-        "v": "Traversant · Axe C + ATC 8+2"
+        "v": {
+          "fr": "Traversant · Axe C + ATC 8+2",
+          "ar": "تمرير مستمر · محور C + ATC 8+2",
+          "en": "Throughfeed · C-Axis + ATC 8+2"
+        }
       },
       {
         "k": {
@@ -10768,7 +15098,11 @@ const MACHINES = [
           "ar": "القدرة",
           "en": "Power"
         },
-        "v": "32,08 kW"
+        "v": {
+          "fr": "32,08 kW",
+          "ar": "32.08 kW",
+          "en": "32.08 kW"
+        }
       },
       {
         "k": {
@@ -10776,24 +15110,52 @@ const MACHINES = [
           "ar": "الأبعاد",
           "en": "Size"
         },
-        "v": "7 440 × 3 840 mm"
+        "v": {
+          "fr": "7 440 × 3 840 mm",
+          "ar": "7 440 × 3 840 mm",
+          "en": "7 440 × 3 840 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Configuration clé",
-        "Traversant · Axe C + ATC 8+2"
+        {
+          "fr": "Configuration clé",
+          "ar": "التكوين الرئيسي",
+          "en": "Key configuration"
+        },
+        {
+          "fr": "Traversant · Axe C + ATC 8+2",
+          "ar": "تمرير مستمر · محور C + ATC 8+2",
+          "en": "Throughfeed · C-Axis + ATC 8+2"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "32,08 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "32,08 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "32.08 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "32.08 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Encombrement indicatif",
-        "7 440 × 3 840 mm"
+        {
+          "fr": "Encombrement indicatif",
+          "ar": "الأبعاد التقريبية",
+          "en": "Approx. footprint"
+        },
+        {
+          "fr": "7 440 × 3 840 mm",
+          "ar": "7 440 × 3 840 mm",
+          "en": "7 440 × 3 840 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot3_fiches_techniques_percage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nd612dctl.pdf",
     "images": [
       {
         "src": "assets/images/machines/nd612dctl_main.jpg",
@@ -10852,13 +15214,13 @@ const MACHINES = [
         "Facture proforma PPI et étude technique fournies sur demande."
       ],
       "ar": [
-        "التكوين الرئيسي: Double poste · 4 blocs sup. + 2 inf..",
+        "التكوين الرئيسي: محطتان · 4 وحدات علوية + وحدتان سفليتان.",
         "توافق كامل مع معايير صناعة الأثاث (مسافة 32 مم وصيغ CNC).",
         "صلابة ميكانيكية عالية وسهولة في الصيانة.",
         "فاتورة أولية PPI ودراسة تقنية عند الطلب."
       ],
       "en": [
-        "Key configuration: Double poste · 4 blocs sup. + 2 inf..",
+        "Key configuration: Dual station · 4 top + 2 bottom blocks.",
         "Full furniture industry compatibility (32 mm pitch; open CAD/CAM formats on CNC models).",
         "Heavy-duty frame rigidity and low maintenance.",
         "Official PPI proforma invoice and workshop sizing on request."
@@ -10871,7 +15233,11 @@ const MACHINES = [
           "ar": "التكوين",
           "en": "Config"
         },
-        "v": "Double poste · 4 blocs sup. + 2 inf."
+        "v": {
+          "fr": "Double poste · 4 blocs sup. + 2 inf.",
+          "ar": "محطتان · 4 وحدات علوية + وحدتان سفليتان",
+          "en": "Dual station · 4 top + 2 bottom blocks"
+        }
       },
       {
         "k": {
@@ -10879,7 +15245,11 @@ const MACHINES = [
           "ar": "القدرة",
           "en": "Power"
         },
-        "v": "43,46 kW"
+        "v": {
+          "fr": "43,46 kW",
+          "ar": "43.46 kW",
+          "en": "43.46 kW"
+        }
       },
       {
         "k": {
@@ -10887,24 +15257,52 @@ const MACHINES = [
           "ar": "الأبعاد",
           "en": "Size"
         },
-        "v": "6 600 × 4 620 mm"
+        "v": {
+          "fr": "6 600 × 4 620 mm",
+          "ar": "6 600 × 4 620 mm",
+          "en": "6 600 × 4 620 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Configuration clé",
-        "Double poste · 4 blocs sup. + 2 inf."
+        {
+          "fr": "Configuration clé",
+          "ar": "التكوين الرئيسي",
+          "en": "Key configuration"
+        },
+        {
+          "fr": "Double poste · 4 blocs sup. + 2 inf.",
+          "ar": "محطتان · 4 وحدات علوية + وحدتان سفليتان",
+          "en": "Dual station · 4 top + 2 bottom blocks"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "43,46 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "43,46 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "43.46 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "43.46 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Encombrement indicatif",
-        "6 600 × 4 620 mm"
+        {
+          "fr": "Encombrement indicatif",
+          "ar": "الأبعاد التقريبية",
+          "en": "Approx. footprint"
+        },
+        {
+          "fr": "6 600 × 4 620 mm",
+          "ar": "6 600 × 4 620 mm",
+          "en": "6 600 × 4 620 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot3_fiches_techniques_percage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nd712d.pdf",
     "images": [
       {
         "src": "assets/images/machines/nd712d_main.jpg",
@@ -10963,13 +15361,13 @@ const MACHINES = [
         "Facture proforma PPI et étude technique fournies sur demande."
       ],
       "ar": [
-        "التكوين الرئيسي: Double poste traversant · ATC 8×2.",
+        "التكوين الرئيسي: محطتان بتمرير مستمر · ATC 8×2.",
         "توافق كامل مع معايير صناعة الأثاث (مسافة 32 مم وصيغ CNC).",
         "صلابة ميكانيكية عالية وسهولة في الصيانة.",
         "فاتورة أولية PPI ودراسة تقنية عند الطلب."
       ],
       "en": [
-        "Key configuration: Double poste traversant · ATC 8×2.",
+        "Key configuration: Throughfeed dual station · ATC 8×2.",
         "Full furniture industry compatibility (32 mm pitch; open CAD/CAM formats on CNC models).",
         "Heavy-duty frame rigidity and low maintenance.",
         "Official PPI proforma invoice and workshop sizing on request."
@@ -10982,7 +15380,11 @@ const MACHINES = [
           "ar": "التكوين",
           "en": "Config"
         },
-        "v": "Double poste traversant · ATC 8×2"
+        "v": {
+          "fr": "Double poste traversant · ATC 8×2",
+          "ar": "محطتان بتمرير مستمر · ATC 8×2",
+          "en": "Throughfeed dual station · ATC 8×2"
+        }
       },
       {
         "k": {
@@ -10990,7 +15392,11 @@ const MACHINES = [
           "ar": "القدرة",
           "en": "Power"
         },
-        "v": "52,36 kW"
+        "v": {
+          "fr": "52,36 kW",
+          "ar": "52.36 kW",
+          "en": "52.36 kW"
+        }
       },
       {
         "k": {
@@ -10998,24 +15404,52 @@ const MACHINES = [
           "ar": "الأبعاد",
           "en": "Size"
         },
-        "v": "7 440 × 4 620 mm"
+        "v": {
+          "fr": "7 440 × 4 620 mm",
+          "ar": "7 440 × 4 620 mm",
+          "en": "7 440 × 4 620 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Configuration clé",
-        "Double poste traversant · ATC 8×2"
+        {
+          "fr": "Configuration clé",
+          "ar": "التكوين الرئيسي",
+          "en": "Key configuration"
+        },
+        {
+          "fr": "Double poste traversant · ATC 8×2",
+          "ar": "محطتان بتمرير مستمر · ATC 8×2",
+          "en": "Throughfeed dual station · ATC 8×2"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "52,36 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "52,36 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "52.36 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "52.36 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Encombrement indicatif",
-        "7 440 × 4 620 mm"
+        {
+          "fr": "Encombrement indicatif",
+          "ar": "الأبعاد التقريبية",
+          "en": "Approx. footprint"
+        },
+        {
+          "fr": "7 440 × 4 620 mm",
+          "ar": "7 440 × 4 620 mm",
+          "en": "7 440 × 4 620 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot3_fiches_techniques_percage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nd712dtl.pdf",
     "images": [
       {
         "src": "assets/images/machines/nd712dtl_main.jpg",
@@ -11074,13 +15508,13 @@ const MACHINES = [
         "Facture proforma PPI et étude technique fournies sur demande."
       ],
       "ar": [
-        "التكوين الرئيسي: Centre PTP multi-usages.",
+        "التكوين الرئيسي: مركز تشغيل PTP متعدد الاستخدامات.",
         "توافق كامل مع معايير صناعة الأثاث (مسافة 32 مم وصيغ CNC).",
         "صلابة ميكانيكية عالية وسهولة في الصيانة.",
         "فاتورة أولية PPI ودراسة تقنية عند الطلب."
       ],
       "en": [
-        "Key configuration: Centre PTP multi-usages.",
+        "Key configuration: Multi-purpose PTP center.",
         "Full furniture industry compatibility (32 mm pitch; open CAD/CAM formats on CNC models).",
         "Heavy-duty frame rigidity and low maintenance.",
         "Official PPI proforma invoice and workshop sizing on request."
@@ -11093,7 +15527,11 @@ const MACHINES = [
           "ar": "التكوين",
           "en": "Config"
         },
-        "v": "Centre PTP multi-usages"
+        "v": {
+          "fr": "Centre PTP multi-usages",
+          "ar": "مركز تشغيل PTP متعدد الاستخدامات",
+          "en": "Multi-purpose PTP center"
+        }
       },
       {
         "k": {
@@ -11101,7 +15539,11 @@ const MACHINES = [
           "ar": "القدرة",
           "en": "Power"
         },
-        "v": "Sur config."
+        "v": {
+          "fr": "Sur config.",
+          "ar": "حسب التكوين",
+          "en": "By configuration"
+        }
       },
       {
         "k": {
@@ -11109,24 +15551,52 @@ const MACHINES = [
           "ar": "الأبعاد",
           "en": "Size"
         },
-        "v": "Consoles & Ventouses"
+        "v": {
+          "fr": "Consoles & Ventouses",
+          "ar": "عوارض وماصات شفط",
+          "en": "Pods & Rails"
+        }
       }
     ],
     "specs": [
       [
-        "Configuration clé",
-        "Centre PTP multi-usages"
+        {
+          "fr": "Configuration clé",
+          "ar": "التكوين الرئيسي",
+          "en": "Key configuration"
+        },
+        {
+          "fr": "Centre PTP multi-usages",
+          "ar": "مركز تشغيل PTP متعدد الاستخدامات",
+          "en": "Multi-purpose PTP center"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "Sur config. / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "Sur config. / 380 V – 3 Ph – 50 Hz",
+          "ar": "حسب التكوين / 380V – 3Ph – 50Hz",
+          "en": "By config. / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Encombrement indicatif",
-        "Consoles & Ventouses"
+        {
+          "fr": "Encombrement indicatif",
+          "ar": "الأبعاد التقريبية",
+          "en": "Approx. footprint"
+        },
+        {
+          "fr": "Consoles & Ventouses",
+          "ar": "عوارض وماصات شفط",
+          "en": "Pods & Rails"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot3_fiches_techniques_percage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_ncp3312z2.pdf",
     "images": [
       {
         "src": "assets/images/machines/ncp3312z2_main.jpg",
@@ -11185,13 +15655,13 @@ const MACHINES = [
         "Facture proforma PPI et étude technique fournies sur demande."
       ],
       "ar": [
-        "التكوين الرئيسي: Serrures, charnières & chants.",
+        "التكوين الرئيسي: الأقفال، المفصلات والحواف.",
         "توافق كامل مع معايير صناعة الأثاث (مسافة 32 مم وصيغ CNC).",
         "صلابة ميكانيكية عالية وسهولة في الصيانة.",
         "فاتورة أولية PPI ودراسة تقنية عند الطلب."
       ],
       "en": [
-        "Key configuration: Serrures, charnières & chants.",
+        "Key configuration: Locks, hinges & edges.",
         "Full furniture industry compatibility (32 mm pitch; open CAD/CAM formats on CNC models).",
         "Heavy-duty frame rigidity and low maintenance.",
         "Official PPI proforma invoice and workshop sizing on request."
@@ -11204,7 +15674,11 @@ const MACHINES = [
           "ar": "التكوين",
           "en": "Config"
         },
-        "v": "Serrures, charnières & chants"
+        "v": {
+          "fr": "Serrures, charnières & chants",
+          "ar": "الأقفال، المفصلات والحواف",
+          "en": "Locks, hinges & edges"
+        }
       },
       {
         "k": {
@@ -11212,7 +15686,11 @@ const MACHINES = [
           "ar": "القدرة",
           "en": "Power"
         },
-        "v": "Sur config."
+        "v": {
+          "fr": "Sur config.",
+          "ar": "حسب التكوين",
+          "en": "By configuration"
+        }
       },
       {
         "k": {
@@ -11220,24 +15698,52 @@ const MACHINES = [
           "ar": "الأبعاد",
           "en": "Size"
         },
-        "v": "Portes & Chants"
+        "v": {
+          "fr": "Portes & Chants",
+          "ar": "الأبواب والحواف",
+          "en": "Doors & Edges"
+        }
       }
     ],
     "specs": [
       [
-        "Configuration clé",
-        "Serrures, charnières & chants"
+        {
+          "fr": "Configuration clé",
+          "ar": "التكوين الرئيسي",
+          "en": "Key configuration"
+        },
+        {
+          "fr": "Serrures, charnières & chants",
+          "ar": "الأقفال، المفصلات والحواف",
+          "en": "Locks, hinges & edges"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "Sur config. / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "Sur config. / 380 V – 3 Ph – 50 Hz",
+          "ar": "حسب التكوين / 380V – 3Ph – 50Hz",
+          "en": "By config. / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Encombrement indicatif",
-        "Portes & Chants"
+        {
+          "fr": "Encombrement indicatif",
+          "ar": "الأبعاد التقريبية",
+          "en": "Approx. footprint"
+        },
+        {
+          "fr": "Portes & Chants",
+          "ar": "الأبواب والحواف",
+          "en": "Doors & Edges"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot3_fiches_techniques_percage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_ncb2808.pdf",
     "images": [
       {
         "src": "assets/images/machines/ncb2808_main.jpg",
@@ -11296,13 +15802,13 @@ const MACHINES = [
         "Facture proforma PPI et étude technique fournies sur demande."
       ],
       "ar": [
-        "التكوين الرئيسي: Centre traversant haute cadence.",
+        "التكوين الرئيسي: مركز تثقيب مستمر عالي السرعة.",
         "توافق كامل مع معايير صناعة الأثاث (مسافة 32 مم وصيغ CNC).",
         "صلابة ميكانيكية عالية وسهولة في الصيانة.",
         "فاتورة أولية PPI ودراسة تقنية عند الطلب."
       ],
       "en": [
-        "Key configuration: Centre traversant haute cadence.",
+        "Key configuration: High-speed throughfeed center.",
         "Full furniture industry compatibility (32 mm pitch; open CAD/CAM formats on CNC models).",
         "Heavy-duty frame rigidity and low maintenance.",
         "Official PPI proforma invoice and workshop sizing on request."
@@ -11315,7 +15821,11 @@ const MACHINES = [
           "ar": "التكوين",
           "en": "Config"
         },
-        "v": "Centre traversant haute cadence"
+        "v": {
+          "fr": "Centre traversant haute cadence",
+          "ar": "مركز تثقيب مستمر عالي السرعة",
+          "en": "High-speed throughfeed center"
+        }
       },
       {
         "k": {
@@ -11323,7 +15833,11 @@ const MACHINES = [
           "ar": "القدرة",
           "en": "Power"
         },
-        "v": "Sur config."
+        "v": {
+          "fr": "Sur config.",
+          "ar": "حسب التكوين",
+          "en": "By configuration"
+        }
       },
       {
         "k": {
@@ -11331,24 +15845,52 @@ const MACHINES = [
           "ar": "الأبعاد",
           "en": "Size"
         },
-        "v": "Flux traversant CNC"
+        "v": {
+          "fr": "Flux traversant CNC",
+          "ar": "تمرير مستمر CNC",
+          "en": "CNC throughfeed flow"
+        }
       }
     ],
     "specs": [
       [
-        "Configuration clé",
-        "Centre traversant haute cadence"
+        {
+          "fr": "Configuration clé",
+          "ar": "التكوين الرئيسي",
+          "en": "Key configuration"
+        },
+        {
+          "fr": "Centre traversant haute cadence",
+          "ar": "مركز تثقيب مستمر عالي السرعة",
+          "en": "High-speed throughfeed center"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "Sur config. / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "Sur config. / 380 V – 3 Ph – 50 Hz",
+          "ar": "حسب التكوين / 380V – 3Ph – 50Hz",
+          "en": "By config. / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Encombrement indicatif",
-        "Flux traversant CNC"
+        {
+          "fr": "Encombrement indicatif",
+          "ar": "الأبعاد التقريبية",
+          "en": "Approx. footprint"
+        },
+        {
+          "fr": "Flux traversant CNC",
+          "ar": "تمرير مستمر CNC",
+          "en": "CNC throughfeed flow"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot3_fiches_techniques_percage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_n2508.pdf",
     "images": [
       {
         "src": "assets/images/machines/n2508_main.jpg",
@@ -11407,13 +15949,13 @@ const MACHINES = [
         "Facture proforma PPI et étude technique fournies sur demande."
       ],
       "ar": [
-        "التكوين الرئيسي: Jusqu'à 24 pcs/min · 7 800 kg.",
+        "التكوين الرئيسي: حتى 24 قطعة/دقيقة · 7800 كغ.",
         "توافق كامل مع معايير صناعة الأثاث (مسافة 32 مم وصيغ CNC).",
         "صلابة ميكانيكية عالية وسهولة في الصيانة.",
         "فاتورة أولية PPI ودراسة تقنية عند الطلب."
       ],
       "en": [
-        "Key configuration: Jusqu'à 24 pcs/min · 7 800 kg.",
+        "Key configuration: Up to 24 pcs/min · 7,800 kg.",
         "Full furniture industry compatibility (32 mm pitch; open CAD/CAM formats on CNC models).",
         "Heavy-duty frame rigidity and low maintenance.",
         "Official PPI proforma invoice and workshop sizing on request."
@@ -11426,7 +15968,11 @@ const MACHINES = [
           "ar": "التكوين",
           "en": "Config"
         },
-        "v": "Jusqu'à 24 pcs/min · 7 800 kg"
+        "v": {
+          "fr": "Jusqu'à 24 pcs/min · 7 800 kg",
+          "ar": "حتى 24 قطعة/دقيقة · 7800 كغ",
+          "en": "Up to 24 pcs/min · 7,800 kg"
+        }
       },
       {
         "k": {
@@ -11434,7 +15980,11 @@ const MACHINES = [
           "ar": "القدرة",
           "en": "Power"
         },
-        "v": "60 kW"
+        "v": {
+          "fr": "60 kW",
+          "ar": "60 kW",
+          "en": "60 kW"
+        }
       },
       {
         "k": {
@@ -11442,24 +15992,52 @@ const MACHINES = [
           "ar": "الأبعاد",
           "en": "Size"
         },
-        "v": "5 540 × 3 660 mm"
+        "v": {
+          "fr": "5 540 × 3 660 mm",
+          "ar": "5 540 × 3 660 mm",
+          "en": "5 540 × 3 660 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Configuration clé",
-        "Jusqu'à 24 pcs/min · 7 800 kg"
+        {
+          "fr": "Configuration clé",
+          "ar": "التكوين الرئيسي",
+          "en": "Key configuration"
+        },
+        {
+          "fr": "Jusqu'à 24 pcs/min · 7 800 kg",
+          "ar": "حتى 24 قطعة/دقيقة · 7800 كغ",
+          "en": "Up to 24 pcs/min · 7,800 kg"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "60 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "60 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "60 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "60 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Encombrement indicatif",
-        "5 540 × 3 660 mm"
+        {
+          "fr": "Encombrement indicatif",
+          "ar": "الأبعاد التقريبية",
+          "en": "Approx. footprint"
+        },
+        {
+          "fr": "5 540 × 3 660 mm",
+          "ar": "5 540 × 3 660 mm",
+          "en": "5 540 × 3 660 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot3_fiches_techniques_percage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_ndc742a.pdf",
     "images": [
       {
         "src": "assets/images/machines/ndc742a_main.jpg",
@@ -11518,13 +16096,13 @@ const MACHINES = [
         "Facture proforma PPI et étude technique fournies sur demande."
       ],
       "ar": [
-        "التكوين الرئيسي: 6 rangées servo · 7 100 kg.",
+        "التكوين الرئيسي: 6 صفوف بالسيرفو · 7100 كغ.",
         "توافق كامل مع معايير صناعة الأثاث (مسافة 32 مم وصيغ CNC).",
         "صلابة ميكانيكية عالية وسهولة في الصيانة.",
         "فاتورة أولية PPI ودراسة تقنية عند الطلب."
       ],
       "en": [
-        "Key configuration: 6 rangées servo · 7 100 kg.",
+        "Key configuration: 6 servo rows · 7,100 kg.",
         "Full furniture industry compatibility (32 mm pitch; open CAD/CAM formats on CNC models).",
         "Heavy-duty frame rigidity and low maintenance.",
         "Official PPI proforma invoice and workshop sizing on request."
@@ -11537,7 +16115,11 @@ const MACHINES = [
           "ar": "التكوين",
           "en": "Config"
         },
-        "v": "6 rangées servo · 7 100 kg"
+        "v": {
+          "fr": "6 rangées servo · 7 100 kg",
+          "ar": "6 صفوف بالسيرفو · 7100 كغ",
+          "en": "6 servo rows · 7,100 kg"
+        }
       },
       {
         "k": {
@@ -11545,7 +16127,11 @@ const MACHINES = [
           "ar": "القدرة",
           "en": "Power"
         },
-        "v": "47 kW"
+        "v": {
+          "fr": "47 kW",
+          "ar": "47 kW",
+          "en": "47 kW"
+        }
       },
       {
         "k": {
@@ -11553,24 +16139,52 @@ const MACHINES = [
           "ar": "الأبعاد",
           "en": "Size"
         },
-        "v": "5 540 × 3 660 mm"
+        "v": {
+          "fr": "5 540 × 3 660 mm",
+          "ar": "5 540 × 3 660 mm",
+          "en": "5 540 × 3 660 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Configuration clé",
-        "6 rangées servo · 7 100 kg"
+        {
+          "fr": "Configuration clé",
+          "ar": "التكوين الرئيسي",
+          "en": "Key configuration"
+        },
+        {
+          "fr": "6 rangées servo · 7 100 kg",
+          "ar": "6 صفوف بالسيرفو · 7100 كغ",
+          "en": "6 servo rows · 7,100 kg"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "47 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "47 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "47 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "47 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Encombrement indicatif",
-        "5 540 × 3 660 mm"
+        {
+          "fr": "Encombrement indicatif",
+          "ar": "الأبعاد التقريبية",
+          "en": "Approx. footprint"
+        },
+        {
+          "fr": "5 540 × 3 660 mm",
+          "ar": "5 540 × 3 660 mm",
+          "en": "5 540 × 3 660 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot3_fiches_techniques_percage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_ndc642.pdf",
     "images": [
       {
         "src": "assets/images/machines/ndc642_main.jpg",
@@ -11629,13 +16243,13 @@ const MACHINES = [
         "Facture proforma PPI et étude technique fournies sur demande."
       ],
       "ar": [
-        "التكوين الرئيسي: Perçage, colle & tourillons auto.",
+        "التكوين الرئيسي: تثقيب، تغرية وتركيب خوابير آلياً.",
         "توافق كامل مع معايير صناعة الأثاث (مسافة 32 مم وصيغ CNC).",
         "صلابة ميكانيكية عالية وسهولة في الصيانة.",
         "فاتورة أولية PPI ودراسة تقنية عند الطلب."
       ],
       "en": [
-        "Key configuration: Perçage, colle & tourillons auto.",
+        "Key configuration: Auto boring, gluing & dowel insertion.",
         "Full furniture industry compatibility (32 mm pitch; open CAD/CAM formats on CNC models).",
         "Heavy-duty frame rigidity and low maintenance.",
         "Official PPI proforma invoice and workshop sizing on request."
@@ -11648,7 +16262,11 @@ const MACHINES = [
           "ar": "التكوين",
           "en": "Config"
         },
-        "v": "Perçage, colle & tourillons auto"
+        "v": {
+          "fr": "Perçage, colle & tourillons auto",
+          "ar": "تثقيب، تغرية وتركيب خوابير آلياً",
+          "en": "Auto boring, gluing & dowel insertion"
+        }
       },
       {
         "k": {
@@ -11656,7 +16274,11 @@ const MACHINES = [
           "ar": "القدرة",
           "en": "Power"
         },
-        "v": "Sur config."
+        "v": {
+          "fr": "Sur config.",
+          "ar": "حسب التكوين",
+          "en": "By configuration"
+        }
       },
       {
         "k": {
@@ -11664,24 +16286,52 @@ const MACHINES = [
           "ar": "الأبعاد",
           "en": "Size"
         },
-        "v": "Perçage + Tourillons"
+        "v": {
+          "fr": "Perçage + Tourillons",
+          "ar": "تثقيب + تركيب خوابير",
+          "en": "Drilling + Dowels"
+        }
       }
     ],
     "specs": [
       [
-        "Configuration clé",
-        "Perçage, colle & tourillons auto"
+        {
+          "fr": "Configuration clé",
+          "ar": "التكوين الرئيسي",
+          "en": "Key configuration"
+        },
+        {
+          "fr": "Perçage, colle & tourillons auto",
+          "ar": "تثقيب، تغرية وتركيب خوابير آلياً",
+          "en": "Auto boring, gluing & dowel insertion"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "Sur config. / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "Sur config. / 380 V – 3 Ph – 50 Hz",
+          "ar": "حسب التكوين / 380V – 3Ph – 50Hz",
+          "en": "By config. / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Encombrement indicatif",
-        "Perçage + Tourillons"
+        {
+          "fr": "Encombrement indicatif",
+          "ar": "الأبعاد التقريبية",
+          "en": "Approx. footprint"
+        },
+        {
+          "fr": "Perçage + Tourillons",
+          "ar": "تثقيب + تركيب خوابير",
+          "en": "Drilling + Dowels"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot3_fiches_techniques_percage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_ndc011d1.pdf",
     "images": [
       {
         "src": "assets/images/machines/ndc011d1_main.jpg",
@@ -11740,13 +16390,13 @@ const MACHINES = [
         "Facture proforma PPI et étude technique fournies sur demande."
       ],
       "ar": [
-        "التكوين الرئيسي: 4 rangées · 2 850 × 70 mm.",
+        "التكوين الرئيسي: 4 صفوف · 2850×70 مم.",
         "توافق كامل مع معايير صناعة الأثاث (مسافة 32 مم وصيغ CNC).",
         "صلابة ميكانيكية عالية وسهولة في الصيانة.",
         "فاتورة أولية PPI ودراسة تقنية عند الطلب."
       ],
       "en": [
-        "Key configuration: 4 rangées · 2 850 × 70 mm.",
+        "Key configuration: 4 rows · 2,850 × 70 mm.",
         "Full furniture industry compatibility (32 mm pitch; open CAD/CAM formats on CNC models).",
         "Heavy-duty frame rigidity and low maintenance.",
         "Official PPI proforma invoice and workshop sizing on request."
@@ -11759,7 +16409,11 @@ const MACHINES = [
           "ar": "التكوين",
           "en": "Config"
         },
-        "v": "4 rangées · 2 850 × 70 mm"
+        "v": {
+          "fr": "4 rangées · 2 850 × 70 mm",
+          "ar": "4 صفوف · 2850×70 مم",
+          "en": "4 rows · 2,850 × 70 mm"
+        }
       },
       {
         "k": {
@@ -11767,7 +16421,11 @@ const MACHINES = [
           "ar": "القدرة",
           "en": "Power"
         },
-        "v": "13,4 kW"
+        "v": {
+          "fr": "13,4 kW",
+          "ar": "13.4 kW",
+          "en": "13.4 kW"
+        }
       },
       {
         "k": {
@@ -11775,24 +16433,52 @@ const MACHINES = [
           "ar": "الأبعاد",
           "en": "Size"
         },
-        "v": "4 800 × 2 835 mm"
+        "v": {
+          "fr": "4 800 × 2 835 mm",
+          "ar": "4 800 × 2 835 mm",
+          "en": "4 800 × 2 835 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Configuration clé",
-        "4 rangées · 2 850 × 70 mm"
+        {
+          "fr": "Configuration clé",
+          "ar": "التكوين الرئيسي",
+          "en": "Key configuration"
+        },
+        {
+          "fr": "4 rangées · 2 850 × 70 mm",
+          "ar": "4 صفوف · 2850×70 مم",
+          "en": "4 rows · 2,850 × 70 mm"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "13,4 kW / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "13,4 kW / 380 V – 3 Ph – 50 Hz",
+          "ar": "13.4 kW / 380 V – 3 Ph – 50 Hz",
+          "en": "13.4 kW / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Encombrement indicatif",
-        "4 800 × 2 835 mm"
+        {
+          "fr": "Encombrement indicatif",
+          "ar": "الأبعاد التقريبية",
+          "en": "Approx. footprint"
+        },
+        {
+          "fr": "4 800 × 2 835 mm",
+          "ar": "4 800 × 2 835 mm",
+          "en": "4 800 × 2 835 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot3_fiches_techniques_percage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_ndb402.pdf",
     "images": [
       {
         "src": "assets/images/machines/ndb402_main.jpg",
@@ -11851,13 +16537,13 @@ const MACHINES = [
         "Facture proforma PPI et étude technique fournies sur demande."
       ],
       "ar": [
-        "التكوين الرئيسي: 2 rangées · 1 700 × 70 mm.",
+        "التكوين الرئيسي: صفان · 1700×70 مم.",
         "توافق كامل مع معايير صناعة الأثاث (مسافة 32 مم وصيغ CNC).",
         "صلابة ميكانيكية عالية وسهولة في الصيانة.",
         "فاتورة أولية PPI ودراسة تقنية عند الطلب."
       ],
       "en": [
-        "Key configuration: 2 rangées · 1 700 × 70 mm.",
+        "Key configuration: 2 rows · 1,700 × 70 mm.",
         "Full furniture industry compatibility (32 mm pitch; open CAD/CAM formats on CNC models).",
         "Heavy-duty frame rigidity and low maintenance.",
         "Official PPI proforma invoice and workshop sizing on request."
@@ -11870,7 +16556,11 @@ const MACHINES = [
           "ar": "التكوين",
           "en": "Config"
         },
-        "v": "2 rangées · 1 700 × 70 mm"
+        "v": {
+          "fr": "2 rangées · 1 700 × 70 mm",
+          "ar": "صفان · 1700×70 مم",
+          "en": "2 rows · 1,700 × 70 mm"
+        }
       },
       {
         "k": {
@@ -11878,7 +16568,11 @@ const MACHINES = [
           "ar": "القدرة",
           "en": "Power"
         },
-        "v": "Compacte"
+        "v": {
+          "fr": "Compacte",
+          "ar": "مدمجة",
+          "en": "Compact"
+        }
       },
       {
         "k": {
@@ -11886,24 +16580,52 @@ const MACHINES = [
           "ar": "الأبعاد",
           "en": "Size"
         },
-        "v": "2 550 × 2 835 mm"
+        "v": {
+          "fr": "2 550 × 2 835 mm",
+          "ar": "2 550 × 2 835 mm",
+          "en": "2 550 × 2 835 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Configuration clé",
-        "2 rangées · 1 700 × 70 mm"
+        {
+          "fr": "Configuration clé",
+          "ar": "التكوين الرئيسي",
+          "en": "Key configuration"
+        },
+        {
+          "fr": "2 rangées · 1 700 × 70 mm",
+          "ar": "صفان · 1700×70 مم",
+          "en": "2 rows · 1,700 × 70 mm"
+        }
       ],
       [
-        "Puissance totale / Alimentation",
-        "Compacte / 380 V – 3 Ph – 50 Hz"
+        {
+          "fr": "Puissance totale / Alimentation",
+          "ar": "القدرة الإجمالية / التغذية الكهربائية",
+          "en": "Total power / Power supply"
+        },
+        {
+          "fr": "Compacte / 380 V – 3 Ph – 50 Hz",
+          "ar": "مدمجة / 380V – 3Ph – 50Hz",
+          "en": "Compact / 380 V – 3 Ph – 50 Hz"
+        }
       ],
       [
-        "Encombrement indicatif",
-        "2 550 × 2 835 mm"
+        {
+          "fr": "Encombrement indicatif",
+          "ar": "الأبعاد التقريبية",
+          "en": "Approx. footprint"
+        },
+        {
+          "fr": "2 550 × 2 835 mm",
+          "ar": "2 550 × 2 835 mm",
+          "en": "2 550 × 2 835 mm"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot3_fiches_techniques_percage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_ndb201c.pdf",
     "images": [
       {
         "src": "assets/images/machines/ndb201c_main.jpg",
@@ -11962,14 +16684,14 @@ const MACHINES = [
         "Étude de dossier PPI et accompagnement technique SISC en Algérie."
       ],
       "ar": [
-        "الميزة الرئيسية: 6–13 cartons/min.",
-        "القدرة / البنية: 15,7 kW / ~3 000 kg · 6–12 magasins carton.",
+        "الميزة الرئيسية: 6–13 كرتونة/دقيقة.",
+        "القدرة / البنية: 15,7 kW / ~3 000 kg · 6–12 مخزن كرتون.",
         "تكامل سلس مع جميع ماكينات Nanxing.",
         "مرافقة كاملة لملفات PPI والدراسة التقنية في الجزائر."
       ],
       "en": [
-        "Key capability: 6–13 cartons/min.",
-        "Capacity / Architecture: 15,7 kW / ~3 000 kg · 6–12 magasins carton.",
+        "Key capability: 6–13 boxes/min.",
+        "Capacity / Architecture: 15,7 kW / ~3 000 kg · 6–12 cardboard magazines.",
         "Seamless integration with Nanxing NPC, NB, ND, and NC equipment.",
         "Full SISC technical & PPI import dossier support in Algeria."
       ]
@@ -11981,7 +16703,11 @@ const MACHINES = [
           "ar": "الأداء",
           "en": "Performance"
         },
-        "v": "6–13 cartons/min"
+        "v": {
+          "fr": "6–13 cartons/min",
+          "ar": "6–13 كرتونة/دقيقة",
+          "en": "6–13 boxes/min"
+        }
       },
       {
         "k": {
@@ -11989,7 +16715,11 @@ const MACHINES = [
           "ar": "المواصفة",
           "en": "Spec"
         },
-        "v": "15,7 kW / ~3 000 kg"
+        "v": {
+          "fr": "15,7 kW / ~3 000 kg",
+          "ar": "15.7 kW / ~3 000 kg",
+          "en": "15.7 kW / ~3 000 kg"
+        }
       },
       {
         "k": {
@@ -11997,28 +16727,64 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "6–12 magasins carton"
+        "v": {
+          "fr": "6–12 magasins carton",
+          "ar": "6–12 مخزن كرتون",
+          "en": "6–12 cardboard magazines"
+        }
       }
     ],
     "specs": [
       [
-        "Performance / Mode",
-        "6–13 cartons/min"
+        {
+          "fr": "Performance / Mode",
+          "ar": "الأداء / نمط العمل",
+          "en": "Performance / Mode"
+        },
+        {
+          "fr": "6–13 cartons/min",
+          "ar": "6–13 كرتونة/دقيقة",
+          "en": "6–13 boxes/min"
+        }
       ],
       [
-        "Spécification principale",
-        "15,7 kW / ~3 000 kg"
+        {
+          "fr": "Spécification principale",
+          "ar": "المواصفة الرئيسية",
+          "en": "Main specification"
+        },
+        {
+          "fr": "15,7 kW / ~3 000 kg",
+          "ar": "15.7 kW / ~3 000 kg",
+          "en": "15.7 kW / ~3 000 kg"
+        }
       ],
       [
-        "Configuration clé",
-        "6–12 magasins carton"
+        {
+          "fr": "Configuration clé",
+          "ar": "التكوين الرئيسي",
+          "en": "Key configuration"
+        },
+        {
+          "fr": "6–12 magasins carton",
+          "ar": "6–12 مخزن كرتون",
+          "en": "6–12 cardboard magazines"
+        }
       ],
       [
-        "Offre commerciale",
-        "Sur devis / Facture Proforma PPI"
+        {
+          "fr": "Offre commerciale",
+          "ar": "العرض التجاري",
+          "en": "Commercial offer"
+        },
+        {
+          "fr": "Sur devis / Facture Proforma PPI",
+          "ar": "عرض سعر / فاتورة أولية PPI عند الطلب",
+          "en": "On request / PPI Proforma Invoice"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot4_fiches_techniques_automatisation_emballage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nkp25h.pdf",
     "images": [
       {
         "src": "assets/images/machines/nkp25h_main.jpg",
@@ -12061,14 +16827,14 @@ const MACHINES = [
         "Étude de dossier PPI et accompagnement technique SISC en Algérie."
       ],
       "ar": [
-        "الميزة الرئيسية: Largeur 120–1 500 mm.",
-        "القدرة / البنية: 5,0 kW / ~1 500 kg · Compacte sur-mesure.",
+        "الميزة الرئيسية: عرض 120–1500 مم.",
+        "القدرة / البنية: 5,0 kW / ~1 500 kg · مدمجة حسب المقاس.",
         "تكامل سلس مع جميع ماكينات Nanxing.",
         "مرافقة كاملة لملفات PPI والدراسة التقنية في الجزائر."
       ],
       "en": [
-        "Key capability: Largeur 120–1 500 mm.",
-        "Capacity / Architecture: 5,0 kW / ~1 500 kg · Compacte sur-mesure.",
+        "Key capability: Width 120–1,500 mm.",
+        "Capacity / Architecture: 5,0 kW / ~1 500 kg · Compact custom-size.",
         "Seamless integration with Nanxing NPC, NB, ND, and NC equipment.",
         "Full SISC technical & PPI import dossier support in Algeria."
       ]
@@ -12080,7 +16846,11 @@ const MACHINES = [
           "ar": "الأداء",
           "en": "Performance"
         },
-        "v": "Largeur 120–1 500 mm"
+        "v": {
+          "fr": "Largeur 120–1 500 mm",
+          "ar": "عرض 120–1500 مم",
+          "en": "Width 120–1,500 mm"
+        }
       },
       {
         "k": {
@@ -12088,7 +16858,11 @@ const MACHINES = [
           "ar": "المواصفة",
           "en": "Spec"
         },
-        "v": "5,0 kW / ~1 500 kg"
+        "v": {
+          "fr": "5,0 kW / ~1 500 kg",
+          "ar": "5.0 kW / ~1 500 kg",
+          "en": "5.0 kW / ~1 500 kg"
+        }
       },
       {
         "k": {
@@ -12096,28 +16870,64 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "Compacte sur-mesure"
+        "v": {
+          "fr": "Compacte sur-mesure",
+          "ar": "مدمجة حسب المقاس",
+          "en": "Compact custom-size"
+        }
       }
     ],
     "specs": [
       [
-        "Performance / Mode",
-        "Largeur 120–1 500 mm"
+        {
+          "fr": "Performance / Mode",
+          "ar": "الأداء / نمط العمل",
+          "en": "Performance / Mode"
+        },
+        {
+          "fr": "Largeur 120–1 500 mm",
+          "ar": "عرض 120–1500 مم",
+          "en": "Width 120–1,500 mm"
+        }
       ],
       [
-        "Spécification principale",
-        "5,0 kW / ~1 500 kg"
+        {
+          "fr": "Spécification principale",
+          "ar": "المواصفة الرئيسية",
+          "en": "Main specification"
+        },
+        {
+          "fr": "5,0 kW / ~1 500 kg",
+          "ar": "5.0 kW / ~1 500 kg",
+          "en": "5.0 kW / ~1 500 kg"
+        }
       ],
       [
-        "Configuration clé",
-        "Compacte sur-mesure"
+        {
+          "fr": "Configuration clé",
+          "ar": "التكوين الرئيسي",
+          "en": "Key configuration"
+        },
+        {
+          "fr": "Compacte sur-mesure",
+          "ar": "مدمجة حسب المقاس",
+          "en": "Compact custom-size"
+        }
       ],
       [
-        "Offre commerciale",
-        "Sur devis / Facture Proforma PPI"
+        {
+          "fr": "Offre commerciale",
+          "ar": "العرض التجاري",
+          "en": "Commercial offer"
+        },
+        {
+          "fr": "Sur devis / Facture Proforma PPI",
+          "ar": "عرض سعر / فاتورة أولية PPI عند الطلب",
+          "en": "On request / PPI Proforma Invoice"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot4_fiches_techniques_automatisation_emballage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nkp16d.pdf",
     "images": [
       {
         "src": "assets/images/machines/nkp16d_main.jpg",
@@ -12160,14 +16970,14 @@ const MACHINES = [
         "Étude de dossier PPI et accompagnement technique SISC en Algérie."
       ],
       "ar": [
-        "الميزة الرئيسية: 4–8 colis/min.",
-        "القدرة / البنية: 16 kW / ~5 000 kg · Colis 300–2 900 mm.",
+        "الميزة الرئيسية: 4–8 طرود/دقيقة.",
+        "القدرة / البنية: 16 kW / ~5 000 kg · طرود 300–2900 مم.",
         "تكامل سلس مع جميع ماكينات Nanxing.",
         "مرافقة كاملة لملفات PPI والدراسة التقنية في الجزائر."
       ],
       "en": [
-        "Key capability: 4–8 colis/min.",
-        "Capacity / Architecture: 16 kW / ~5 000 kg · Colis 300–2 900 mm.",
+        "Key capability: 4–8 packs/min.",
+        "Capacity / Architecture: 16 kW / ~5 000 kg · Packs 300–2,900 mm.",
         "Seamless integration with Nanxing NPC, NB, ND, and NC equipment.",
         "Full SISC technical & PPI import dossier support in Algeria."
       ]
@@ -12179,7 +16989,11 @@ const MACHINES = [
           "ar": "الأداء",
           "en": "Performance"
         },
-        "v": "4–8 colis/min"
+        "v": {
+          "fr": "4–8 colis/min",
+          "ar": "4–8 طرود/دقيقة",
+          "en": "4–8 packs/min"
+        }
       },
       {
         "k": {
@@ -12187,7 +17001,11 @@ const MACHINES = [
           "ar": "المواصفة",
           "en": "Spec"
         },
-        "v": "16 kW / ~5 000 kg"
+        "v": {
+          "fr": "16 kW / ~5 000 kg",
+          "ar": "16 kW / ~5 000 kg",
+          "en": "16 kW / ~5 000 kg"
+        }
       },
       {
         "k": {
@@ -12195,28 +17013,64 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "Colis 300–2 900 mm"
+        "v": {
+          "fr": "Colis 300–2 900 mm",
+          "ar": "طرود 300–2900 مم",
+          "en": "Packs 300–2,900 mm"
+        }
       }
     ],
     "specs": [
       [
-        "Performance / Mode",
-        "4–8 colis/min"
+        {
+          "fr": "Performance / Mode",
+          "ar": "الأداء / نمط العمل",
+          "en": "Performance / Mode"
+        },
+        {
+          "fr": "4–8 colis/min",
+          "ar": "4–8 طرود/دقيقة",
+          "en": "4–8 packs/min"
+        }
       ],
       [
-        "Spécification principale",
-        "16 kW / ~5 000 kg"
+        {
+          "fr": "Spécification principale",
+          "ar": "المواصفة الرئيسية",
+          "en": "Main specification"
+        },
+        {
+          "fr": "16 kW / ~5 000 kg",
+          "ar": "16 kW / ~5 000 kg",
+          "en": "16 kW / ~5 000 kg"
+        }
       ],
       [
-        "Configuration clé",
-        "Colis 300–2 900 mm"
+        {
+          "fr": "Configuration clé",
+          "ar": "التكوين الرئيسي",
+          "en": "Key configuration"
+        },
+        {
+          "fr": "Colis 300–2 900 mm",
+          "ar": "طرود 300–2900 مم",
+          "en": "Packs 300–2,900 mm"
+        }
       ],
       [
-        "Offre commerciale",
-        "Sur devis / Facture Proforma PPI"
+        {
+          "fr": "Offre commerciale",
+          "ar": "العرض التجاري",
+          "en": "Commercial offer"
+        },
+        {
+          "fr": "Sur devis / Facture Proforma PPI",
+          "ar": "عرض سعر / فاتورة أولية PPI عند الطلب",
+          "en": "On request / PPI Proforma Invoice"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot4_fiches_techniques_automatisation_emballage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nkp2812.pdf",
     "images": [
       {
         "src": "assets/images/machines/nkp2812_main.jpg",
@@ -12259,14 +17113,14 @@ const MACHINES = [
         "Étude de dossier PPI et accompagnement technique SISC en Algérie."
       ],
       "ar": [
-        "الميزة الرئيسية: 60 000–80 000 m²/mois.",
-        "القدرة / البنية: Ligne complète · CCD + NKP25H + NKB2812.",
+        "الميزة الرئيسية: 60,000 – 80,000 م²/شهر.",
+        "القدرة / البنية: خط إنتاج متكامل · CCD + NKP25H + NKB2812.",
         "تكامل سلس مع جميع ماكينات Nanxing.",
         "مرافقة كاملة لملفات PPI والدراسة التقنية في الجزائر."
       ],
       "en": [
-        "Key capability: 60 000–80 000 m²/mois.",
-        "Capacity / Architecture: Ligne complète · CCD + NKP25H + NKB2812.",
+        "Key capability: 60,000 – 80,000 m²/month.",
+        "Capacity / Architecture: Complete line · CCD + NKP25H + NKB2812.",
         "Seamless integration with Nanxing NPC, NB, ND, and NC equipment.",
         "Full SISC technical & PPI import dossier support in Algeria."
       ]
@@ -12278,7 +17132,11 @@ const MACHINES = [
           "ar": "الأداء",
           "en": "Performance"
         },
-        "v": "60 000–80 000 m²/mois"
+        "v": {
+          "fr": "60 000–80 000 m²/mois",
+          "ar": "60,000 – 80,000 م²/شهر",
+          "en": "60,000 – 80,000 m²/month"
+        }
       },
       {
         "k": {
@@ -12286,7 +17144,11 @@ const MACHINES = [
           "ar": "المواصفة",
           "en": "Spec"
         },
-        "v": "Ligne complète"
+        "v": {
+          "fr": "Ligne complète",
+          "ar": "خط إنتاج متكامل",
+          "en": "Complete line"
+        }
       },
       {
         "k": {
@@ -12294,28 +17156,64 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "CCD + NKP25H + NKB2812"
+        "v": {
+          "fr": "CCD + NKP25H + NKB2812",
+          "ar": "CCD + NKP25H + NKB2812",
+          "en": "CCD + NKP25H + NKB2812"
+        }
       }
     ],
     "specs": [
       [
-        "Performance / Mode",
-        "60 000–80 000 m²/mois"
+        {
+          "fr": "Performance / Mode",
+          "ar": "الأداء / نمط العمل",
+          "en": "Performance / Mode"
+        },
+        {
+          "fr": "60 000–80 000 m²/mois",
+          "ar": "60,000 – 80,000 م²/شهر",
+          "en": "60,000 – 80,000 m²/month"
+        }
       ],
       [
-        "Spécification principale",
-        "Ligne complète"
+        {
+          "fr": "Spécification principale",
+          "ar": "المواصفة الرئيسية",
+          "en": "Main specification"
+        },
+        {
+          "fr": "Ligne complète",
+          "ar": "خط إنتاج متكامل",
+          "en": "Complete line"
+        }
       ],
       [
-        "Configuration clé",
-        "CCD + NKP25H + NKB2812"
+        {
+          "fr": "Configuration clé",
+          "ar": "التكوين الرئيسي",
+          "en": "Key configuration"
+        },
+        {
+          "fr": "CCD + NKP25H + NKB2812",
+          "ar": "CCD + NKP25H + NKB2812",
+          "en": "CCD + NKP25H + NKB2812"
+        }
       ],
       [
-        "Offre commerciale",
-        "Sur devis / Facture Proforma PPI"
+        {
+          "fr": "Offre commerciale",
+          "ar": "العرض التجاري",
+          "en": "Commercial offer"
+        },
+        {
+          "fr": "Sur devis / Facture Proforma PPI",
+          "ar": "عرض سعر / فاتورة أولية PPI عند الطلب",
+          "en": "On request / PPI Proforma Invoice"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot4_fiches_techniques_automatisation_emballage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_jcp2418.pdf",
     "images": [
       {
         "src": "assets/images/machines/jcp2418_main.jpg",
@@ -12358,14 +17256,14 @@ const MACHINES = [
         "Étude de dossier PPI et accompagnement technique SISC en Algérie."
       ],
       "ar": [
-        "الميزة الرئيسية: Implantation I / L / U.",
-        "القدرة / البنية: Modulaire · 4 configurations.",
+        "الميزة الرئيسية: تخطيط على شكل I أو L أو U.",
+        "القدرة / البنية: معياري مرن · 4 تكوينات.",
         "تكامل سلس مع جميع ماكينات Nanxing.",
         "مرافقة كاملة لملفات PPI والدراسة التقنية في الجزائر."
       ],
       "en": [
-        "Key capability: Implantation I / L / U.",
-        "Capacity / Architecture: Modulaire · 4 configurations.",
+        "Key capability: I / L / U layout.",
+        "Capacity / Architecture: Modular · 4 configurations.",
         "Seamless integration with Nanxing NPC, NB, ND, and NC equipment.",
         "Full SISC technical & PPI import dossier support in Algeria."
       ]
@@ -12377,7 +17275,11 @@ const MACHINES = [
           "ar": "الأداء",
           "en": "Performance"
         },
-        "v": "Implantation I / L / U"
+        "v": {
+          "fr": "Implantation I / L / U",
+          "ar": "تخطيط على شكل I أو L أو U",
+          "en": "I / L / U layout"
+        }
       },
       {
         "k": {
@@ -12385,7 +17287,11 @@ const MACHINES = [
           "ar": "المواصفة",
           "en": "Spec"
         },
-        "v": "Modulaire"
+        "v": {
+          "fr": "Modulaire",
+          "ar": "معياري مرن",
+          "en": "Modular"
+        }
       },
       {
         "k": {
@@ -12393,28 +17299,64 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "4 configurations"
+        "v": {
+          "fr": "4 configurations",
+          "ar": "4 تكوينات",
+          "en": "4 configurations"
+        }
       }
     ],
     "specs": [
       [
-        "Performance / Mode",
-        "Implantation I / L / U"
+        {
+          "fr": "Performance / Mode",
+          "ar": "الأداء / نمط العمل",
+          "en": "Performance / Mode"
+        },
+        {
+          "fr": "Implantation I / L / U",
+          "ar": "تخطيط على شكل I أو L أو U",
+          "en": "I / L / U layout"
+        }
       ],
       [
-        "Spécification principale",
-        "Modulaire"
+        {
+          "fr": "Spécification principale",
+          "ar": "المواصفة الرئيسية",
+          "en": "Main specification"
+        },
+        {
+          "fr": "Modulaire",
+          "ar": "معياري مرن",
+          "en": "Modular"
+        }
       ],
       [
-        "Configuration clé",
-        "4 configurations"
+        {
+          "fr": "Configuration clé",
+          "ar": "التكوين الرئيسي",
+          "en": "Key configuration"
+        },
+        {
+          "fr": "4 configurations",
+          "ar": "4 تكوينات",
+          "en": "4 configurations"
+        }
       ],
       [
-        "Offre commerciale",
-        "Sur devis / Facture Proforma PPI"
+        {
+          "fr": "Offre commerciale",
+          "ar": "العرض التجاري",
+          "en": "Commercial offer"
+        },
+        {
+          "fr": "Sur devis / Facture Proforma PPI",
+          "ar": "عرض سعر / فاتورة أولية PPI عند الطلب",
+          "en": "On request / PPI Proforma Invoice"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot4_fiches_techniques_automatisation_emballage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_jcp2415.pdf",
     "images": [
       {
         "src": "assets/images/machines/jcp2415_main.jpg",
@@ -12481,14 +17423,14 @@ const MACHINES = [
         "Étude de dossier PPI et accompagnement technique SISC en Algérie."
       ],
       "ar": [
-        "الميزة الرئيسية: Portique ventouses.",
-        "القدرة / البنية: 380 V / 50 Hz · Chargement & Empilage.",
+        "الميزة الرئيسية: قنطري بالشفط الهوائي.",
+        "القدرة / البنية: 380 V / 50 Hz · التحميل والتكديس.",
         "تكامل سلس مع جميع ماكينات Nanxing.",
         "مرافقة كاملة لملفات PPI والدراسة التقنية في الجزائر."
       ],
       "en": [
-        "Key capability: Portique ventouses.",
-        "Capacity / Architecture: 380 V / 50 Hz · Chargement & Empilage.",
+        "Key capability: Vacuum gantry.",
+        "Capacity / Architecture: 380 V / 50 Hz · Feeding & Stacking.",
         "Seamless integration with Nanxing NPC, NB, ND, and NC equipment.",
         "Full SISC technical & PPI import dossier support in Algeria."
       ]
@@ -12500,7 +17442,11 @@ const MACHINES = [
           "ar": "الأداء",
           "en": "Performance"
         },
-        "v": "Portique ventouses"
+        "v": {
+          "fr": "Portique ventouses",
+          "ar": "قنطري بالشفط الهوائي",
+          "en": "Vacuum gantry"
+        }
       },
       {
         "k": {
@@ -12508,7 +17454,11 @@ const MACHINES = [
           "ar": "المواصفة",
           "en": "Spec"
         },
-        "v": "380 V / 50 Hz"
+        "v": {
+          "fr": "380 V / 50 Hz",
+          "ar": "380 V / 50 Hz",
+          "en": "380 V / 50 Hz"
+        }
       },
       {
         "k": {
@@ -12516,28 +17466,64 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "Chargement & Empilage"
+        "v": {
+          "fr": "Chargement & Empilage",
+          "ar": "التحميل والتكديس",
+          "en": "Feeding & Stacking"
+        }
       }
     ],
     "specs": [
       [
-        "Performance / Mode",
-        "Portique ventouses"
+        {
+          "fr": "Performance / Mode",
+          "ar": "الأداء / نمط العمل",
+          "en": "Performance / Mode"
+        },
+        {
+          "fr": "Portique ventouses",
+          "ar": "قنطري بالشفط الهوائي",
+          "en": "Vacuum gantry"
+        }
       ],
       [
-        "Spécification principale",
-        "380 V / 50 Hz"
+        {
+          "fr": "Spécification principale",
+          "ar": "المواصفة الرئيسية",
+          "en": "Main specification"
+        },
+        {
+          "fr": "380 V / 50 Hz",
+          "ar": "380 V / 50 Hz",
+          "en": "380 V / 50 Hz"
+        }
       ],
       [
-        "Configuration clé",
-        "Chargement & Empilage"
+        {
+          "fr": "Configuration clé",
+          "ar": "التكوين الرئيسي",
+          "en": "Key configuration"
+        },
+        {
+          "fr": "Chargement & Empilage",
+          "ar": "التحميل والتكديس",
+          "en": "Feeding & Stacking"
+        }
       ],
       [
-        "Offre commerciale",
-        "Sur devis / Facture Proforma PPI"
+        {
+          "fr": "Offre commerciale",
+          "ar": "العرض التجاري",
+          "en": "Commercial offer"
+        },
+        {
+          "fr": "Sur devis / Facture Proforma PPI",
+          "ar": "عرض سعر / فاتورة أولية PPI عند الطلب",
+          "en": "On request / PPI Proforma Invoice"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot4_fiches_techniques_automatisation_emballage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_naslmj3.pdf",
     "images": [
       {
         "src": "assets/images/machines/naslmj3_main.jpg",
@@ -12580,14 +17566,14 @@ const MACHINES = [
         "Étude de dossier PPI et accompagnement technique SISC en Algérie."
       ],
       "ar": [
-        "الميزة الرئيسية: Accès ouvert 3 côtés.",
-        "القدرة / البنية: 380 V / 50 Hz · Colonne compacte.",
+        "الميزة الرئيسية: وصول مفتوح من 3 جهات.",
+        "القدرة / البنية: 380 V / 50 Hz · عمود مدمج.",
         "تكامل سلس مع جميع ماكينات Nanxing.",
         "مرافقة كاملة لملفات PPI والدراسة التقنية في الجزائر."
       ],
       "en": [
-        "Key capability: Accès ouvert 3 côtés.",
-        "Capacity / Architecture: 380 V / 50 Hz · Colonne compacte.",
+        "Key capability: 3-side open access.",
+        "Capacity / Architecture: 380 V / 50 Hz · Compact column.",
         "Seamless integration with Nanxing NPC, NB, ND, and NC equipment.",
         "Full SISC technical & PPI import dossier support in Algeria."
       ]
@@ -12599,7 +17585,11 @@ const MACHINES = [
           "ar": "الأداء",
           "en": "Performance"
         },
-        "v": "Accès ouvert 3 côtés"
+        "v": {
+          "fr": "Accès ouvert 3 côtés",
+          "ar": "وصول مفتوح من 3 جهات",
+          "en": "3-side open access"
+        }
       },
       {
         "k": {
@@ -12607,7 +17597,11 @@ const MACHINES = [
           "ar": "المواصفة",
           "en": "Spec"
         },
-        "v": "380 V / 50 Hz"
+        "v": {
+          "fr": "380 V / 50 Hz",
+          "ar": "380 V / 50 Hz",
+          "en": "380 V / 50 Hz"
+        }
       },
       {
         "k": {
@@ -12615,28 +17609,64 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "Colonne compacte"
+        "v": {
+          "fr": "Colonne compacte",
+          "ar": "عمود مدمج",
+          "en": "Compact column"
+        }
       }
     ],
     "specs": [
       [
-        "Performance / Mode",
-        "Accès ouvert 3 côtés"
+        {
+          "fr": "Performance / Mode",
+          "ar": "الأداء / نمط العمل",
+          "en": "Performance / Mode"
+        },
+        {
+          "fr": "Accès ouvert 3 côtés",
+          "ar": "وصول مفتوح من 3 جهات",
+          "en": "3-side open access"
+        }
       ],
       [
-        "Spécification principale",
-        "380 V / 50 Hz"
+        {
+          "fr": "Spécification principale",
+          "ar": "المواصفة الرئيسية",
+          "en": "Main specification"
+        },
+        {
+          "fr": "380 V / 50 Hz",
+          "ar": "380 V / 50 Hz",
+          "en": "380 V / 50 Hz"
+        }
       ],
       [
-        "Configuration clé",
-        "Colonne compacte"
+        {
+          "fr": "Configuration clé",
+          "ar": "التكوين الرئيسي",
+          "en": "Key configuration"
+        },
+        {
+          "fr": "Colonne compacte",
+          "ar": "عمود مدمج",
+          "en": "Compact column"
+        }
       ],
       [
-        "Offre commerciale",
-        "Sur devis / Facture Proforma PPI"
+        {
+          "fr": "Offre commerciale",
+          "ar": "العرض التجاري",
+          "en": "Commercial offer"
+        },
+        {
+          "fr": "Sur devis / Facture Proforma PPI",
+          "ar": "عرض سعر / فاتورة أولية PPI عند الطلب",
+          "en": "On request / PPI Proforma Invoice"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot4_fiches_techniques_automatisation_emballage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_naslj24z.pdf",
     "images": [
       {
         "src": "assets/images/machines/naslj24z_main.jpg",
@@ -12679,14 +17709,14 @@ const MACHINES = [
         "Étude de dossier PPI et accompagnement technique SISC en Algérie."
       ],
       "ar": [
-        "الميزة الرئيسية: Rotation 90° auto.",
-        "القدرة / البنية: 380 V / 50 Hz · Lignes 4 côtés.",
+        "الميزة الرئيسية: تدوير آلي بزاوية 90°.",
+        "القدرة / البنية: 380 V / 50 Hz · خطوط 4 جهات.",
         "تكامل سلس مع جميع ماكينات Nanxing.",
         "مرافقة كاملة لملفات PPI والدراسة التقنية في الجزائر."
       ],
       "en": [
-        "Key capability: Rotation 90° auto.",
-        "Capacity / Architecture: 380 V / 50 Hz · Lignes 4 côtés.",
+        "Key capability: Auto 90° rotation.",
+        "Capacity / Architecture: 380 V / 50 Hz · 4-sided lines.",
         "Seamless integration with Nanxing NPC, NB, ND, and NC equipment.",
         "Full SISC technical & PPI import dossier support in Algeria."
       ]
@@ -12698,7 +17728,11 @@ const MACHINES = [
           "ar": "الأداء",
           "en": "Performance"
         },
-        "v": "Rotation 90° auto"
+        "v": {
+          "fr": "Rotation 90° auto",
+          "ar": "تدوير آلي بزاوية 90°",
+          "en": "Auto 90° rotation"
+        }
       },
       {
         "k": {
@@ -12706,7 +17740,11 @@ const MACHINES = [
           "ar": "المواصفة",
           "en": "Spec"
         },
-        "v": "380 V / 50 Hz"
+        "v": {
+          "fr": "380 V / 50 Hz",
+          "ar": "380 V / 50 Hz",
+          "en": "380 V / 50 Hz"
+        }
       },
       {
         "k": {
@@ -12714,28 +17752,64 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "Lignes 4 côtés"
+        "v": {
+          "fr": "Lignes 4 côtés",
+          "ar": "خطوط 4 جهات",
+          "en": "4-sided lines"
+        }
       }
     ],
     "specs": [
       [
-        "Performance / Mode",
-        "Rotation 90° auto"
+        {
+          "fr": "Performance / Mode",
+          "ar": "الأداء / نمط العمل",
+          "en": "Performance / Mode"
+        },
+        {
+          "fr": "Rotation 90° auto",
+          "ar": "تدوير آلي بزاوية 90°",
+          "en": "Auto 90° rotation"
+        }
       ],
       [
-        "Spécification principale",
-        "380 V / 50 Hz"
+        {
+          "fr": "Spécification principale",
+          "ar": "المواصفة الرئيسية",
+          "en": "Main specification"
+        },
+        {
+          "fr": "380 V / 50 Hz",
+          "ar": "380 V / 50 Hz",
+          "en": "380 V / 50 Hz"
+        }
       ],
       [
-        "Configuration clé",
-        "Lignes 4 côtés"
+        {
+          "fr": "Configuration clé",
+          "ar": "التكوين الرئيسي",
+          "en": "Key configuration"
+        },
+        {
+          "fr": "Lignes 4 côtés",
+          "ar": "خطوط 4 جهات",
+          "en": "4-sided lines"
+        }
       ],
       [
-        "Offre commerciale",
-        "Sur devis / Facture Proforma PPI"
+        {
+          "fr": "Offre commerciale",
+          "ar": "العرض التجاري",
+          "en": "Commercial offer"
+        },
+        {
+          "fr": "Sur devis / Facture Proforma PPI",
+          "ar": "عرض سعر / فاتورة أولية PPI عند الطلب",
+          "en": "On request / PPI Proforma Invoice"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot4_fiches_techniques_automatisation_emballage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_js90.pdf",
     "images": [
       {
         "src": "assets/images/machines/js90_main.jpg",
@@ -12778,14 +17852,14 @@ const MACHINES = [
         "Étude de dossier PPI et accompagnement technique SISC en Algérie."
       ],
       "ar": [
-        "الميزة الرئيسية: Convoyage synchronisé.",
-        "القدرة / البنية: 380 V / 50 Hz · Rouleaux / Bandes.",
+        "الميزة الرئيسية: نقل متزامن.",
+        "القدرة / البنية: 380 V / 50 Hz · بكرات / سيور.",
         "تكامل سلس مع جميع ماكينات Nanxing.",
         "مرافقة كاملة لملفات PPI والدراسة التقنية في الجزائر."
       ],
       "en": [
-        "Key capability: Convoyage synchronisé.",
-        "Capacity / Architecture: 380 V / 50 Hz · Rouleaux / Bandes.",
+        "Key capability: Synchronized conveying.",
+        "Capacity / Architecture: 380 V / 50 Hz · Rollers / Belts.",
         "Seamless integration with Nanxing NPC, NB, ND, and NC equipment.",
         "Full SISC technical & PPI import dossier support in Algeria."
       ]
@@ -12797,7 +17871,11 @@ const MACHINES = [
           "ar": "الأداء",
           "en": "Performance"
         },
-        "v": "Convoyage synchronisé"
+        "v": {
+          "fr": "Convoyage synchronisé",
+          "ar": "نقل متزامن",
+          "en": "Synchronized conveying"
+        }
       },
       {
         "k": {
@@ -12805,7 +17883,11 @@ const MACHINES = [
           "ar": "المواصفة",
           "en": "Spec"
         },
-        "v": "380 V / 50 Hz"
+        "v": {
+          "fr": "380 V / 50 Hz",
+          "ar": "380 V / 50 Hz",
+          "en": "380 V / 50 Hz"
+        }
       },
       {
         "k": {
@@ -12813,28 +17895,64 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "Rouleaux / Bandes"
+        "v": {
+          "fr": "Rouleaux / Bandes",
+          "ar": "بكرات / سيور",
+          "en": "Rollers / Belts"
+        }
       }
     ],
     "specs": [
       [
-        "Performance / Mode",
-        "Convoyage synchronisé"
+        {
+          "fr": "Performance / Mode",
+          "ar": "الأداء / نمط العمل",
+          "en": "Performance / Mode"
+        },
+        {
+          "fr": "Convoyage synchronisé",
+          "ar": "نقل متزامن",
+          "en": "Synchronized conveying"
+        }
       ],
       [
-        "Spécification principale",
-        "380 V / 50 Hz"
+        {
+          "fr": "Spécification principale",
+          "ar": "المواصفة الرئيسية",
+          "en": "Main specification"
+        },
+        {
+          "fr": "380 V / 50 Hz",
+          "ar": "380 V / 50 Hz",
+          "en": "380 V / 50 Hz"
+        }
       ],
       [
-        "Configuration clé",
-        "Rouleaux / Bandes"
+        {
+          "fr": "Configuration clé",
+          "ar": "التكوين الرئيسي",
+          "en": "Key configuration"
+        },
+        {
+          "fr": "Rouleaux / Bandes",
+          "ar": "بكرات / سيور",
+          "en": "Rollers / Belts"
+        }
       ],
       [
-        "Offre commerciale",
-        "Sur devis / Facture Proforma PPI"
+        {
+          "fr": "Offre commerciale",
+          "ar": "العرض التجاري",
+          "en": "Commercial offer"
+        },
+        {
+          "fr": "Sur devis / Facture Proforma PPI",
+          "ar": "عرض سعر / فاتورة أولية PPI عند الطلب",
+          "en": "On request / PPI Proforma Invoice"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot4_fiches_techniques_automatisation_emballage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_smd8026py.pdf",
     "images": [
       {
         "src": "assets/images/machines/smd8026py_main.jpg",
@@ -12877,14 +17995,14 @@ const MACHINES = [
         "Étude de dossier PPI et accompagnement technique SISC en Algérie."
       ],
       "ar": [
-        "الميزة الرئيسية: Robot 4 axes sans fosse.",
-        "القدرة / البنية: Double cellule CNC · Étiquetage rapide.",
+        "الميزة الرئيسية: روبوت 4 محاور بدون حفرة.",
+        "القدرة / البنية: خلية CNC مزدوجة · لصق ملصقات سريع.",
         "تكامل سلس مع جميع ماكينات Nanxing.",
         "مرافقة كاملة لملفات PPI والدراسة التقنية في الجزائر."
       ],
       "en": [
-        "Key capability: Robot 4 axes sans fosse.",
-        "Capacity / Architecture: Double cellule CNC · Étiquetage rapide.",
+        "Key capability: Pit-free 4-axis robot.",
+        "Capacity / Architecture: Dual CNC cell · High-speed labeling.",
         "Seamless integration with Nanxing NPC, NB, ND, and NC equipment.",
         "Full SISC technical & PPI import dossier support in Algeria."
       ]
@@ -12896,7 +18014,11 @@ const MACHINES = [
           "ar": "الأداء",
           "en": "Performance"
         },
-        "v": "Robot 4 axes sans fosse"
+        "v": {
+          "fr": "Robot 4 axes sans fosse",
+          "ar": "روبوت 4 محاور بدون حفرة",
+          "en": "Pit-free 4-axis robot"
+        }
       },
       {
         "k": {
@@ -12904,7 +18026,11 @@ const MACHINES = [
           "ar": "المواصفة",
           "en": "Spec"
         },
-        "v": "Double cellule CNC"
+        "v": {
+          "fr": "Double cellule CNC",
+          "ar": "خلية CNC مزدوجة",
+          "en": "Dual CNC cell"
+        }
       },
       {
         "k": {
@@ -12912,28 +18038,64 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "Étiquetage rapide"
+        "v": {
+          "fr": "Étiquetage rapide",
+          "ar": "لصق ملصقات سريع",
+          "en": "High-speed labeling"
+        }
       }
     ],
     "specs": [
       [
-        "Performance / Mode",
-        "Robot 4 axes sans fosse"
+        {
+          "fr": "Performance / Mode",
+          "ar": "الأداء / نمط العمل",
+          "en": "Performance / Mode"
+        },
+        {
+          "fr": "Robot 4 axes sans fosse",
+          "ar": "روبوت 4 محاور بدون حفرة",
+          "en": "Pit-free 4-axis robot"
+        }
       ],
       [
-        "Spécification principale",
-        "Double cellule CNC"
+        {
+          "fr": "Spécification principale",
+          "ar": "المواصفة الرئيسية",
+          "en": "Main specification"
+        },
+        {
+          "fr": "Double cellule CNC",
+          "ar": "خلية CNC مزدوجة",
+          "en": "Dual CNC cell"
+        }
       ],
       [
-        "Configuration clé",
-        "Étiquetage rapide"
+        {
+          "fr": "Configuration clé",
+          "ar": "التكوين الرئيسي",
+          "en": "Key configuration"
+        },
+        {
+          "fr": "Étiquetage rapide",
+          "ar": "لصق ملصقات سريع",
+          "en": "High-speed labeling"
+        }
       ],
       [
-        "Offre commerciale",
-        "Sur devis / Facture Proforma PPI"
+        {
+          "fr": "Offre commerciale",
+          "ar": "العرض التجاري",
+          "en": "Commercial offer"
+        },
+        {
+          "fr": "Sur devis / Facture Proforma PPI",
+          "ar": "عرض سعر / فاتورة أولية PPI عند الطلب",
+          "en": "On request / PPI Proforma Invoice"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot4_fiches_techniques_automatisation_emballage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_ncl210.pdf",
     "images": [
       {
         "src": "assets/images/machines/ncl210_main.jpg",
@@ -12976,14 +18138,14 @@ const MACHINES = [
         "Étude de dossier PPI et accompagnement technique SISC en Algérie."
       ],
       "ar": [
-        "الميزة الرئيسية: Portique sans fosse.",
-        "القدرة / البنية: Simple ou Double · AL + UL + Étiquetage.",
+        "الميزة الرئيسية: قنطري بدون حفرة.",
+        "القدرة / البنية: مفرد أو مزدوج · AL + UL + لصق ملصقات.",
         "تكامل سلس مع جميع ماكينات Nanxing.",
         "مرافقة كاملة لملفات PPI والدراسة التقنية في الجزائر."
       ],
       "en": [
-        "Key capability: Portique sans fosse.",
-        "Capacity / Architecture: Simple ou Double · AL + UL + Étiquetage.",
+        "Key capability: Pit-free gantry.",
+        "Capacity / Architecture: Single or Dual · AL + UL + Labeling.",
         "Seamless integration with Nanxing NPC, NB, ND, and NC equipment.",
         "Full SISC technical & PPI import dossier support in Algeria."
       ]
@@ -12995,7 +18157,11 @@ const MACHINES = [
           "ar": "الأداء",
           "en": "Performance"
         },
-        "v": "Portique sans fosse"
+        "v": {
+          "fr": "Portique sans fosse",
+          "ar": "قنطري بدون حفرة",
+          "en": "Pit-free gantry"
+        }
       },
       {
         "k": {
@@ -13003,7 +18169,11 @@ const MACHINES = [
           "ar": "المواصفة",
           "en": "Spec"
         },
-        "v": "Simple ou Double"
+        "v": {
+          "fr": "Simple ou Double",
+          "ar": "مفرد أو مزدوج",
+          "en": "Single or Dual"
+        }
       },
       {
         "k": {
@@ -13011,28 +18181,64 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "AL + UL + Étiquetage"
+        "v": {
+          "fr": "AL + UL + Étiquetage",
+          "ar": "AL + UL + لصق ملصقات",
+          "en": "AL + UL + Labeling"
+        }
       }
     ],
     "specs": [
       [
-        "Performance / Mode",
-        "Portique sans fosse"
+        {
+          "fr": "Performance / Mode",
+          "ar": "الأداء / نمط العمل",
+          "en": "Performance / Mode"
+        },
+        {
+          "fr": "Portique sans fosse",
+          "ar": "قنطري بدون حفرة",
+          "en": "Pit-free gantry"
+        }
       ],
       [
-        "Spécification principale",
-        "Simple ou Double"
+        {
+          "fr": "Spécification principale",
+          "ar": "المواصفة الرئيسية",
+          "en": "Main specification"
+        },
+        {
+          "fr": "Simple ou Double",
+          "ar": "مفرد أو مزدوج",
+          "en": "Single or Dual"
+        }
       ],
       [
-        "Configuration clé",
-        "AL + UL + Étiquetage"
+        {
+          "fr": "Configuration clé",
+          "ar": "التكوين الرئيسي",
+          "en": "Key configuration"
+        },
+        {
+          "fr": "AL + UL + Étiquetage",
+          "ar": "AL + UL + لصق ملصقات",
+          "en": "AL + UL + Labeling"
+        }
       ],
       [
-        "Offre commerciale",
-        "Sur devis / Facture Proforma PPI"
+        {
+          "fr": "Offre commerciale",
+          "ar": "العرض التجاري",
+          "en": "Commercial offer"
+        },
+        {
+          "fr": "Sur devis / Facture Proforma PPI",
+          "ar": "عرض سعر / فاتورة أولية PPI عند الطلب",
+          "en": "On request / PPI Proforma Invoice"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot4_fiches_techniques_automatisation_emballage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_ws-nesting.pdf",
     "images": [
       {
         "src": "assets/images/machines/ws_nesting1_main.jpg",
@@ -13083,14 +18289,14 @@ const MACHINES = [
         "Étude de dossier PPI et accompagnement technique SISC en Algérie."
       ],
       "ar": [
-        "الميزة الرئيسية: 1 seul opérateur.",
-        "القدرة / البنية: Boucle fermée · Compatible NB6/NB7/NB8.",
+        "الميزة الرئيسية: عامل واحد فقط.",
+        "القدرة / البنية: دورة مغلقة · متوافق مع NB6/NB7/NB8.",
         "تكامل سلس مع جميع ماكينات Nanxing.",
         "مرافقة كاملة لملفات PPI والدراسة التقنية في الجزائر."
       ],
       "en": [
-        "Key capability: 1 seul opérateur.",
-        "Capacity / Architecture: Boucle fermée · Compatible NB6/NB7/NB8.",
+        "Key capability: 1 operator only.",
+        "Capacity / Architecture: Closed loop · Compatible with NB6/NB7/NB8.",
         "Seamless integration with Nanxing NPC, NB, ND, and NC equipment.",
         "Full SISC technical & PPI import dossier support in Algeria."
       ]
@@ -13102,7 +18308,11 @@ const MACHINES = [
           "ar": "الأداء",
           "en": "Performance"
         },
-        "v": "1 seul opérateur"
+        "v": {
+          "fr": "1 seul opérateur",
+          "ar": "عامل واحد فقط",
+          "en": "1 operator only"
+        }
       },
       {
         "k": {
@@ -13110,7 +18320,11 @@ const MACHINES = [
           "ar": "المواصفة",
           "en": "Spec"
         },
-        "v": "Boucle fermée"
+        "v": {
+          "fr": "Boucle fermée",
+          "ar": "دورة مغلقة",
+          "en": "Closed loop"
+        }
       },
       {
         "k": {
@@ -13118,28 +18332,64 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "Compatible NB6/NB7/NB8"
+        "v": {
+          "fr": "Compatible NB6/NB7/NB8",
+          "ar": "متوافق مع NB6/NB7/NB8",
+          "en": "Compatible with NB6/NB7/NB8"
+        }
       }
     ],
     "specs": [
       [
-        "Performance / Mode",
-        "1 seul opérateur"
+        {
+          "fr": "Performance / Mode",
+          "ar": "الأداء / نمط العمل",
+          "en": "Performance / Mode"
+        },
+        {
+          "fr": "1 seul opérateur",
+          "ar": "عامل واحد فقط",
+          "en": "1 operator only"
+        }
       ],
       [
-        "Spécification principale",
-        "Boucle fermée"
+        {
+          "fr": "Spécification principale",
+          "ar": "المواصفة الرئيسية",
+          "en": "Main specification"
+        },
+        {
+          "fr": "Boucle fermée",
+          "ar": "دورة مغلقة",
+          "en": "Closed loop"
+        }
       ],
       [
-        "Configuration clé",
-        "Compatible NB6/NB7/NB8"
+        {
+          "fr": "Configuration clé",
+          "ar": "التكوين الرئيسي",
+          "en": "Key configuration"
+        },
+        {
+          "fr": "Compatible NB6/NB7/NB8",
+          "ar": "متوافق مع NB6/NB7/NB8",
+          "en": "Compatible with NB6/NB7/NB8"
+        }
       ],
       [
-        "Offre commerciale",
-        "Sur devis / Facture Proforma PPI"
+        {
+          "fr": "Offre commerciale",
+          "ar": "العرض التجاري",
+          "en": "Commercial offer"
+        },
+        {
+          "fr": "Sur devis / Facture Proforma PPI",
+          "ar": "عرض سعر / فاتورة أولية PPI عند الطلب",
+          "en": "On request / PPI Proforma Invoice"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot4_fiches_techniques_automatisation_emballage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_eb-line-ret.pdf",
     "images": [
       {
         "src": "assets/images/machines/eb_line_ret_main.jpg",
@@ -13182,14 +18432,14 @@ const MACHINES = [
         "Étude de dossier PPI et accompagnement technique SISC en Algérie."
       ],
       "ar": [
-        "الميزة الرئيسية: 2 ou 4 machines (L+R).",
-        "القدرة / البنية: Jusqu'à 45 m/min · 4 chants en continu.",
+        "الميزة الرئيسية: ماكينتان أو 4 ماكينات (يمين + يسار).",
+        "القدرة / البنية: حتى 45 م/دقيقة · لصق 4 حواف بشكل مستمر.",
         "تكامل سلس مع جميع ماكينات Nanxing.",
         "مرافقة كاملة لملفات PPI والدراسة التقنية في الجزائر."
       ],
       "en": [
-        "Key capability: 2 ou 4 machines (L+R).",
-        "Capacity / Architecture: Jusqu'à 45 m/min · 4 chants en continu.",
+        "Key capability: 2 or 4 machines (L+R).",
+        "Capacity / Architecture: Up to 45 m/min · Continuous 4-sided banding.",
         "Seamless integration with Nanxing NPC, NB, ND, and NC equipment.",
         "Full SISC technical & PPI import dossier support in Algeria."
       ]
@@ -13201,7 +18451,11 @@ const MACHINES = [
           "ar": "الأداء",
           "en": "Performance"
         },
-        "v": "2 ou 4 machines (L+R)"
+        "v": {
+          "fr": "2 ou 4 machines (L+R)",
+          "ar": "ماكينتان أو 4 ماكينات (يمين + يسار)",
+          "en": "2 or 4 machines (L+R)"
+        }
       },
       {
         "k": {
@@ -13209,7 +18463,11 @@ const MACHINES = [
           "ar": "المواصفة",
           "en": "Spec"
         },
-        "v": "Jusqu'à 45 m/min"
+        "v": {
+          "fr": "Jusqu'à 45 m/min",
+          "ar": "حتى 45 م/دقيقة",
+          "en": "Up to 45 m/min"
+        }
       },
       {
         "k": {
@@ -13217,28 +18475,64 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "4 chants en continu"
+        "v": {
+          "fr": "4 chants en continu",
+          "ar": "لصق 4 حواف بشكل مستمر",
+          "en": "Continuous 4-sided banding"
+        }
       }
     ],
     "specs": [
       [
-        "Performance / Mode",
-        "2 ou 4 machines (L+R)"
+        {
+          "fr": "Performance / Mode",
+          "ar": "الأداء / نمط العمل",
+          "en": "Performance / Mode"
+        },
+        {
+          "fr": "2 ou 4 machines (L+R)",
+          "ar": "ماكينتان أو 4 ماكينات (يمين + يسار)",
+          "en": "2 or 4 machines (L+R)"
+        }
       ],
       [
-        "Spécification principale",
-        "Jusqu'à 45 m/min"
+        {
+          "fr": "Spécification principale",
+          "ar": "المواصفة الرئيسية",
+          "en": "Main specification"
+        },
+        {
+          "fr": "Jusqu'à 45 m/min",
+          "ar": "حتى 45 م/دقيقة",
+          "en": "Up to 45 m/min"
+        }
       ],
       [
-        "Configuration clé",
-        "4 chants en continu"
+        {
+          "fr": "Configuration clé",
+          "ar": "التكوين الرئيسي",
+          "en": "Key configuration"
+        },
+        {
+          "fr": "4 chants en continu",
+          "ar": "لصق 4 حواف بشكل مستمر",
+          "en": "Continuous 4-sided banding"
+        }
       ],
       [
-        "Offre commerciale",
-        "Sur devis / Facture Proforma PPI"
+        {
+          "fr": "Offre commerciale",
+          "ar": "العرض التجاري",
+          "en": "Commercial offer"
+        },
+        {
+          "fr": "Sur devis / Facture Proforma PPI",
+          "ar": "عرض سعر / فاتورة أولية PPI عند الطلب",
+          "en": "On request / PPI Proforma Invoice"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot4_fiches_techniques_automatisation_emballage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_eb-line-flex.pdf",
     "images": [
       {
         "src": "assets/images/machines/eb_line_flex1_main.jpg",
@@ -13298,13 +18592,13 @@ const MACHINES = [
       ],
       "ar": [
         "الميزة الرئيسية: 20–50 m/min.",
-        "القدرة / البنية: 47 m à 75 m · Robots + Retourneurs 90°.",
+        "القدرة / البنية: 47 م إلى 75 م · روبوتات + وحدات تدوير 90°.",
         "تكامل سلس مع جميع ماكينات Nanxing.",
         "مرافقة كاملة لملفات PPI والدراسة التقنية في الجزائر."
       ],
       "en": [
         "Key capability: 20–50 m/min.",
-        "Capacity / Architecture: 47 m à 75 m · Robots + Retourneurs 90°.",
+        "Capacity / Architecture: 47 m to 75 m · Robots + 90° turners.",
         "Seamless integration with Nanxing NPC, NB, ND, and NC equipment.",
         "Full SISC technical & PPI import dossier support in Algeria."
       ]
@@ -13316,7 +18610,11 @@ const MACHINES = [
           "ar": "الأداء",
           "en": "Performance"
         },
-        "v": "20–50 m/min"
+        "v": {
+          "fr": "20–50 m/min",
+          "ar": "20–50 m/min",
+          "en": "20–50 m/min"
+        }
       },
       {
         "k": {
@@ -13324,7 +18622,11 @@ const MACHINES = [
           "ar": "المواصفة",
           "en": "Spec"
         },
-        "v": "47 m à 75 m"
+        "v": {
+          "fr": "47 m à 75 m",
+          "ar": "47 m à 75 m",
+          "en": "47 m à 75 m"
+        }
       },
       {
         "k": {
@@ -13332,28 +18634,64 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "Robots + Retourneurs 90°"
+        "v": {
+          "fr": "Robots + Retourneurs 90°",
+          "ar": "روبوتات + وحدات تدوير 90°",
+          "en": "Robots + 90° turners"
+        }
       }
     ],
     "specs": [
       [
-        "Performance / Mode",
-        "20–50 m/min"
+        {
+          "fr": "Performance / Mode",
+          "ar": "الأداء / نمط العمل",
+          "en": "Performance / Mode"
+        },
+        {
+          "fr": "20–50 m/min",
+          "ar": "20–50 m/min",
+          "en": "20–50 m/min"
+        }
       ],
       [
-        "Spécification principale",
-        "47 m à 75 m"
+        {
+          "fr": "Spécification principale",
+          "ar": "المواصفة الرئيسية",
+          "en": "Main specification"
+        },
+        {
+          "fr": "47 m à 75 m",
+          "ar": "47 m à 75 m",
+          "en": "47 m à 75 m"
+        }
       ],
       [
-        "Configuration clé",
-        "Robots + Retourneurs 90°"
+        {
+          "fr": "Configuration clé",
+          "ar": "التكوين الرئيسي",
+          "en": "Key configuration"
+        },
+        {
+          "fr": "Robots + Retourneurs 90°",
+          "ar": "روبوتات + وحدات تدوير 90°",
+          "en": "Robots + 90° turners"
+        }
       ],
       [
-        "Offre commerciale",
-        "Sur devis / Facture Proforma PPI"
+        {
+          "fr": "Offre commerciale",
+          "ar": "العرض التجاري",
+          "en": "Commercial offer"
+        },
+        {
+          "fr": "Sur devis / Facture Proforma PPI",
+          "ar": "عرض سعر / فاتورة أولية PPI عند الطلب",
+          "en": "On request / PPI Proforma Invoice"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot4_fiches_techniques_automatisation_emballage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_eb-line-ds.pdf",
     "images": [
       {
         "src": "assets/images/machines/eb_line_ds_main.jpg",
@@ -13396,14 +18734,14 @@ const MACHINES = [
         "Étude de dossier PPI et accompagnement technique SISC en Algérie."
       ],
       "ar": [
-        "الميزة الرئيسية: Jusqu'à 900 pcs/h.",
-        "القدرة / البنية: Scan code-barres · Tri auto + MES.",
+        "الميزة الرئيسية: حتى 900 قطعة/ساعة.",
+        "القدرة / البنية: مسح الباركود تلقائياً · فرز آلي + MES.",
         "تكامل سلس مع جميع ماكينات Nanxing.",
         "مرافقة كاملة لملفات PPI والدراسة التقنية في الجزائر."
       ],
       "en": [
-        "Key capability: Jusqu'à 900 pcs/h.",
-        "Capacity / Architecture: Scan code-barres · Tri auto + MES.",
+        "Key capability: Up to 900 pcs/h.",
+        "Capacity / Architecture: Auto barcode scan · Auto sorting + MES.",
         "Seamless integration with Nanxing NPC, NB, ND, and NC equipment.",
         "Full SISC technical & PPI import dossier support in Algeria."
       ]
@@ -13415,7 +18753,11 @@ const MACHINES = [
           "ar": "الأداء",
           "en": "Performance"
         },
-        "v": "Jusqu'à 900 pcs/h"
+        "v": {
+          "fr": "Jusqu'à 900 pcs/h",
+          "ar": "حتى 900 قطعة/ساعة",
+          "en": "Up to 900 pcs/h"
+        }
       },
       {
         "k": {
@@ -13423,7 +18765,11 @@ const MACHINES = [
           "ar": "المواصفة",
           "en": "Spec"
         },
-        "v": "Scan code-barres"
+        "v": {
+          "fr": "Scan code-barres",
+          "ar": "مسح الباركود تلقائياً",
+          "en": "Auto barcode scan"
+        }
       },
       {
         "k": {
@@ -13431,28 +18777,64 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "Tri auto + MES"
+        "v": {
+          "fr": "Tri auto + MES",
+          "ar": "فرز آلي + MES",
+          "en": "Auto sorting + MES"
+        }
       }
     ],
     "specs": [
       [
-        "Performance / Mode",
-        "Jusqu'à 900 pcs/h"
+        {
+          "fr": "Performance / Mode",
+          "ar": "الأداء / نمط العمل",
+          "en": "Performance / Mode"
+        },
+        {
+          "fr": "Jusqu'à 900 pcs/h",
+          "ar": "حتى 900 قطعة/ساعة",
+          "en": "Up to 900 pcs/h"
+        }
       ],
       [
-        "Spécification principale",
-        "Scan code-barres"
+        {
+          "fr": "Spécification principale",
+          "ar": "المواصفة الرئيسية",
+          "en": "Main specification"
+        },
+        {
+          "fr": "Scan code-barres",
+          "ar": "مسح الباركود تلقائياً",
+          "en": "Auto barcode scan"
+        }
       ],
       [
-        "Configuration clé",
-        "Tri auto + MES"
+        {
+          "fr": "Configuration clé",
+          "ar": "التكوين الرئيسي",
+          "en": "Key configuration"
+        },
+        {
+          "fr": "Tri auto + MES",
+          "ar": "فرز آلي + MES",
+          "en": "Auto sorting + MES"
+        }
       ],
       [
-        "Offre commerciale",
-        "Sur devis / Facture Proforma PPI"
+        {
+          "fr": "Offre commerciale",
+          "ar": "العرض التجاري",
+          "en": "Commercial offer"
+        },
+        {
+          "fr": "Sur devis / Facture Proforma PPI",
+          "ar": "عرض سعر / فاتورة أولية PPI عند الطلب",
+          "en": "On request / PPI Proforma Invoice"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot4_fiches_techniques_automatisation_emballage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_ws-drilling.pdf",
     "images": [
       {
         "src": "assets/images/machines/ws_drill1_main.jpg",
@@ -13511,14 +18893,14 @@ const MACHINES = [
         "Étude de dossier PPI et accompagnement technique SISC en Algérie."
       ],
       "ar": [
-        "الميزة الرئيسية: Clés en main.",
-        "القدرة / البنية: MES / ERP / IoT · Full-House & Série.",
+        "الميزة الرئيسية: تسليم مفتاح.",
+        "القدرة / البنية: MES / ERP / IoT · أثاث مفصل وإنتاج كمي.",
         "تكامل سلس مع جميع ماكينات Nanxing.",
         "مرافقة كاملة لملفات PPI والدراسة التقنية في الجزائر."
       ],
       "en": [
-        "Key capability: Clés en main.",
-        "Capacity / Architecture: MES / ERP / IoT · Full-House & Série.",
+        "Key capability: Turnkey.",
+        "Capacity / Architecture: MES / ERP / IoT · Full-House & Mass Production.",
         "Seamless integration with Nanxing NPC, NB, ND, and NC equipment.",
         "Full SISC technical & PPI import dossier support in Algeria."
       ]
@@ -13530,7 +18912,11 @@ const MACHINES = [
           "ar": "الأداء",
           "en": "Performance"
         },
-        "v": "Clés en main"
+        "v": {
+          "fr": "Clés en main",
+          "ar": "تسليم مفتاح",
+          "en": "Turnkey"
+        }
       },
       {
         "k": {
@@ -13538,7 +18924,11 @@ const MACHINES = [
           "ar": "المواصفة",
           "en": "Spec"
         },
-        "v": "MES / ERP / IoT"
+        "v": {
+          "fr": "MES / ERP / IoT",
+          "ar": "MES / ERP / IoT",
+          "en": "MES / ERP / IoT"
+        }
       },
       {
         "k": {
@@ -13546,28 +18936,64 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "Full-House & Série"
+        "v": {
+          "fr": "Full-House & Série",
+          "ar": "أثاث مفصل وإنتاج كمي",
+          "en": "Full-House & Mass Production"
+        }
       }
     ],
     "specs": [
       [
-        "Performance / Mode",
-        "Clés en main"
+        {
+          "fr": "Performance / Mode",
+          "ar": "الأداء / نمط العمل",
+          "en": "Performance / Mode"
+        },
+        {
+          "fr": "Clés en main",
+          "ar": "تسليم مفتاح",
+          "en": "Turnkey"
+        }
       ],
       [
-        "Spécification principale",
-        "MES / ERP / IoT"
+        {
+          "fr": "Spécification principale",
+          "ar": "المواصفة الرئيسية",
+          "en": "Main specification"
+        },
+        {
+          "fr": "MES / ERP / IoT",
+          "ar": "MES / ERP / IoT",
+          "en": "MES / ERP / IoT"
+        }
       ],
       [
-        "Configuration clé",
-        "Full-House & Série"
+        {
+          "fr": "Configuration clé",
+          "ar": "التكوين الرئيسي",
+          "en": "Key configuration"
+        },
+        {
+          "fr": "Full-House & Série",
+          "ar": "أثاث مفصل وإنتاج كمي",
+          "en": "Full-House & Mass Production"
+        }
       ],
       [
-        "Offre commerciale",
-        "Sur devis / Facture Proforma PPI"
+        {
+          "fr": "Offre commerciale",
+          "ar": "العرض التجاري",
+          "en": "Commercial offer"
+        },
+        {
+          "fr": "Sur devis / Facture Proforma PPI",
+          "ar": "عرض سعر / فاتورة أولية PPI عند الطلب",
+          "en": "On request / PPI Proforma Invoice"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot4_fiches_techniques_automatisation_emballage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_smart-factory.pdf",
     "images": [
       {
         "src": "assets/images/machines/ws_nesting2_main.jpg",
@@ -13610,14 +19036,14 @@ const MACHINES = [
         "Étude de dossier PPI et accompagnement technique SISC en Algérie."
       ],
       "ar": [
-        "الميزة الرئيسية: Hydraulique ciseaux.",
-        "القدرة / البنية: Ergonomie atelier · Sécurité périmétrique.",
+        "الميزة الرئيسية: هيدروليكي مقصي.",
+        "القدرة / البنية: راحة وأمان العمل · حماية محيطية للأمان.",
         "تكامل سلس مع جميع ماكينات Nanxing.",
         "مرافقة كاملة لملفات PPI والدراسة التقنية في الجزائر."
       ],
       "en": [
-        "Key capability: Hydraulique ciseaux.",
-        "Capacity / Architecture: Ergonomie atelier · Sécurité périmétrique.",
+        "Key capability: Hydraulic scissor lift.",
+        "Capacity / Architecture: Workshop ergonomics · Perimeter safety bar.",
         "Seamless integration with Nanxing NPC, NB, ND, and NC equipment.",
         "Full SISC technical & PPI import dossier support in Algeria."
       ]
@@ -13629,7 +19055,11 @@ const MACHINES = [
           "ar": "الأداء",
           "en": "Performance"
         },
-        "v": "Hydraulique ciseaux"
+        "v": {
+          "fr": "Hydraulique ciseaux",
+          "ar": "هيدروليكي مقصي",
+          "en": "Hydraulic scissor lift"
+        }
       },
       {
         "k": {
@@ -13637,7 +19067,11 @@ const MACHINES = [
           "ar": "المواصفة",
           "en": "Spec"
         },
-        "v": "Ergonomie atelier"
+        "v": {
+          "fr": "Ergonomie atelier",
+          "ar": "راحة وأمان العمل",
+          "en": "Workshop ergonomics"
+        }
       },
       {
         "k": {
@@ -13645,28 +19079,64 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "Sécurité périmétrique"
+        "v": {
+          "fr": "Sécurité périmétrique",
+          "ar": "حماية محيطية للأمان",
+          "en": "Perimeter safety bar"
+        }
       }
     ],
     "specs": [
       [
-        "Performance / Mode",
-        "Hydraulique ciseaux"
+        {
+          "fr": "Performance / Mode",
+          "ar": "الأداء / نمط العمل",
+          "en": "Performance / Mode"
+        },
+        {
+          "fr": "Hydraulique ciseaux",
+          "ar": "هيدروليكي مقصي",
+          "en": "Hydraulic scissor lift"
+        }
       ],
       [
-        "Spécification principale",
-        "Ergonomie atelier"
+        {
+          "fr": "Spécification principale",
+          "ar": "المواصفة الرئيسية",
+          "en": "Main specification"
+        },
+        {
+          "fr": "Ergonomie atelier",
+          "ar": "راحة وأمان العمل",
+          "en": "Workshop ergonomics"
+        }
       ],
       [
-        "Configuration clé",
-        "Sécurité périmétrique"
+        {
+          "fr": "Configuration clé",
+          "ar": "التكوين الرئيسي",
+          "en": "Key configuration"
+        },
+        {
+          "fr": "Sécurité périmétrique",
+          "ar": "حماية محيطية للأمان",
+          "en": "Perimeter safety bar"
+        }
       ],
       [
-        "Offre commerciale",
-        "Sur devis / Facture Proforma PPI"
+        {
+          "fr": "Offre commerciale",
+          "ar": "العرض التجاري",
+          "en": "Commercial offer"
+        },
+        {
+          "fr": "Sur devis / Facture Proforma PPI",
+          "ar": "عرض سعر / فاتورة أولية PPI عند الطلب",
+          "en": "On request / PPI Proforma Invoice"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot4_fiches_techniques_automatisation_emballage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_mf7113.pdf",
     "images": [
       {
         "src": "assets/images/machines/mf7113_main.jpg",
@@ -13709,14 +19179,14 @@ const MACHINES = [
         "Étude de dossier PPI et accompagnement technique SISC en Algérie."
       ],
       "ar": [
-        "الميزة الرئيسية: Rainurage dédié.",
-        "القدرة / البنية: 380 V / 50 Hz · Fonds & tiroirs.",
+        "الميزة الرئيسية: تحزيز مخصص عالي الدقة.",
+        "القدرة / البنية: 380 V / 50 Hz · خلفيات الخزائن والأدراج.",
         "تكامل سلس مع جميع ماكينات Nanxing.",
         "مرافقة كاملة لملفات PPI والدراسة التقنية في الجزائر."
       ],
       "en": [
-        "Key capability: Rainurage dédié.",
-        "Capacity / Architecture: 380 V / 50 Hz · Fonds & tiroirs.",
+        "Key capability: Dedicated grooving.",
+        "Capacity / Architecture: 380 V / 50 Hz · Cabinet backs & drawers.",
         "Seamless integration with Nanxing NPC, NB, ND, and NC equipment.",
         "Full SISC technical & PPI import dossier support in Algeria."
       ]
@@ -13728,7 +19198,11 @@ const MACHINES = [
           "ar": "الأداء",
           "en": "Performance"
         },
-        "v": "Rainurage dédié"
+        "v": {
+          "fr": "Rainurage dédié",
+          "ar": "تحزيز مخصص عالي الدقة",
+          "en": "Dedicated grooving"
+        }
       },
       {
         "k": {
@@ -13736,7 +19210,11 @@ const MACHINES = [
           "ar": "المواصفة",
           "en": "Spec"
         },
-        "v": "380 V / 50 Hz"
+        "v": {
+          "fr": "380 V / 50 Hz",
+          "ar": "380 V / 50 Hz",
+          "en": "380 V / 50 Hz"
+        }
       },
       {
         "k": {
@@ -13744,28 +19222,64 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "Fonds & tiroirs"
+        "v": {
+          "fr": "Fonds & tiroirs",
+          "ar": "خلفيات الخزائن والأدراج",
+          "en": "Cabinet backs & drawers"
+        }
       }
     ],
     "specs": [
       [
-        "Performance / Mode",
-        "Rainurage dédié"
+        {
+          "fr": "Performance / Mode",
+          "ar": "الأداء / نمط العمل",
+          "en": "Performance / Mode"
+        },
+        {
+          "fr": "Rainurage dédié",
+          "ar": "تحزيز مخصص عالي الدقة",
+          "en": "Dedicated grooving"
+        }
       ],
       [
-        "Spécification principale",
-        "380 V / 50 Hz"
+        {
+          "fr": "Spécification principale",
+          "ar": "المواصفة الرئيسية",
+          "en": "Main specification"
+        },
+        {
+          "fr": "380 V / 50 Hz",
+          "ar": "380 V / 50 Hz",
+          "en": "380 V / 50 Hz"
+        }
       ],
       [
-        "Configuration clé",
-        "Fonds & tiroirs"
+        {
+          "fr": "Configuration clé",
+          "ar": "التكوين الرئيسي",
+          "en": "Key configuration"
+        },
+        {
+          "fr": "Fonds & tiroirs",
+          "ar": "خلفيات الخزائن والأدراج",
+          "en": "Cabinet backs & drawers"
+        }
       ],
       [
-        "Offre commerciale",
-        "Sur devis / Facture Proforma PPI"
+        {
+          "fr": "Offre commerciale",
+          "ar": "العرض التجاري",
+          "en": "Commercial offer"
+        },
+        {
+          "fr": "Sur devis / Facture Proforma PPI",
+          "ar": "عرض سعر / فاتورة أولية PPI عند الطلب",
+          "en": "On request / PPI Proforma Invoice"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot4_fiches_techniques_automatisation_emballage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_nkh2.pdf",
     "images": [
       {
         "src": "assets/images/machines/nkh2_main.jpg",
@@ -13808,14 +19322,14 @@ const MACHINES = [
         "Étude de dossier PPI et accompagnement technique SISC en Algérie."
       ],
       "ar": [
-        "الميزة الرئيسية: Spécial charnières.",
-        "القدرة / البنية: 380 V / 50 Hz · Positionnement CNC.",
+        "الميزة الرئيسية: مخصص لمفصلات الأبواب.",
+        "القدرة / البنية: 380 V / 50 Hz · ضبط رقمي CNC.",
         "تكامل سلس مع جميع ماكينات Nanxing.",
         "مرافقة كاملة لملفات PPI والدراسة التقنية في الجزائر."
       ],
       "en": [
-        "Key capability: Spécial charnières.",
-        "Capacity / Architecture: 380 V / 50 Hz · Positionnement CNC.",
+        "Key capability: Door hinges specialist.",
+        "Capacity / Architecture: 380 V / 50 Hz · CNC positioning.",
         "Seamless integration with Nanxing NPC, NB, ND, and NC equipment.",
         "Full SISC technical & PPI import dossier support in Algeria."
       ]
@@ -13827,7 +19341,11 @@ const MACHINES = [
           "ar": "الأداء",
           "en": "Performance"
         },
-        "v": "Spécial charnières"
+        "v": {
+          "fr": "Spécial charnières",
+          "ar": "مخصص لمفصلات الأبواب",
+          "en": "Door hinges specialist"
+        }
       },
       {
         "k": {
@@ -13835,7 +19353,11 @@ const MACHINES = [
           "ar": "المواصفة",
           "en": "Spec"
         },
-        "v": "380 V / 50 Hz"
+        "v": {
+          "fr": "380 V / 50 Hz",
+          "ar": "380 V / 50 Hz",
+          "en": "380 V / 50 Hz"
+        }
       },
       {
         "k": {
@@ -13843,28 +19365,64 @@ const MACHINES = [
           "ar": "الميزة",
           "en": "Highlight"
         },
-        "v": "Positionnement CNC"
+        "v": {
+          "fr": "Positionnement CNC",
+          "ar": "ضبط رقمي CNC",
+          "en": "CNC positioning"
+        }
       }
     ],
     "specs": [
       [
-        "Performance / Mode",
-        "Spécial charnières"
+        {
+          "fr": "Performance / Mode",
+          "ar": "الأداء / نمط العمل",
+          "en": "Performance / Mode"
+        },
+        {
+          "fr": "Spécial charnières",
+          "ar": "مخصص لمفصلات الأبواب",
+          "en": "Door hinges specialist"
+        }
       ],
       [
-        "Spécification principale",
-        "380 V / 50 Hz"
+        {
+          "fr": "Spécification principale",
+          "ar": "المواصفة الرئيسية",
+          "en": "Main specification"
+        },
+        {
+          "fr": "380 V / 50 Hz",
+          "ar": "380 V / 50 Hz",
+          "en": "380 V / 50 Hz"
+        }
       ],
       [
-        "Configuration clé",
-        "Positionnement CNC"
+        {
+          "fr": "Configuration clé",
+          "ar": "التكوين الرئيسي",
+          "en": "Key configuration"
+        },
+        {
+          "fr": "Positionnement CNC",
+          "ar": "ضبط رقمي CNC",
+          "en": "CNC positioning"
+        }
       ],
       [
-        "Offre commerciale",
-        "Sur devis / Facture Proforma PPI"
+        {
+          "fr": "Offre commerciale",
+          "ar": "العرض التجاري",
+          "en": "Commercial offer"
+        },
+        {
+          "fr": "Sur devis / Facture Proforma PPI",
+          "ar": "عرض سعر / فاتورة أولية PPI عند الطلب",
+          "en": "On request / PPI Proforma Invoice"
+        }
       ]
     ],
-    "pdf": "assets/pdf/lot4_fiches_techniques_automatisation_emballage_nanxingdz.pdf",
+    "pdf": "assets/pdf/machines/fiche_technique_nanxing_ncb2806dh.pdf",
     "images": [
       {
         "src": "assets/images/machines/ncb2806dh_main.jpg",
