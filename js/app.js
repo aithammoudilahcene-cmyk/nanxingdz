@@ -1,20 +1,66 @@
 /* ============================================================
-   www.nanxingdz.com — Application Interactive Trilingue (FR/AR/EN)
-   Carrousels défilants (Accueil, Catalogue, Fiches, Solutions, Usine)
-   + Lightbox Zoom + Menu Nanxing 3 niveaux + Comparateur + PPI
+   www.nanxingdz.com — Application Interactive 4 Langues (FR/ⵜⵎⵣ/AR/EN)
+   Carrousels + Lightbox + Menu 3 niveaux + Comparateur + PPI + WhatsApp + Sheets
    ============================================================ */
+
+/* Injection automatique de la langue Tamazight (ⵜⵎⵣ) sans modifier data.js */
+if (typeof I18N !== 'undefined' && !I18N.tmz) {
+  I18N.tmz = Object.assign({}, I18N.fr, {
+    ticker: [
+      'SISC | Nanxing ⴷⵣⴰⵢⵔ — ⵜⵉⵎⴰⵛⵉⵏⵉⵏ ⵏ ⵜⵎⴳⵓⵔⵉ ⵏ ⵓⵙⴻⵍⵍⴻⴽ',
+      'ⵜⴰⴼⴰⵜⵓⵔⵜ ⴱⵔⵓⴼⵓⵔⵎⴰ PPI 2027 ⵙ ⵓⵙⵓⵜⴻⵔ',
+      'ⴰⵙⴻⵔⵙ, ⴰⵙⵉⵍⴻⵖ ⴷ ⵜⵉⴼⴻⵔⴽⵉⵏ ⵏ ⵓⴱⴻⴷⴷⴻⵍ ⴷⴻⴳ ⴷⵣⴰⵢⵔ'
+    ],
+    brandSub: 'ⴰⴳⴳⵓⵔ ⵓⵏⵚⵉⴱ ⴷⵣⴰⵢⵔ · SISC',
+    btnPpiShort: 'ⴱⵔⵓⴼⵓⵔⵎⴰ / PPI',
+    btnPpiFull: 'ⵙⵓⵜⴻⵔ ⵜⴰⴼⴰⵜⵓⵔⵜ ⴱⵔⵓⴼⵓⵔⵎⴰ (PPI 2027)',
+    navHome: 'ⴰⵙⵏⵓⴱⴳ',
+    navCatalog: 'ⴰⵎⵓⵖ',
+    navSolutions: 'ⵉⴼⵔⴰⵏ',
+    navService: 'ⵜⴰⵏⴰⴼⵓⵜ SAV',
+    navCompany: 'ⵜⴰⴽⴻⴱⴱⴰⵏⵉⵜ',
+    navContact: 'ⴰⵏⴻⵔⵎⴻⵙ',
+    searchPlaceholder: 'ⵏⴰⴷⵉ ⵜⴰⵎⴰⵛⵉⵏⵜ...',
+    productsHdr: 'ⵜⴰⴳⴳⴰⵢⵉⵏ ⵏ ⵜⵎⴰⵛⵉⵏⵉⵏ',
+    sidePpiTitle: 'ⴰⵙⵓⵜⴻⵔ ⵏ ⴱⵔⵓⴼⵓⵔⵎⴰ PPI 2027',
+    sidePpiDesc: 'ⴰⵡⵉ ⵜⴰⴼⴰⵜⵓⵔⵜ ⴱⵔⵓⴼⵓⵔⵎⴰ ⵜⵓⵏⵚⵉⴱⵜ ⵉ ⵓⵙⴻⵏⴼⴰⵔ-ⵉⴽ ⴷⴻⴳ ⴷⵣⴰⵢⵔ.',
+    featuredTitle: 'ⵜⵉⵎⴰⵛⵉⵏⵉⵏ ⵜⵉⴳⴻⵊⴷⴰⵏⵉⵏ Nanxing',
+    allModels: 'ⴰⴽⴽ ⵜⵉⵎⴰⵛⵉⵏⵉⵏ',
+    modelsFound: 'ⵜⵉⵎⴰⵛⵉⵏⵉⵏ',
+    btnViewDetails: 'ⵡⴰⵍⵉ ⵉⴼⴰⵜⵓⵙⴻⵏ',
+    btnExplore: 'ⵡⴰⵍⵉ ⴰⵎⵓⵖ',
+    btnWhatsapp: 'WhatsApp ⵓⵙⵔⵉⴷ',
+    btnDownloadPdf: 'ⵜⴰⴼⴻⵔⴽⵉⵜ PDF',
+    btnCompare: 'ⵙⵏⴻⵎⵣⴰⵢ',
+    btnCompared: '✓ ⵢⴻⵜⵜⵡⴰⴼⵔⴻⵏ',
+    btnBack: '← ⵓⵖⴰⵍ ⵖⴻⵔ ⵓⵎⵓⵖ',
+    ppiTitle: 'ⴰⴽⴰⵔⴰⵎ ⵏ ⵓⵙⴻⴽⵛⴻⵎ PPI 2027 & ⵜⴰⴼⴰⵜⵓⵔⵜ ⴱⵔⵓⴼⵓⵔⵎⴰ',
+    ppiSub: 'ⴰⵡⵉ ⵜⴰⴼⴰⵜⵓⵔⵜ ⴱⵔⵓⴼⵓⵔⵎⴰ ⵜⵓⵏⵚⵉⴱⵜ ⵙⵔⵉⴷ ⵙ ⵉⵎⴰⵢⵍ ⵏⴻⵖ WhatsApp.',
+    noPriceNotice: 'ⵓⵍⴰⵛ ⵙⵙⵓⵎⴰ ⴷⴻⴳ ⵓⵙⵎⴻⵍ : ⴰⴽⴽ ⵉⵙⵓⵜⴰⵔ ⵙ ⵜⴼⴰⵜⵓⵔⵜ ⴱⵔⵓⴼⵓⵔⵎⴰ ⵜⵓⵏⵚⵉⴱⵜ.',
+    familiesTitle: 'ⵜⴰⴳⴳⴰⵢⵉⵏ ⵜⵓⵏⵚⵉⴱⵉⵏ Nanxing',
+    highlightsHdr: 'ⵉⴼⴻⵔⴷⵉⵙⴻⵏ ⵉⵜⵉⴽⵏⵉⵢⴻⵏ',
+    specsHdr: 'ⵉⵙⴻⴼⴽⴰ ⵉⵜⵉⴽⵏⵉⵢⴻⵏ',
+    modalPpiTitle: 'ⴰⵙⵓⵜⴻⵔ ⵏ ⵜⴼⴰⵜⵓⵔⵜ ⴱⵔⵓⴼⵓⵔⵎⴰ / PPI 2027',
+    pdfGateTitle: 'ⴰⵡⵉ ⵜⴰⴼⴻⵔⴽⵉⵜ ⵜⴰⵜⵉⴽⵏⵉⵜ PDF',
+    pdfSubmitBtn: 'ⴰⵣⴻⵏ ⴷ ⴰⵡⵉ PDF',
+    sendDirectMail: 'ⴰⵣⴻⵏ ⵙ ⵉⵎⴰⵢⵍ (Google Sheets)',
+    sendWa: 'ⴰⵣⴻⵏ ⵙⵔⵉⴷ ⵖⴻⵔ WhatsApp',
+    footerQuick: 'ⴰⵙⵉⵜⴻⵏ ⵙ ⵜⵖⴰⵡⵍⴰ',
+    footerContact: 'ⵉⵙⴻⴼⴽⴰ ⵏ ⵓⵏⴻⵔⵎⴻⵙ'
+  });
+}
 
 const state = {
   lang: 'fr',
-  page: 'home',          // 'home' | 'catalog' | 'machine' | 'solutions' | 'service' | 'company' | 'contact'
+  page: 'home',
   machineId: null,
   catL1: null,
   catL2: null,
   catL3: null,
   search: '',
   genFilter: 'all',
-  viewMode: 'cards',     // 'cards' | 'list'
-  compare: [],           // up to 3 machine IDs
+  viewMode: 'cards',
+  compare: [],
   openL1: { sizing: true, 'edge-bander': false, drilling: false },
   openL2: {},
   timers: [],
@@ -58,10 +104,10 @@ function countFor(l1, l2, l3) {
   }).length;
 }
 
-/* ---- Language Switcher (including full RTL for Arabic) ---- */
+/* ---- Language Switcher (FR / ⵜⵎⵣ / AR RTL / EN) ---- */
 function setLang(lang) {
   state.lang = lang;
-  document.documentElement.lang = lang;
+  document.documentElement.lang = (lang === 'tmz') ? 'zgh' : lang;
   document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
   renderAll();
 }
@@ -119,7 +165,6 @@ function initCarousel(rootId, intervalMs = 5000) {
   root.addEventListener('mouseenter', () => { paused = true; });
   root.addEventListener('mouseleave', () => { paused = false; });
 
-  // Touch swipe support
   let startX = 0;
   root.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
   root.addEventListener('touchend', e => {
@@ -386,7 +431,6 @@ function renderHome() {
   }).join('');
 
   return `
-    <!-- 1. GRAND CARROUSEL HERO DÉFILANT -->
     <div class="carousel" id="homeHeroCarousel">
       <div class="carousel-viewport"><div class="carousel-track">${heroSlidesHtml}</div></div>
       <button class="car-btn car-prev" aria-label="Prev">‹</button>
@@ -394,7 +438,6 @@ function renderHome() {
       <div class="car-dots">${heroDots}</div>
     </div>
 
-    <!-- 2. BANDEAU DÉFILANT AUTOMATIQUE DES 20 MACHINES -->
     <section class="strip-section">
       <div class="section-hdr">
         <h2>${esc(t('featuredTitle'))}</h2>
@@ -409,13 +452,12 @@ function renderHome() {
       </div>
     </section>
 
-    <!-- 3. SECTION MISSION PRINCIPALE : DOSSIER PPI & FACTURE PROFORMA -->
     <section class="ppi-banner">
       <div class="section-hdr" style="margin-bottom:6px;">
         <h2>${esc(t('ppiTitle'))}</h2>
         <button class="btn btn-ppi" onclick="openPpiModal('')">📄 ${esc(t('btnPpiFull'))}</button>
       </div>
-      <p style="font-size:13.5px;color:#334155;">${esc(t('ppiSub'))}</p>
+      <p style="font-size:13.5px;color:#68717B;">${esc(t('ppiSub'))}</p>
       <div class="ppi-grid">
         <div class="ppi-step">
           <span class="ppi-num">1</span>
@@ -433,13 +475,12 @@ function renderHome() {
           <p>${esc(t('ppiStep3D'))}</p>
         </div>
       </div>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:12.5px;color:#0F172A;">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:12.5px;color:#272D34;">
         <strong>🔒 ${esc(t('noPriceNotice'))}</strong>
-        <a class="btn btn-wa btn-sm" target="_blank" href="https://wa.me/${SITE_CONFIG.whatsappDigits}?text=${encodeURIComponent('Bonjour, je souhaite demander une Facture Proforma (PPI) pour des machines Nanxing (via www.nanxingdz.com).')}">💬 ${esc(t('btnWhatsapp'))} : ${SITE_CONFIG.whatsappDisplay}</a>
+        <a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="https://wa.me/${SITE_CONFIG.whatsappDigits}?text=${encodeURIComponent('Bonjour, je souhaite demander une Facture Proforma (PPI 2027) pour des machines Nanxing (via www.nanxingdz.com).')}">💬 ${esc(t('btnWhatsapp'))} : ${SITE_CONFIG.whatsappDisplay}</a>
       </div>
     </section>
 
-    <!-- 4. FAMILLES OFFICIELLES NANXING -->
     <div class="section-hdr">
       <h2>${esc(t('familiesTitle'))}</h2>
     </div>
@@ -447,7 +488,7 @@ function renderHome() {
   `;
 }
 
-/* ---- Render CATALOG Page (with Category Sliding Banner + Cards/List) ---- */
+/* ---- Render CATALOG Page ---- */
 function getFilteredMachines() {
   const q = state.search.trim().toLowerCase();
   return MACHINES.filter(m => {
@@ -465,19 +506,17 @@ function getFilteredMachines() {
 
 function renderCatalog() {
   const list = getFilteredMachines();
-
-  // Build contextual sliding banner for the selected category (or all machines)
   const bannerMachines = (list.length > 0 ? list : MACHINES).slice(0, 6);
   const catBannerSlides = bannerMachines.map(m => ({
     img: m.images[0].src,
     contain: true,
-    title: { fr: `NANXING ${m.code}`, ar: `NANXING ${m.code}`, en: `NANXING ${m.code}` },
+    title: { fr: `NANXING ${m.code}`, ar: `NANXING ${m.code}`, en: `NANXING ${m.code}`, tmz: `NANXING ${m.code}` },
     desc: m.subtitle
   }));
 
   const cardsHtml = list.length === 0
     ? `<div class="info-page-card" style="text-align:center;padding:34px;">
-         <p style="margin-bottom:14px;color:#475569;">${esc(t('noResults'))}</p>
+         <p style="margin-bottom:14px;color:#68717B;">${esc(t('noResults'))}</p>
          <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
            <button class="btn btn-blue" onclick="goPage('catalog', {resetCat:true})">${esc(t('resetFilters'))}</button>
            <button class="btn btn-ppi" onclick="openPpiModal('')">📄 ${esc(t('btnPpiFull'))}</button>
@@ -536,7 +575,7 @@ function renderCatalog() {
   `;
 }
 
-/* ---- Render MACHINE DETAIL Page with Multi-Photo Sliding Gallery ---- */
+/* ---- Render MACHINE DETAIL Page ---- */
 function renderMachineDetail() {
   const m = MACHINES.find(x => x.id === state.machineId) || MACHINES[0];
   const imgs = m.images || [];
@@ -554,15 +593,13 @@ function renderMachineDetail() {
     <button class="detail-back" onclick="goPage('catalog')">${esc(t('btnBack'))}</button>
 
     <div class="detail-card">
-      <!-- Print-Only Official SISC + Nanxing Header -->
       <div class="print-only-hdr">
         <img src="assets/images/brand/logo-nanxing.png" style="height:34px;" alt="Nanxing">
-        <div style="text-align:center;font-size:11px;font-weight:700;color:#475569;">www.nanxingdz.com · contact@nanxingdz.com · +1 438 816 3232</div>
+        <div style="text-align:center;font-size:11px;font-weight:600;color:#68717B;">www.nanxingdz.com · contact@nanxingdz.com · +1 438 816 3232</div>
         <img src="assets/images/brand/logo-sisc.png" style="height:40px;" alt="SISC">
       </div>
 
       <div class="detail-top">
-        <!-- Interactive Multi-Photo Sliding Gallery -->
         <div class="machine-gallery" id="machineGallery">
           <div class="mg-stage" onclick="openLightbox()">
             <span class="mg-counter" id="mgCounter">${state.mgIndex + 1} / ${imgs.length}</span>
@@ -573,17 +610,16 @@ function renderMachineDetail() {
           </div>
           <div class="mg-caption">
             <span id="mgCaptionText">${esc(L(cur.cap))}</span>
-            <span style="font-size:11px;color:#64748B;white-space:nowrap;">🔍 ${esc(t('zoomHint'))}</span>
+            <span style="font-size:11px;color:#68717B;white-space:nowrap;">🔍 ${esc(t('zoomHint'))}</span>
           </div>
           ${imgs.length > 1 ? `<div class="mg-thumbs" id="mgThumbs">${thumbsHtml}</div>` : ''}
         </div>
 
-        <!-- Right Info & PPI Action Box -->
         <div class="detail-info">
           <div class="m-card-cat">${esc(L(m.catLabel))} · ${esc(t('cat2026Badge'))}</div>
           <h1>NANXING ${esc(m.code)}</h1>
           ${m.prevCode ? `<div class="m-prev">${esc(t('prevCodeLabel'))} <strong>${esc(m.prevCode)}</strong></div>` : ''}
-          <div style="font-weight:700;color:#0B5AA2;font-size:14px;">${esc(L(m.subtitle))}</div>
+          <div style="font-weight:500;color:#0B5AA2;font-size:14px;">${esc(L(m.subtitle))}</div>
           <p class="detail-summary">${esc(L(m.summary))}</p>
 
           <div class="detail-ppi-box">
@@ -591,7 +627,7 @@ function renderMachineDetail() {
             <p>${esc(t('noPriceNotice'))}</p>
             <div class="detail-cta-row">
               <button class="btn btn-ppi" onclick="openPpiModal('${esc(m.code)}')">📄 ${esc(t('btnPpiFull'))}</button>
-              <a class="btn btn-wa" target="_blank" href="https://wa.me/${SITE_CONFIG.whatsappDigits}?text=${encodeURIComponent('Bonjour, je souhaite recevoir une Facture Proforma (PPI) et la fiche technique complète pour la machine NANXING ' + m.code + ' (via www.nanxingdz.com).')}">💬 ${esc(t('btnWhatsapp'))}</a>
+              <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${SITE_CONFIG.whatsappDigits}?text=${encodeURIComponent('Bonjour, je souhaite recevoir un devis, une Facture Proforma (PPI 2027) et la fiche technique PDF pour la machine NANXING ' + m.code + ' (via www.nanxingdz.com).')}">💬 ${esc(t('btnWhatsapp'))}</a>
               <button class="btn btn-blue" onclick="openPdfGateModal('${m.id}')">⬇ ${esc(t('btnDownloadPdf'))}</button>
               <button class="btn btn-outline cmp-btn ${isCmp ? 'selected' : ''}" onclick="toggleCompare('${m.id}')">${isCmp ? esc(t('btnCompared')) : '+ ' + esc(t('btnCompare'))}</button>
             </div>
@@ -700,7 +736,7 @@ function renderService() {
       <div class="section-hdr"><h2>${esc(t('serviceTitle'))}</h2></div>
       <div class="info-grid-2">
         <div>
-          <h3 style="color:#0B5AA2;margin-bottom:8px;">${esc(t('srvSub'))}</h3>
+          <h3 style="color:#0B5AA2;font-weight:600;margin-bottom:8px;">${esc(t('srvSub'))}</h3>
           <ul class="highlights-ul" style="grid-template-columns:1fr;">
             <li>${esc(t('srvLi1'))}</li>
             <li>${esc(t('srvLi2'))}</li>
@@ -708,11 +744,11 @@ function renderService() {
             <li>${esc(t('srvLi4'))}</li>
           </ul>
         </div>
-        <div class="ppi-step" style="border-inline-start:4px solid #0DA945;">
+        <div class="ppi-step" style="border-inline-start:4px solid #00A142;">
           <h4>${esc(t('srvPartsT'))}</h4>
           <p style="margin-bottom:10px;">${esc(t('srvPartsD'))}</p>
           <button class="btn btn-ppi" style="width:100%;margin-bottom:8px;" onclick="openPpiModal('Pièces de rechange Nanxing')">${esc(t('srvPartsBtn'))}</button>
-          <a class="btn btn-wa" style="width:100%;" target="_blank" href="https://wa.me/${SITE_CONFIG.whatsappDigits}?text=${encodeURIComponent('Bonjour, j\'ai besoin d\'une pièce de rechange Nanxing (voici le modèle et la plaque signalétique) :')}">${esc(t('srvPartsWa'))}</a>
+          <a class="btn btn-wa" style="width:100%;" target="_blank" rel="noopener" href="https://wa.me/${SITE_CONFIG.whatsappDigits}?text=${encodeURIComponent('Bonjour, j\'ai besoin d\'une pièce de rechange Nanxing (voici le modèle et la plaque signalétique) :')}">${esc(t('srvPartsWa'))}</a>
         </div>
       </div>
     </div>
@@ -724,7 +760,7 @@ function renderCompany() {
     ${buildBannerCarouselHtml('factoryCarousel', FACTORY_SLIDES)}
     <div class="info-page-card">
       <div class="section-hdr"><h2>${esc(t('companyTitle'))}</h2></div>
-      <p style="font-size:14px;color:#334155;margin-bottom:12px;">${esc(t('cmpText'))}</p>
+      <p style="font-size:14px;color:#3A4149;margin-bottom:12px;">${esc(t('cmpText'))}</p>
       <div class="kpi-row">
         <div class="kpi-box"><strong>1996</strong><span>${esc(t('kpi1'))}</span></div>
         <div class="kpi-box"><strong>4</strong><span>${esc(t('kpi2'))}</span></div>
@@ -744,12 +780,12 @@ function renderContact() {
           <div class="ppi-step" style="margin-bottom:14px;border-inline-start:4px solid #0B5AA2;">
             <h4>${esc(t('contactCardT'))}</h4>
             <p style="margin-top:6px;">
-              <strong>${esc(t('lblEmail'))}</strong> <a href="mailto:${SITE_CONFIG.email}" style="color:#0B5AA2;font-weight:700;" dir="ltr">${SITE_CONFIG.email}</a><br>
-              <strong>${esc(t('lblWa'))}</strong> <a target="_blank" href="https://wa.me/${SITE_CONFIG.whatsappDigits}" style="color:#098034;font-weight:700;" dir="ltr">${SITE_CONFIG.whatsappDisplay}</a><br>
+              <strong>${esc(t('lblEmail'))}</strong> <a href="mailto:${SITE_CONFIG.email}" style="color:#0B5AA2;font-weight:600;" dir="ltr">${SITE_CONFIG.email}</a><br>
+              <strong>${esc(t('lblWa'))}</strong> <a target="_blank" rel="noopener" href="https://wa.me/${SITE_CONFIG.whatsappDigits}" style="color:#008537;font-weight:600;" dir="ltr">${SITE_CONFIG.whatsappDisplay}</a><br>
               <strong>${esc(t('lblPolicy'))}</strong> ${esc(t('noPriceNotice'))}
             </p>
           </div>
-          <div style="border-radius:10px;overflow:hidden;border:1px solid #E2E8F0;">
+          <div style="border-radius:8px;overflow:hidden;border:1px solid #E4E7EA;">
             <img src="assets/images/banners/factory_hq.jpg" alt="Nanxing HQ" style="width:100%;height:210px;object-fit:cover;">
           </div>
         </div>
@@ -761,7 +797,7 @@ function renderContact() {
   `;
 }
 
-/* ---- Mandatory PDF Lead Capture Gate & Auto-Email (V4.2) ---- */
+/* ---- Mandatory PDF Lead Capture Gate & Google Sheets + WhatsApp Direct ---- */
 function getSavedVisitor() {
   try {
     return JSON.parse(localStorage.getItem('nanxingdz_visitor') || '{}');
@@ -786,7 +822,6 @@ function triggerFileDownload(url, filename) {
   setTimeout(() => document.body.removeChild(a), 200);
 }
 
-
 async function postLeadToEndpoint(payload) {
   const url = SITE_CONFIG.formEndpoint;
   const isAppsScript = url.indexOf('script.google.com') !== -1;
@@ -807,6 +842,8 @@ function openPdfGateModal(machineId) {
   if (!m) return;
   const saved = getSavedVisitor();
   const opts = t('fNeedOpts').map(o => `<option value="${esc(o)}">${esc(o)}</option>`).join('');
+  const waPdfMsg = encodeURIComponent(`Bonjour, je souhaite recevoir la fiche technique PDF et les informations PPI 2027 pour la machine NANXING ${m.code} (via www.nanxingdz.com).`);
+
   document.getElementById('pdfGateModalTitle').textContent = `${t('pdfGateTitle')} — NANXING ${m.code}`;
   document.getElementById('pdfGateModalBody').innerHTML = `
     <div class="gate-notice">🔒 ${esc(t('pdfGateNotice'))}</div>
@@ -842,9 +879,14 @@ function openPdfGateModal(machineId) {
         </div>
       </div>
       <div id="gateFeedback" class="gate-feedback" style="display:none;"></div>
-      <button type="submit" id="gateSubmitBtn" class="btn btn-ppi" style="width:100%;padding:11px 16px;font-size:14px;">
-        ⬇ ${esc(t('pdfSubmitBtn'))}
-      </button>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button type="submit" id="gateSubmitBtn" class="btn btn-ppi" style="width:100%;padding:10px 16px;font-size:13.5px;">
+          ⬇ ${esc(t('pdfSubmitBtn'))}
+        </button>
+        <a class="btn btn-wa" style="width:100%;padding:10px 16px;font-size:13.5px;" target="_blank" rel="noopener" href="https://wa.me/${SITE_CONFIG.whatsappDigits}?text=${waPdfMsg}">
+          💬 Recevoir la fiche PDF directement par WhatsApp
+        </a>
+      </div>
     </form>
   `;
   document.getElementById('pdfGateModal').classList.add('open');
@@ -943,13 +985,15 @@ async function submitPdfGate(e, machineId) {
 }
 
 function renderPdfUnlocked(m, pdfFilename, visitorName, msg) {
+  const waMsg = encodeURIComponent(`Bonjour, je viens de télécharger la fiche technique NANXING ${m.code} et je souhaite une Facture Proforma PPI 2027.`);
   document.getElementById('pdfGateModalBody').innerHTML = `
     <div class="gate-success-box">
-      <div style="font-size:32px;margin-bottom:6px;">✅</div>
+      <div style="font-size:30px;margin-bottom:6px;">✅</div>
       <h4>${esc(t('pdfSuccessTitle'))}</h4>
       <p>${esc(msg)}</p>
       <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px;">
         <a class="btn btn-blue" href="${m.pdf}" download="${esc(pdfFilename)}" target="_blank">${esc(t('pdfManualLink'))}</a>
+        <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${SITE_CONFIG.whatsappDigits}?text=${waMsg}">💬 Demander la Proforma PPI 2027 sur WhatsApp</a>
         <button class="btn btn-ppi" onclick="closePdfGateModal(); openPpiModal('${esc(m.code)}')">📄 ${esc(t('btnPpiFull'))}</button>
       </div>
     </div>
@@ -995,8 +1039,8 @@ function buildPpiFormHtml(prefix, prefillMachines) {
     </div>
     <div id="${prefix}_fb" class="gate-feedback" style="display:none;"></div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;">
-      <button type="button" id="${prefix}_mailBtn" class="btn btn-blue" style="flex:1;" onclick="submitPpi('${prefix}','direct')">✉ ${esc(t('sendDirectMail'))}</button>
       <button type="button" class="btn btn-wa" style="flex:1;" onclick="submitPpi('${prefix}','wa')">💬 ${esc(t('sendWa'))}</button>
+      <button type="button" id="${prefix}_mailBtn" class="btn btn-blue" style="flex:1;" onclick="submitPpi('${prefix}','direct')">✉ ${esc(t('sendDirectMail'))}</button>
     </div>
   `;
 }
@@ -1004,7 +1048,7 @@ function buildPpiFormHtml(prefix, prefillMachines) {
 function openPpiModal(machineCode) {
   document.getElementById('ppiModalTitle').textContent = t('modalPpiTitle');
   document.getElementById('ppiModalBody').innerHTML = `
-    <p style="font-size:13px;color:#475569;margin-bottom:14px;">${esc(t('modalPpiHint'))}</p>
+    <p style="font-size:13px;color:#68717B;margin-bottom:14px;">${esc(t('modalPpiHint'))}</p>
     ${buildPpiFormHtml('modalPpi', machineCode || '')}
   `;
   document.getElementById('ppiModal').classList.add('open');
@@ -1110,7 +1154,7 @@ function renderCompareBar() {
   const codes = selected.map(m => m.code).join(', ');
   bar.classList.add('show');
   bar.innerHTML = `
-    <span style="font-size:12.5px;font-weight:700;">${esc(t('compareBarTitle'))}</span>
+    <span style="font-size:12.5px;font-weight:600;">${esc(t('compareBarTitle'))}</span>
     ${selected.map(m => `<span class="cmp-pill">${esc(m.code)} <button onclick="toggleCompare('${m.id}')">×</button></span>`).join('')}
     <button class="btn btn-blue btn-sm" onclick="openCompareModal()">${esc(t('compareOpen'))}</button>
     <button class="btn btn-ppi btn-sm" onclick="openPpiModal('${esc(codes)}')">📄 ${esc(t('comparePpi'))}</button>
@@ -1128,7 +1172,7 @@ function openCompareModal() {
     [esc(t('cmpKey1')), ...selected.map(m => m.keyMetrics[0] ? `<strong>${esc(L(m.keyMetrics[0].k))}</strong> : ${fmtVal(m.keyMetrics[0].v)}` : '—')],
     [esc(t('cmpKey2')), ...selected.map(m => m.keyMetrics[1] ? `<strong>${esc(L(m.keyMetrics[1].k))}</strong> : ${fmtVal(m.keyMetrics[1].v)}` : '—')],
     [esc(t('cmpKey3')), ...selected.map(m => m.keyMetrics[2] ? `<strong>${esc(L(m.keyMetrics[2].k))}</strong> : ${fmtVal(m.keyMetrics[2].v)}` : '—')],
-    [esc(t('cmpPricing')), ...selected.map(() => `<span style="color:#098034;font-weight:700;">${esc(t('cmpPricingVal'))}</span>`)]
+    [esc(t('cmpPricing')), ...selected.map(() => `<span style="color:#008537;font-weight:600;">${esc(t('cmpPricingVal'))}</span>`)]
   ];
   document.getElementById('compareModalTitle').textContent = `${t('btnCompare')} (${selected.length}/3)`;
   document.getElementById('compareModalBody').innerHTML = `
